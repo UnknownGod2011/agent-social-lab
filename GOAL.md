@@ -34,16 +34,12 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "active_branch": "research/btt-work",
   "active_pr": null,
   "tracking_issue": 1,
-  "lease": {
-    "run_id": "manual-btt003-20261208",
-    "acquired_at": "2026-12-08T14:04:12Z",
-    "expires_at": "2026-12-08T15:04:12.000Z"
-  },
+  "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
-  "next_task": "BTT-003",
-  "next_action": "Open and merge the standalone v2 task after remote CI and independent review; local 250-test/public-release gate passed. Then finish BTT-002 full prompt/method comparisons and exact-version dataset/license review; keep difficulty uncalibrated and do not launch live studies.",
+  "next_task": "BTT-002",
+  "next_action": "Continue BTT-002 with full methods/prompts for AntEval (L8), Social Psychology View (L11) and cheap-talk cooperation (L10), then exact-version artifact/license checks and unresolved L2 deposit lineage. L1 now has a pinned full-method/artifact follow-up. Record remaining construct/venue decisions for the researchers; do not claim novelty or borrow effect sizes. No live studies.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -86,7 +82,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   ],
   "last_checkpoint": {
     "date": "2026-12-08",
-    "summary": "Standalone procurement_v2 verified against an independent reference across 1000 development fixtures, 2990 score comparisons and 4000 role witnesses. Full release gate passed 250 tests, frontend build and isolated static replay validation. Literature matrix/opportunity tracker added; BTT-002 remains partial and remote CI/merge is pending.",
+    "summary": "BTT-003 accepted and merged in PR #4 at cade7b959e3bd2b27f54368be72e7011c13a87f4 after independent review and successful Research CI 48080517736 (250 tests, frontend and static release gates). The 1000-fixture audit agrees with independent scoring. BTT-002 remains in progress: 12-paper matrix, pinned HiddenBench methods/artifact review and official opportunity tracker; other full methods/licenses and researcher decisions remain. No live experiments or verified deployment.",
     "evidence": [
       "research/validation/procurement-v2-2026-12-08.md",
       "research/validation/procurement-v2-fixtures-2026-12-08.json",
@@ -126,7 +122,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-003": {
-      "status": "review",
+      "status": "done",
       "depends_on": [
         "BTT-000"
       ],
@@ -269,6 +265,13 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "date": "2026-12-08",
       "status": "sent",
       "summary": "Verified foundation merge and hourly activation; durable-secret and Vercel access remain deferred. Do not repeat this notice unless status changes."
+    },
+    {
+      "key": "procurement-v2-merged-research-handoff",
+      "channel": "chat",
+      "date": "2026-12-08",
+      "status": "sent",
+      "summary": "Reported PR #4 merge, independent 1000-fixture audit and passing local/remote release gates in active chat. Do not send a duplicate email for this milestone."
     }
   ]
 }
@@ -364,7 +367,7 @@ follows from these software checks.
 
 The state block contains the complete BTT-000 through BTT-017 roadmap and dependencies.
 Provider reliability and research CI are established. The separate exact v2 core
-is implemented; the next research gate is full closest-method/prompt comparison,
+is accepted and merged in [PR #4](https://github.com/UnknownGod2011/agent-social-lab/pull/4); the next research gate is full closest-method/prompt comparison,
 construct definitions and exact-version license review. Follow with
 five-arm scheduling, instrumentation, headless execution and process metrics.
 Calibration/pilot lead to power analysis, researcher review and protocol freeze;

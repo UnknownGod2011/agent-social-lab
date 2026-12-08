@@ -28,7 +28,7 @@ pass establishes that the combination is unprecedented.
 
 | Work and verified publication status | What the inspected primary source supports | Overlap and consequence for this study |
 | --- | --- | --- |
-| **L1 — Li, Naito & Shirado (2026), HiddenBench.** ICML 2026; PMLR 306:69250–69268. Publisher metadata and abstract inspected; full PDF not retrieved. | A 65-task hidden-profile benchmark evaluates collective reasoning when evidence is distributed, compares it with complete-information individual reasoning, and reports benefits from a structured communication protocol. | Hidden-information tasks and “better communication improves decisions” are already occupied. Inspect their exact protocol/prompts before making a distinguishing claim. Complete-information and isolated-agent development baselines can help show whether our task measures integration rather than mere task difficulty. |
+| **L1 — Li, Naito & Shirado (2026), HiddenBench.** ICML 2026; PMLR 306:69250–69268. Publisher record, arXiv v4 methods/prompts and pinned official artifact inspected; see follow-up below. | A 65-task benchmark compares distributed and complete information and tests communication interventions. | The candidate distinction remains pre-task C/E before fresh private facts, not communication improvements generally. Inspect intervention content, information exposure and resource matching before making a distinguishing claim. |
 | **L2 — Toxtli & Delaflor (2026), Hidden Profile Decision Making in Multi-Agent LLM Groups.** CSCW Companion 2026, 5-page exploratory poster paper; DOI `10.1145/3785651.3831525`. Full publisher-production HTML inspected, especially §§3–5. | Three-agent hiring groups compare synchronous/asynchronous channels and shared/hidden information. The paper distinguishes surfacing facts from integrating them and discusses a post-review length-only control. | Very close conceptual and CSCW overlap. Communication volume, context available at composition, vote parsing, and checkpoint availability are confounds to address explicitly. **Do not use its headline effect sizes or p-values for our power plan without resolving the authors' deposit warnings below.** |
 | **L3 — Akata et al. (2025), Playing repeated games with large language models.** *Nature Human Behaviour* 9:1380–1390; DOI `10.1038/s41562-025-02172-y`. Publisher abstract/indexed article passages inspected; full text not retrieved. | Repeated games test cooperation/coordination with other models, strategies and people. Opponent information and social chain-of-thought prompting alter behavior and can improve coordination. | A conversation about colleagues' preferences may work through partner modeling or strategic preparation. The formal and private-reflection controls matter; a gain would not isolate warmth, rapport, or an emotional state. |
 | **L4 — Zhu et al. (2025), MultiAgentBench.** ACL 2025 long paper, pp. 8580–8622; DOI `10.18653/v1/2025.acl-long.421`. ACL metadata and abstract inspected. | Multiagent tasks measure completion and collaboration through milestones; the work compares communication topologies and group-discussion/cognitive-planning strategies. | Coordination and process metrics are not themselves new. Explain the value of exact objective scoring and the causal pre-task manipulation; do not claim general superiority from one synthetic procurement domain. Full methods and task licenses still need inspection before any reuse. |
@@ -40,6 +40,49 @@ pass establishes that the combination is unprecedented.
 | **L10 — Madmoun & Lahlou (2026), Communication Enables Cooperation in LLM Agents.** EACL 2026 short-paper proceedings, pp. 307–321; DOI `10.18653/v1/2026.eacl-short.23`. Publisher metadata and abstract inspected. | A one-word cheap-talk channel is tested in a four-player Stag Hunt; a separate curriculum comparison examines cooperation in repeated social dilemmas. The authors warn that prior game experience can teach strategically pessimistic expectations. | Direct communication and preparatory experience already influence cooperation. Same-vignette informal/formal controls should check what coordination rules or expectations were learned, not just friendliness. The abstract does not establish a test of our pre-task work-adjacent reciprocal conversation. Do not borrow its effects for power planning. |
 | **L11 — Zhang et al. (2024), Exploring Collaboration Mechanisms for LLM Agents: A Social Psychology View.** ACL 2024 long paper, pp. 14544–14607; DOI `10.18653/v1/2024.acl-long.782`. Publisher metadata and abstract inspected. | Four prompted societies combine easy-going/overconfident traits with debate/reflection, evaluating benchmark performance and token efficiency. The authors interpret patterns using conformity and consensus theories. | Socially framed prompting and reflection/debate are not new. Inspect exact prompts for overlap with our instructions about uncertainty, questioning and preferences. Treat behavior labels as operational measures, not evidence that agents possess human psychological states. |
 | **L12 — Eichhorn et al. (2026), Frontier LLM Agents Voluntarily Communicate (Similar to Human Social Learning).** Author preprint, `arXiv:2611.35556`, submitted 26 November 2026; peer-reviewed publication not verified. Primary arXiv indexed abstract inspected after direct retrieval failed. | Five copies of a model fit hidden functions in private workspaces with shared communication opportunities. The study varies query budget and overlap in peers' information to examine when agents communicate voluntarily. | Communication can respond to instrumental information value and task difficulty. Distinguish within-task social learning from conversation before fresh private evidence. Measure information availability and resources alongside outcomes; no full-method or causal-effect claim is inferred from this abstract. |
+
+## L1 follow-up: pinned methods and artifact comparison
+
+**Coverage:** inspected author manuscript `arXiv:2505.11556v4` (13 May 2026),
+§§3–6 and Appendices A.2–A.4, in HTML and PDF; page numbers below are the PDF's
+printed pages. The publisher PDF remained inaccessible, so equivalence to the
+published version is unverified. The publisher-linked repository was read at
+`3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1` (6 May 2026). No artifact was executed.
+
+**Paper methods:** Hidden/Full Profile controls vary information available before
+discussion (§3.1, pp. 3–4). GPT-4.1 filters generated tasks by pre-discussion
+accuracy (§4.2, pp. 4–5). Cooperation/conflict prompts, dissent, forced disclosure
+and summarization are tested (§§6.1–6.3, pp. 7–9). The §6.4 protocol uses two
+exchange rounds with 1–2 task facts and a challenge, then evidence/uncertainty
+summary and voting: 18 tasks, five runs each, four agents, three models (p. 9).
+Average-agent and strict-majority correctness are distinct (Appendix A.2, p. 15).
+No matching pre-task informal/formal contrast was identified in these methods. [L1]
+
+| Pinned artifact inspected | Concrete method and comparison consequence |
+| --- | --- |
+| [`simulator.py`](https://github.com/Yassellee/HiddenBench_ICML/blob/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1/src/hiddenbench/simulator.py): `instantiate_agents`, `run_scenario`, `run_evaluation`, `AgentState.vote` | Fresh agents are created for each task/run. The default is 15 sequential rounds; later speakers can see earlier speakers' updated messages. Initial votes and rationales are fed into the first discussion turn. Histories accumulate; the final voting prompt defaults to last-round messages in addition to history. Invalid votes can trigger up to three generations before an exception. Our repeated-team memory, speaker order, initial commitment and invalid-output rules therefore need their own explicit specification. |
+| [`metrics.py`](https://github.com/Yassellee/HiddenBench_ICML/blob/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1/src/hiddenbench/metrics.py): `score_results`, `_majority_accuracy`, `_sem` | The scorer averages run-level correctness fractions and computes SEM across runs; it does not cluster by task or team. Strict-majority correctness requires more than half correct. The simulator's stored `majority_vote` is instead the most frequent answer, which need not have a strict majority. Do not substitute that field for the scorer or import pooled-run SEM into our repeated-team/block analysis. This code inspection does not verify the original paper's inferential analysis. |
+| [`generation.py`](https://github.com/Yassellee/HiddenBench_ICML/blob/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1/src/hiddenbench/generation.py): `validate_task_candidate` | The default validator averages ten pre-discussion sessions and retains candidates meeting full-profile ≥0.8 and hidden-profile ≤0.2 accuracy. It checks model behavior, not a mechanical proof that every private fact is necessary. This distinction should inform any external transfer-task validation. |
+| [`paper_result_validation.md`](https://github.com/Yassellee/HiddenBench_ICML/blob/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1/docs/paper_result_validation.md) | The authors report that released-result recomputation matches Figure 3's rounded metrics. We read their report; we did not independently reproduce it. The inspected baseline simulator and prompt hooks do not establish reproduction of every ablation; a dedicated §6.4 implementation was not located in the inspected tree. |
+
+**Implication for our design:** retain C/E as a proposed pre-task protocol contrast
+before fresh private facts, with matched vignette content and formal work. It may
+teach information-sharing strategies; an outcome difference would not identify
+warmth or rapport as a mechanism. Preserve repeated-team/block inference rather
+than treating agent votes or messages as independent replicates. Our evaluator
+intentionally handles tied optima. Current role witnesses establish only a
+feasibility-changing subset; they do not prove a role is necessary for every
+optimum. This comparison does not propose changing those semantics.
+
+**Version and license declarations:** the pinned repository's [LICENSE](https://github.com/Yassellee/HiddenBench_ICML/blob/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1/LICENSE)
+is MIT, copyright 2026 Yuxuan Li. Both author-hosted Hugging Face dataset cards
+declare MIT. The observed benchmark revision is
+[`1e3c25b1fd798c6717f4df0463edd3825c8e37f9`](https://huggingface.co/datasets/YuxuanLi1225/HiddenBench/commit/1e3c25b1fd798c6717f4df0463edd3825c8e37f9);
+the results revision is
+[`d3efe77cd4f06c22250b352d72df49bbdf1da3f5`](https://huggingface.co/datasets/YuxuanLi1225/HiddenBench-results/commit/d3efe77cd4f06c22250b352d72df49bbdf1da3f5).
+These establish identifiable versions and declared terms, not upstream rights for
+adapted human-study materials or file-level compliance. No task materials were
+copied, no models were called, and no effect sizes were borrowed.
 
 ## Author-deposited correction and license warning for L2
 
@@ -54,9 +97,9 @@ The deposit declares **CC BY 4.0 for data and MIT for source code**. This verifi
 the declared terms, not file-level compliance or analytic correctness. We inspected
 the primary record through the search service's indexed text after direct page
 retrieval failed; the archive was not downloaded or executed. Any adoption requires
-checking the exact files/version, attribution and result lineage. Other benchmark
-data/code licenses remain unverified here. No external task materials were copied
-into the repository.
+checking the exact files/version, attribution and result lineage. Apart from L1's
+declared terms above, other benchmark data/code licenses remain unverified here.
+No external task materials were copied into the repository.
 
 ## Implications for the proposed controls
 
@@ -86,14 +129,18 @@ current [project design](../../GOAL.md), not new empirical findings:
 
 ## What remains before BTT-002 can be complete
 
-- Read full methods, prompts and appendices for L1 and L3–L12; map which controls,
-  budgets, memory rules and outcome measures they already test. L2 was read in
-  full, but its released runs need independent reconciliation if used numerically.
+- Read full methods, prompts and appendices for L3–L12; map which controls,
+  budgets, memory rules and outcome measures they already test. L1's inspected
+  methods and pinned code now support the comparison above; exact ablation
+  prompts, run provenance, published-version equivalence and statistical
+  reproduction remain unverified. L2 was read in full, but its released runs need
+  independent reconciliation if used numerically.
 - Extend the targeted search beyond proposal seeds and this first small-talk
   search; record inclusion/exclusion decisions. This file is not evidence that no
   closer paper exists. Retrieve the original human hidden-profile sources too.
-- Audit licenses for any chosen external benchmark at the exact repository/data
-  revision. Decide with the researchers whether to use an external transfer task;
+- Audit file-level and upstream rights for any chosen external benchmark at the
+  exact repository/data revision; L1's declared MIT terms do not complete that
+  audit. Decide with the researchers whether to use an external transfer task;
   the synthetic generator does not automatically establish external validity.
 - Have Tanush and Dr. Gao review construct wording, sufficient controls,
   sociotechnical relevance, and ethics. Then approve a defensible gap statement
@@ -107,6 +154,15 @@ used as evidence.
 
 - **L1:** [PMLR publisher record and abstract](https://proceedings.mlr.press/v306/li26ej.html).
   Authors: Yuxuan Li, Aoi Naito, Hirokazu Shirado.
+  Full title: *Systematic Failures in Collective Reasoning under Distributed
+  Information in Multi-Agent LLMs*.
+  [Author manuscript v4 record](https://arxiv.org/abs/2505.11556v4),
+  [HTML](https://arxiv.org/html/2505.11556v4),
+  [PDF](https://arxiv.org/pdf/2505.11556v4).
+  [Publisher-linked artifact at the inspected commit](https://github.com/Yassellee/HiddenBench_ICML/tree/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1).
+  [Benchmark dataset card](https://huggingface.co/datasets/YuxuanLi1225/HiddenBench)
+  and [results card](https://huggingface.co/datasets/YuxuanLi1225/HiddenBench-results);
+  exact file links, observed revisions and license scope are recorded above.
 - **L2:** [DOI](https://doi.org/10.1145/3785651.3831525);
   [full ACM production HTML](https://camps.aptaracorp.com/ACM_PMS/PMS/ACM/CSCWCOMPANION26/87/a47d7633-8983-11f1-b513-16ffd757ba29/OUT/cscwcompanion26-87.html).
   Authors: Carlos Toxtli, Manuel Delaflor. This is a Companion paper, not a PACM HCI

@@ -89,4 +89,24 @@ claimed. Researcher guidance on goals, evaluation, scope and ethics is still nee
 - Isolated mock replay generation and static-only artifact validation passed: 522 files, no backend functions. Mock replay is demonstration data, not research observations.
 - Existing Starlette/httpx deprecation, npm proxy-configuration and large-bundle warnings remain; none failed the gate.
 
-Remote CI and merge are pending at this checkpoint. No deployment was performed.
+## Remote acceptance and continuation
+
+Source commit: `a6a44f8d6131710b23f3a5549f499a28e2546415`.
+[PR #4](https://github.com/UnknownGod2011/agent-social-lab/pull/4) merged as
+`cade7b959e3bd2b27f54368be72e7011c13a87f4` on 2026-12-08.
+[Research CI run 48080517736](https://github.com/UnknownGod2011/agent-social-lab/actions/runs/48080517736)
+passed: 250 tests in 179.62 seconds, frontend framing/build and 522-file static
+release validation. GitGuardian passed. CodeRabbit skipped review; independent
+worker review and lead integration review supplied the actual code review, not
+that skipped check. The final independent documentation/scope review found no
+blocking issue. Exact supplied-credential scanning passed for all eleven changed
+files before commit.
+
+BTT-003 is accepted. BTT-002 is the next task: complete the closest-method/prompt
+and version/license audit before scheduling the five-condition study. The follow-up
+matrix adds inspected HiddenBench methods and pinned artifact details, keeping
+remaining research gaps visible. Role witnesses do not require or imply unique
+optima; tied optima remain supported.
+
+No live provider inference or deployment was performed. The static output is
+release preparation; the existing Vercel integration remains unverified.
