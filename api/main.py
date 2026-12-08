@@ -83,7 +83,7 @@ def health():
     keys = app.state.pool.health()
     return {"status": "ok", "version": "2.0.0", "providers": {
         "mock": True, "gemini": {"configured_keys": len(keys), "model": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-            "credentials": keys, "quota_scope": "Project-wide; unknown credentials conservatively share a cooldown"},
+            "credentials": keys, "quota_scope": "Project/model limits are shared by keys in the same project; unknown ownership uses a conservative shared cooldown"},
         "deepseek": {"configured": bool(os.environ.get("DEEPSEEK_API_KEY")), "model": DEFAULT_MODEL,
                     "models": list(MODEL_PRICES), "pricing_basis": "Frozen peak USD per million tokens"},
         "openai": {"configured": bool(os.environ.get("OPENAI_API_KEY")), "live_verified": False}},

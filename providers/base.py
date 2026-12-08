@@ -21,6 +21,8 @@ class ProviderError(Exception):
         uncertain: bool = False,
         message: str | None = None,
         usage: dict[str, Any] | None = None,
+        pool_state: dict[str, Any] | None = None,
+        next_eligible_after: float | None = None,
     ) -> None:
         self.classification = classification
         self.retryable = retryable
@@ -28,6 +30,8 @@ class ProviderError(Exception):
         self.key_id = key_id
         self.uncertain = uncertain
         self.usage = usage or {}
+        self.pool_state = pool_state
+        self.next_eligible_after = next_eligible_after
         super().__init__(message or classification.replace("_", " "))
 
 
