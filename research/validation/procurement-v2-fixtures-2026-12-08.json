@@ -1,0 +1,133 @@
+{
+  "audit_version": 1,
+  "data_status": "Development-only software fixtures in all four namespace labels; not pilot, confirmatory, or external benchmark study data.",
+  "environment": "procurement_allocation_v2",
+  "fixture_digest_sha256": "b0e80b0612c7e46277da2a220625d94aebd20416eca869da50b08c06a0c1bb5a",
+  "fixtures": 1000,
+  "future_study_seeds": "Actual studies require fresh private high-entropy seeds; never reuse these public audit seeds.",
+  "per_split": 250,
+  "scope": "Exact scoring, constraints, tied extrema, declared relevance witnesses and role projection only; no calibrated-difficulty or novelty claim.",
+  "seed_start": 0,
+  "splits": {
+    "confirmatory": {
+      "canonical_optimum_supplier_counts": {
+        "0": 246,
+        "1": 242,
+        "2": 258,
+        "3": 257,
+        "4": 251,
+        "5": 246
+      },
+      "cases_with_tied_optima": 4,
+      "feasible_count_max": 771,
+      "feasible_count_min": 3,
+      "fixtures": 250,
+      "generation_attempt_max": 13,
+      "generation_attempt_mean": 1.612,
+      "objective_spread_max": 667,
+      "objective_spread_min": 57,
+      "score_comparisons": 750,
+      "verified_critical_fields": {
+        "finance.base_quotes": 68,
+        "finance.discount_amounts": 182,
+        "logistics.delivery_days": 155,
+        "logistics.shipping_compatible": 38,
+        "logistics.shipping_costs": 57,
+        "operations.capacities": 197,
+        "operations.risk_scores": 53,
+        "quality.certified": 39,
+        "quality.defect_bps": 211
+      }
+    },
+    "development": {
+      "canonical_optimum_supplier_counts": {
+        "0": 241,
+        "1": 254,
+        "2": 244,
+        "3": 246,
+        "4": 279,
+        "5": 236
+      },
+      "cases_with_tied_optima": 5,
+      "feasible_count_max": 347,
+      "feasible_count_min": 2,
+      "fixtures": 250,
+      "generation_attempt_max": 10,
+      "generation_attempt_mean": 1.832,
+      "objective_spread_max": 563,
+      "objective_spread_min": 51,
+      "score_comparisons": 749,
+      "verified_critical_fields": {
+        "finance.base_quotes": 65,
+        "finance.discount_amounts": 185,
+        "logistics.delivery_days": 161,
+        "logistics.shipping_compatible": 36,
+        "logistics.shipping_costs": 53,
+        "operations.capacities": 199,
+        "operations.risk_scores": 51,
+        "quality.certified": 46,
+        "quality.defect_bps": 204
+      }
+    },
+    "external": {
+      "canonical_optimum_supplier_counts": {
+        "0": 241,
+        "1": 239,
+        "2": 257,
+        "3": 238,
+        "4": 262,
+        "5": 263
+      },
+      "cases_with_tied_optima": 8,
+      "feasible_count_max": 537,
+      "feasible_count_min": 2,
+      "fixtures": 250,
+      "generation_attempt_max": 9,
+      "generation_attempt_mean": 1.712,
+      "objective_spread_max": 741,
+      "objective_spread_min": 50,
+      "score_comparisons": 744,
+      "verified_critical_fields": {
+        "finance.base_quotes": 57,
+        "finance.discount_amounts": 193,
+        "logistics.delivery_days": 147,
+        "logistics.shipping_compatible": 47,
+        "logistics.shipping_costs": 56,
+        "operations.capacities": 197,
+        "operations.risk_scores": 53,
+        "quality.certified": 43,
+        "quality.defect_bps": 207
+      }
+    },
+    "pilot": {
+      "canonical_optimum_supplier_counts": {
+        "0": 253,
+        "1": 259,
+        "2": 244,
+        "3": 238,
+        "4": 248,
+        "5": 258
+      },
+      "cases_with_tied_optima": 4,
+      "feasible_count_max": 348,
+      "feasible_count_min": 2,
+      "fixtures": 250,
+      "generation_attempt_max": 10,
+      "generation_attempt_mean": 1.796,
+      "objective_spread_max": 583,
+      "objective_spread_min": 56,
+      "score_comparisons": 747,
+      "verified_critical_fields": {
+        "finance.base_quotes": 51,
+        "finance.discount_amounts": 199,
+        "logistics.delivery_days": 151,
+        "logistics.shipping_compatible": 47,
+        "logistics.shipping_costs": 52,
+        "operations.capacities": 204,
+        "operations.risk_scores": 46,
+        "quality.certified": 41,
+        "quality.defect_bps": 209
+      }
+    }
+  }
+}

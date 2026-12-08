@@ -43,7 +43,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-003",
-  "next_action": "Implement isolated procurement_v2 generator/evaluator and independent verification; verify publication deadlines and closest work. Root owns integration; implementation and reference tests have disjoint owners.",
+  "next_action": "Open and merge the standalone v2 task after remote CI and independent review; local 250-test/public-release gate passed. Then finish BTT-002 full prompt/method comparisons and exact-version dataset/license review; keep difficulty uncalibrated and do not launch live studies.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -86,11 +86,12 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   ],
   "last_checkpoint": {
     "date": "2026-12-08",
-    "summary": "Foundation merged via PR #2 at d07d5ecfa9268629966ee29f85d7bcfae18fc177 after green Research CI and independent review. Hourly task created and enabled; first scheduled execution not yet observed. Next BTT-003; manuscript setup follows literature verification. No confirmatory study or automatic paid calls launched.",
+    "summary": "Standalone procurement_v2 verified against an independent reference across 1000 development fixtures, 2990 score comparisons and 4000 role witnesses. Full release gate passed 250 tests, frontend build and isolated static replay validation. Literature matrix/opportunity tracker added; BTT-002 remains partial and remote CI/merge is pending.",
     "evidence": [
-      "research/validation/baseline-2026-12-08.md",
-      "research/validation/foundation-2026-12-08.md",
-      "research/validation/provider-smoke-2026-12-08.json"
+      "research/validation/procurement-v2-2026-12-08.md",
+      "research/validation/procurement-v2-fixtures-2026-12-08.json",
+      "research/opportunities.md",
+      "research/literature/closest-work.md"
     ]
   },
   "tasks": {
@@ -119,15 +120,21 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
         "BTT-001"
       ],
       "acceptance": "Primary-source matrix verifies novelty overlap, construct definitions, dataset licenses, target venue fit and current official deadlines; record researcher decisions still needed.",
-      "evidence": []
+      "evidence": [
+        "research/opportunities.md",
+        "research/literature/closest-work.md"
+      ]
     },
     "BTT-003": {
-      "status": "in_progress",
+      "status": "review",
       "depends_on": [
         "BTT-000"
       ],
       "acceptance": "Implement procurement_allocation_v2 as a separate version, deterministic seeded generator and independent exact evaluator; verify constraints, ties, score formula, missing outputs, role isolation and at least 1000 generated fixtures.",
-      "evidence": []
+      "evidence": [
+        "research/validation/procurement-v2-2026-12-08.md",
+        "research/validation/procurement-v2-fixtures-2026-12-08.json"
+      ]
     },
     "BTT-004": {
       "status": "todo",
@@ -337,9 +344,14 @@ and records returned versions. Do not resume old registered blocks under new cod
 Baseline is a Python FastAPI API (`api/`), domain and scheduler (`engine/`), REST
 adapters (`providers/`), SQLite event ledger (`storage/`), React/TypeScript/Vite
 frontend (`web/`) and scripts/tests. It has **three arms** and
-`supplier_selection_v1`, not the proposed five-arm allocation study. Existing
-small talk selects catalog utterances. Free reciprocal work-adjacent conversation,
-formal and yoked controls, v2 tasks and revised analysis are still to be built.
+`supplier_selection_v1`, not the proposed five-arm allocation study. A standalone
+[procurement v2 core](docs/PROCUREMENT_V2.md) now implements generated cases, private
+role views and independently checked exact scoring. Its 1,000 audited fixtures are
+software tests, not pilot data. It is not yet connected to the API or study runner.
+Existing small talk selects catalog utterances. Free reciprocal work-adjacent
+conversation, formal and yoked controls, runner integration and revised analysis
+are still to be built. Prototype difficulty needs baseline calibration; per-role
+relevance witnesses are not an exhaustive process-metric denominator.
 Preserve legacy replay and study implementation hashes. Add v2 rather than silently
 relabeling old runs. Do not rebuild the frontend or move working directories.
 
@@ -351,8 +363,9 @@ follows from these software checks.
 ## Development sequence and acceptance
 
 The state block contains the complete BTT-000 through BTT-017 roadmap and dependencies.
-First finish provider reliability and research CI. Then implement the exact v2
-benchmark while verifying closest literature and construct validity. Follow with
+Provider reliability and research CI are established. The separate exact v2 core
+is implemented; the next research gate is full closest-method/prompt comparison,
+construct definitions and exact-version license review. Follow with
 five-arm scheduling, instrumentation, headless execution and process metrics.
 Calibration/pilot lead to power analysis, researcher review and protocol freeze;
 only then execute main and replication cohorts. Build the manuscript from verified
@@ -386,9 +399,13 @@ All runtimes must enforce study/global caps and checkpoint on depletion.
 outline. Write methods only after their implementation is verified; fill results
 only from frozen analysis outputs. Verify source metadata and maintain claim links.
 Dr. Gao and Tanush control interpretation, authorship, disclosure and submission.
-CSCW/PACM HCI is the proposed target, conditional on scope review. The original
-proposal's AAMAS/ACL opportunities and dates are leads that BTT-002 must recheck
-against official calls. Track opportunities weekly, not by scraping every hour.
+CSCW/PACM HCI is the proposed target, conditional on scope review. The
+[opportunity tracker](research/opportunities.md) records verified rolling CSCW
+submissions and the AAMAS 2027 demo deadline; the workshop date is explicitly a
+recommendation pending individual CFPs. The [closest-work matrix](research/literature/closest-work.md)
+records twelve papers and reading coverage. BTT-002 remains incomplete until full
+methods/prompts and reuse licenses are reviewed. Track opportunities weekly, not
+by scraping every hour; recheck the selected official call before submission.
 
 ## Human decisions that remain
 

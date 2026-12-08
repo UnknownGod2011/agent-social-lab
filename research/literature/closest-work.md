@@ -1,0 +1,152 @@
+# Closest work and controls: bounded first pass
+
+**Verified:** 2026-12-08. **Task:** BTT-002, partial. **Research base:**
+`93a7138f1972bcd8f3967c4bd2dc63601b577970`.
+
+This is an evidence matrix for the proposed design, not a systematic review or a
+claim of priority. Publication metadata and the specific supported observations
+below were checked against publisher, author, or author-deposited sources.
+Full-text coverage is stated rather than implied. Neither provider inference nor
+reanalysis of external results was performed. The historical proposal remains
+unchanged.
+
+## Current assessment
+
+**Broad novelty claims are not defensible.** Distributed-information failures,
+communication protocols, information sharing versus integration, social prompting,
+and collaboration benchmarks are already studied. [L1–L6, L9–L12] Small talk also
+appears explicitly in prior LLM social-interaction evaluation. [L8]
+
+The narrower **candidate contribution** is the controlled comparison of reciprocal
+informal work-adjacent conversation with a formal discussion of the same vignettes,
+before new private task facts arrive, under equal formal work opportunities and
+objective repeated-team outcomes. That combination still needs full prompt-level
+comparison against closest work and researcher review. No source in this bounded
+pass establishes that the combination is unprecedented.
+
+## Evidence matrix
+
+| Work and verified publication status | What the inspected primary source supports | Overlap and consequence for this study |
+| --- | --- | --- |
+| **L1 — Li, Naito & Shirado (2026), HiddenBench.** ICML 2026; PMLR 306:69250–69268. Publisher metadata and abstract inspected; full PDF not retrieved. | A 65-task hidden-profile benchmark evaluates collective reasoning when evidence is distributed, compares it with complete-information individual reasoning, and reports benefits from a structured communication protocol. | Hidden-information tasks and “better communication improves decisions” are already occupied. Inspect their exact protocol/prompts before making a distinguishing claim. Complete-information and isolated-agent development baselines can help show whether our task measures integration rather than mere task difficulty. |
+| **L2 — Toxtli & Delaflor (2026), Hidden Profile Decision Making in Multi-Agent LLM Groups.** CSCW Companion 2026, 5-page exploratory poster paper; DOI `10.1145/3785651.3831525`. Full publisher-production HTML inspected, especially §§3–5. | Three-agent hiring groups compare synchronous/asynchronous channels and shared/hidden information. The paper distinguishes surfacing facts from integrating them and discusses a post-review length-only control. | Very close conceptual and CSCW overlap. Communication volume, context available at composition, vote parsing, and checkpoint availability are confounds to address explicitly. **Do not use its headline effect sizes or p-values for our power plan without resolving the authors' deposit warnings below.** |
+| **L3 — Akata et al. (2025), Playing repeated games with large language models.** *Nature Human Behaviour* 9:1380–1390; DOI `10.1038/s41562-025-02172-y`. Publisher abstract/indexed article passages inspected; full text not retrieved. | Repeated games test cooperation/coordination with other models, strategies and people. Opponent information and social chain-of-thought prompting alter behavior and can improve coordination. | A conversation about colleagues' preferences may work through partner modeling or strategic preparation. The formal and private-reflection controls matter; a gain would not isolate warmth, rapport, or an emotional state. |
+| **L4 — Zhu et al. (2025), MultiAgentBench.** ACL 2025 long paper, pp. 8580–8622; DOI `10.18653/v1/2025.acl-long.421`. ACL metadata and abstract inspected. | Multiagent tasks measure completion and collaboration through milestones; the work compares communication topologies and group-discussion/cognitive-planning strategies. | Coordination and process metrics are not themselves new. Explain the value of exact objective scoring and the causal pre-task manipulation; do not claim general superiority from one synthetic procurement domain. Full methods and task licenses still need inspection before any reuse. |
+| **L5 — Qian et al. (2026), CollabBench.** ICML 2026; PMLR 306:100787–100848. Publisher metadata and abstract inspected. | Cooperative-game agents are evaluated/trained with varied player profiles; the approach combines task efficiency and affective adaptation in its reward design. | Socially responsive collaboration is prior work. Our claim should concern a fixed-model protocol intervention, not training gains or simulated affect as evidence of real emotion. Do not treat their affective metric as validated for our agents. |
+| **L6 — Babu et al. (2026), Consilience.** Author preprint, `arXiv:2608.20564v1`, submitted 20 August 2026. Abstract and version record inspected; peer-reviewed publication not verified. | A controller selects speakers and communication actions using uncertainty, disagreement, evidence gain, redundancy and premature consensus in hidden-profile reasoning. | Evidence routing, challenging and early-consensus measures overlap strongly. Distinguish our fixed pre-task intervention from adaptive within-task control. Do not quote the preprint's guarantee as established for our system or ignore its additional computation when comparing costs. |
+| **L7 — Methot, Rosado-Solomon, Downes & Gabriel (2021), Office Chitchat as a Social Ritual.** *Academy of Management Journal* 64(5):1445–1471; DOI `10.5465/amj.2018.1474`. Publisher metadata and authors' Rutgers abstract inspected. | A three-week human experience-sampling study concerns everyday non-core-task conversation and reports both positive social-emotional associations and disruption of work engagement. | Human motivation, not evidence of the same mechanism in LLMs. Vignettes about questioning, uncertainty and collaboration preferences may be useful preparation rather than ordinary small talk. Retain the more precise intervention label and allow harmful/null effects. |
+| **L8 — Liang, Zhu & Yang (2024), AntEval.** Author preprint, `arXiv:2401.06509v3`, 5 March 2024; record calls it preliminary ongoing work. Abstract and version record inspected. | Evaluates multi-character LLM social interaction, explicitly including small talk, with information-exchange and expressiveness metrics. | Prevents “first study of LLM small talk” language. Read the full task/metric specification before deciding whether it is a measurement baseline; social-interaction quality and later objective team performance are different outcomes. |
+| **L9 — Zhang et al. (2026), SILO-BENCH.** ACL 2026 long paper, pp. 29379–29398; DOI `10.18653/v1/2026.acl-long.1354`. Publisher metadata and abstract inspected. | Thirty algorithmic tasks vary information-sharing complexity, protocol, agent count and model. Evaluation separates exact success, token consumption and communication density; the authors report that active communication does not ensure effective distributed reasoning. | Distributed-information coordination and these resource/process metrics have direct prior art. Report correctness independently of message volume, and distinguish our fixed small-team pre-task intervention from scalable algorithmic coordination. Role-free tasks may provide a transfer comparison after license/method review. |
+| **L10 — Madmoun & Lahlou (2026), Communication Enables Cooperation in LLM Agents.** EACL 2026 short-paper proceedings, pp. 307–321; DOI `10.18653/v1/2026.eacl-short.23`. Publisher metadata and abstract inspected. | A one-word cheap-talk channel is tested in a four-player Stag Hunt; a separate curriculum comparison examines cooperation in repeated social dilemmas. The authors warn that prior game experience can teach strategically pessimistic expectations. | Direct communication and preparatory experience already influence cooperation. Same-vignette informal/formal controls should check what coordination rules or expectations were learned, not just friendliness. The abstract does not establish a test of our pre-task work-adjacent reciprocal conversation. Do not borrow its effects for power planning. |
+| **L11 — Zhang et al. (2024), Exploring Collaboration Mechanisms for LLM Agents: A Social Psychology View.** ACL 2024 long paper, pp. 14544–14607; DOI `10.18653/v1/2024.acl-long.782`. Publisher metadata and abstract inspected. | Four prompted societies combine easy-going/overconfident traits with debate/reflection, evaluating benchmark performance and token efficiency. The authors interpret patterns using conformity and consensus theories. | Socially framed prompting and reflection/debate are not new. Inspect exact prompts for overlap with our instructions about uncertainty, questioning and preferences. Treat behavior labels as operational measures, not evidence that agents possess human psychological states. |
+| **L12 — Eichhorn et al. (2026), Frontier LLM Agents Voluntarily Communicate (Similar to Human Social Learning).** Author preprint, `arXiv:2611.35556`, submitted 26 November 2026; peer-reviewed publication not verified. Primary arXiv indexed abstract inspected after direct retrieval failed. | Five copies of a model fit hidden functions in private workspaces with shared communication opportunities. The study varies query budget and overlap in peers' information to examine when agents communicate voluntarily. | Communication can respond to instrumental information value and task difficulty. Distinguish within-task social learning from conversation before fresh private evidence. Measure information availability and resources alongside outcomes; no full-method or causal-effect claim is inferred from this abstract. |
+
+## Author-deposited correction and license warning for L2
+
+The authors' **Zenodo v1.0.0 deposit, published 12 November 2026** [D1], states
+that corrected data do not match all published poster numbers: model identity and
+cell counts differ, and two models' original votes were not parsed. It says the
+length-only control matches the poster analysis, but no inferential-statistics
+script is included. These are authors' disclosures, not an independent replication
+by this project. Do not repeat the poster's numeric findings as reconciled facts.
+
+The deposit declares **CC BY 4.0 for data and MIT for source code**. This verifies
+the declared terms, not file-level compliance or analytic correctness. We inspected
+the primary record through the search service's indexed text after direct page
+retrieval failed; the archive was not downloaded or executed. Any adoption requires
+checking the exact files/version, attribution and result lineage. Other benchmark
+data/code licenses remain unverified here. No external task materials were copied
+into the repository.
+
+## Implications for the proposed controls
+
+The following are methodological judgments based on the overlap above and the
+current [project design](../../GOAL.md), not new empirical findings:
+
+1. **C versus E is a protocol contrast.** Matching vignette topics and formal work
+   helps, but informal and formal exchanges may still differ in semantics,
+   perspective taking, elaboration, or instructions learned. Do not relabel the
+   contrast as the causal effect of emotional warmth.
+2. **D is exposure plus comprehension.** Its comprehension calls add processing;
+   it is not passive reading. Preserve the exact C transcript, document the
+   additional processing, and specify missing-yoke handling before collection.
+3. **Match and report resources.** Equal call counts and output caps do not ensure
+   equal realized tokens, latency, context, or reasoning compute. Measure them;
+   keep communication dose separate from benefit. A is a lower-call work-only
+   reference, not a fully compute-matched control.
+4. **Keep private evidence private until after intervention.** A discussion of
+   current facts would be extra task solving. Freeze history/truncation rules and
+   inspect role isolation so that repeated cases do not introduce unequal memory.
+5. **Separate sharing, integration and correctness.** Evidence appearing in a
+   transcript or cited by a coordinator is not proof it changed the decision.
+   Validate the process rubric independently of the exact final-score evaluator.
+6. **Retain invalid decisions and infrastructure errors separately.** A corrected
+   parser is a versioned measurement change. Preserve original records and do not
+   hide failed decisions with repeated model sampling or fabricated outcomes.
+
+## What remains before BTT-002 can be complete
+
+- Read full methods, prompts and appendices for L1 and L3–L12; map which controls,
+  budgets, memory rules and outcome measures they already test. L2 was read in
+  full, but its released runs need independent reconciliation if used numerically.
+- Extend the targeted search beyond proposal seeds and this first small-talk
+  search; record inclusion/exclusion decisions. This file is not evidence that no
+  closer paper exists. Retrieve the original human hidden-profile sources too.
+- Audit licenses for any chosen external benchmark at the exact repository/data
+  revision. Decide with the researchers whether to use an external transfer task;
+  the synthetic generator does not automatically establish external validity.
+- Have Tanush and Dr. Gao review construct wording, sufficient controls,
+  sociotechnical relevance, and ethics. Then approve a defensible gap statement
+  and venue fit. No protocol or hypothesis has been amended by this file.
+
+## Primary source register
+
+All checks below are dated **2026-12-08**. Links are primary papers or the
+authors'/publishers' records; search-result commentary by third parties was not
+used as evidence.
+
+- **L1:** [PMLR publisher record and abstract](https://proceedings.mlr.press/v306/li26ej.html).
+  Authors: Yuxuan Li, Aoi Naito, Hirokazu Shirado.
+- **L2:** [DOI](https://doi.org/10.1145/3785651.3831525);
+  [full ACM production HTML](https://camps.aptaracorp.com/ACM_PMS/PMS/ACM/CSCWCOMPANION26/87/a47d7633-8983-11f1-b513-16ffd757ba29/OUT/cscwcompanion26-87.html).
+  Authors: Carlos Toxtli, Manuel Delaflor. This is a Companion paper, not a PACM HCI
+  full journal paper.
+- **L3:** [Nature publisher record](https://www.nature.com/articles/s41562-025-02172-y).
+  Authors: Elif Akata, Lion Schulz, Julian Coda-Forno, Seong Joon Oh, Matthias
+  Bethge, Eric Schulz. Direct retrieval failed; the publisher's indexed abstract
+  and article passage supported the limited summary above.
+- **L4:** [ACL Anthology paper record](https://aclanthology.org/2025.acl-long.421/).
+  Authors: Kunlun Zhu, Hongyi Du, Zhaochen Hong, Xiaocheng Yang, Shuyi Guo, Zhe Wang,
+  Zhenhailong Wang, Cheng Qian, Xiangru Tang, Heng Ji, Jiaxuan You.
+- **L5:** [PMLR publisher record](https://proceedings.mlr.press/v306/qian26c.html).
+  Authors: Hong Qian, Yuanhao Liu, Zihan Zhou, Zongbao Zhang, Hanjie Ge, Haotian
+  Shi, Liang Dou, Xiangfeng Wang, Jing-Wen Yang, Aimin Zhou.
+- **L6:** [Versioned author preprint](https://arxiv.org/abs/2608.20564v1).
+  Full title: *Consilience: Conformally Calibrated Communication Control for
+  Hidden-Profile Multi-Agent Reasoning*. Authors: Abhijith Babu, Ramneet Kaur,
+  Vishal Pramanik, Olivera Kotevska, Nathaniel D. Bastian, Susmit Jha, Sunny Raj,
+  Yanzhao Wu, Sumit Kumar Jha, Anirban Roy.
+- **L7:** [Publisher DOI](https://doi.org/10.5465/amj.2018.1474);
+  [Rutgers author/institution record and abstract](https://www.researchwithrutgers.org/en/publications/office-chitchat-as-a-social-ritual-the-uplifting-yet-distracting-/).
+  Full title: *Office Chitchat as a Social Ritual: The Uplifting Yet Distracting
+  Effects of Daily Small Talk at Work*.
+- **L8:** [Versioned author preprint](https://arxiv.org/abs/2401.06509v3).
+  Full title: *AntEval: Evaluation of Social Interaction Competencies in
+  LLM-Driven Agents*. Authors: Yuanzhi Liang, Linchao Zhu, Yi Yang.
+- **L9:** [ACL Anthology paper record](https://aclanthology.org/2026.acl-long.1354/).
+  Full title: *SILO-BENCH: A Scalable Environment for Evaluating Distributed
+  Coordination in Multi-Agent LLM Systems*. Authors: Yuzhe Zhang, Feiran Liu,
+  Yi Shan, Xinyi Huang, Xin Yang, Yueqi Zhu, Xuxin Cheng, Cao Liu, Ke Zeng,
+  Terry Jingchen Zhang, Wenyuan Jiang.
+- **L10:** [ACL Anthology paper record](https://aclanthology.org/2026.eacl-short.23/).
+  Full title: *Communication Enables Cooperation in LLM Agents: A Comparison with
+  Curriculum-Based Approaches*. Authors: Hachem Madmoun, Salem Lahlou.
+- **L11:** [ACL Anthology paper record](https://aclanthology.org/2024.acl-long.782/).
+  Authors: Jintian Zhang, Xin Xu, Ningyu Zhang, Ruibo Liu, Bryan Hooi, Shumin Deng.
+- **L12:** [Author preprint record](https://arxiv.org/abs/2611.35556).
+  Authors: Edward Eichhorn, Mona Schirmer, Colette Baek, Michael Muthukrishna.
+  The primary arXiv search result supplied the abstract, author list and submission
+  date; direct page retrieval failed. Third-party mirrors were not used.
+- **D1:** [Authors' Zenodo dataset record, v1.0.0](https://zenodo.org/records/24179025),
+  DOI `10.5281/zenodo.24179025`: corrected-run limitations and declared licenses.
+
