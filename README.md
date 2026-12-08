@@ -4,6 +4,8 @@ A local laboratory for testing whether a non-task conversation changes the subse
 
 **Start with [GOAL.md](GOAL.md)** for the authoritative research direction, verified progress, next task, and blockers. The current application implements the legacy three-condition study; the proposed five-condition allocation experiment is still under development. The [legacy protocol](docs/RESEARCH_PROTOCOL.md) documents the existing implementation.
 
+The new [procurement v2 task core](docs/PROCUREMENT_V2.md) is available separately: four private role views, six-lot allocations, and exact independently checked scoring. It is not yet connected to the live study UI or scheduler. The [publication tracker](research/opportunities.md) and [closest-work matrix](research/literature/closest-work.md) distinguish verified sources from remaining research decisions.
+
 ## Hosted review build
 
 Open the [Vercel demo](https://beyond-task-talk-lab-preview.vercel.app) to watch a synthetic run, scrub the actual event ledger, inspect supplier scorecards, compare decisions, and download study data. Live runs and study registration use the private app described below. The [next study plan](docs/NEXT_STUDY.md) specifies the proposed transcript control, measurements, and evidence milestones.
