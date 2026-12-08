@@ -34,12 +34,16 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "active_branch": "research/btt-work",
   "active_pr": null,
   "tracking_issue": 1,
-  "lease": null,
+  "lease": {
+    "run_id": "manual-btt003-20261208",
+    "acquired_at": "2026-12-08T14:04:12Z",
+    "expires_at": "2026-12-08T15:04:12.000Z"
+  },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-003",
-  "next_action": "Read proposed v2 task specification and current supplier v1 code. Implement a separate deterministic procurement_allocation_v2 generator, role views and independent exhaustive evaluator with constraint/score/isolation fixtures; keep it disconnected from legacy registered studies until accepted.",
+  "next_action": "Implement isolated procurement_v2 generator/evaluator and independent verification; verify publication deadlines and closest work. Root owns integration; implementation and reference tests have disjoint owners.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -110,7 +114,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-002": {
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [
         "BTT-001"
       ],
@@ -118,7 +122,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "evidence": []
     },
     "BTT-003": {
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [
         "BTT-000"
       ],
