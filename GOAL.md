@@ -29,22 +29,23 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "repository": "UnknownGod2011/agent-social-lab",
   "baseline_sha": "06ef2a819d9a29bd89361c5528816ace67d8aba6",
   "protocol_status": "proposed",
-  "automation_enabled": false,
-  "automation_id": null,
-  "active_branch": "research/btt-provider-foundation",
+  "automation_enabled": true,
+  "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
+  "active_branch": "research/btt-work",
   "active_pr": null,
   "tracking_issue": 1,
   "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
-  "next_task": "BTT-000",
-  "next_action": "Verify final local release and GitHub CI, merge the reviewed foundation PR, then activate the hourly worker and start BTT-003.",
+  "next_task": "BTT-003",
+  "next_action": "Read proposed v2 task specification and current supplier v1 code. Implement a separate deterministic procurement_allocation_v2 generator, role views and independent exhaustive evaluator with constraint/score/isolation fixtures; keep it disconnected from legacy registered studies until accepted.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
     "BTT-003",
     "BTT-002",
+    "BTT-015",
     "BTT-004",
     "BTT-005",
     "BTT-006",
@@ -56,7 +57,6 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
     "BTT-012",
     "BTT-013",
     "BTT-014",
-    "BTT-015",
     "BTT-016",
     "BTT-017"
   ],
@@ -65,7 +65,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "id": "durable-secrets",
       "scope": "automated-live-provider-calls",
       "owner": "repository owner",
-      "detail": "Connected GitHub tools can modify code but do not expose secret-store writes. User deferred connecting the signed-in browser. Session credentials are not durable; offline engineering and verification continue."
+      "detail": "Connected GitHub tools can modify code but do not expose secret-store writes. Browser extension retry still reports that the originating browser context is required. Session credentials are not durable; offline engineering and verification continue. No repeated setup notification needed."
     },
     {
       "id": "study-freeze",
@@ -82,7 +82,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   ],
   "last_checkpoint": {
     "date": "2026-12-08",
-    "summary": "Provider/scheduler reliability and offline release gates implemented and independently reviewed. Bounded smoke calls succeeded across DeepSeek plus eight Gemini credentials. Foundation pending remote CI/merge; no research cohort launched.",
+    "summary": "Foundation merged via PR #2 at d07d5ecfa9268629966ee29f85d7bcfae18fc177 after green Research CI and independent review. Hourly task created and enabled; first scheduled execution not yet observed. Next BTT-003; manuscript setup follows literature verification. No confirmatory study or automatic paid calls launched.",
     "evidence": [
       "research/validation/baseline-2026-12-08.md",
       "research/validation/foundation-2026-12-08.md",
@@ -91,7 +91,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   },
   "tasks": {
     "BTT-000": {
-      "status": "review",
+      "status": "done",
       "depends_on": [
         "BTT-001"
       ],
@@ -243,7 +243,23 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "acceptance": "Resolve independent review findings; validate current venue rules; authors control submission and presentation commitments.",
       "evidence": []
     }
-  }
+  },
+  "automation_status": {
+    "schedule": "hourly",
+    "timezone": "Asia/Kolkata",
+    "enabled_confirmed": true,
+    "first_scheduled_run_verified": false,
+    "environment": "inherited; runtime details were not returned at creation"
+  },
+  "notifications": [
+    {
+      "key": "foundation-merged-hourly-enabled",
+      "channel": "email",
+      "date": "2026-12-08",
+      "status": "sent",
+      "summary": "Verified foundation merge and hourly activation; durable-secret and Vercel access remain deferred. Do not repeat this notice unless status changes."
+    }
+  ]
 }
 ```
 <!-- btt-state:end -->

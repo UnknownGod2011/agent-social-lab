@@ -88,5 +88,19 @@ Final local command: `.venv/bin/python scripts/build_public_release.py`.
 - `git diff --check` passed; all changed files were scanned against the supplied
   credential values with no matches.
 
-Remote CI/merge is pending at this checkpoint. Do not mark BTT-000 done until the
-reviewed PR has actually merged. Deployment remains separately unverified.
+GitHub [Research CI run 48072822238](https://github.com/UnknownGod2011/agent-social-lab/actions/runs/48072822238)
+completed successfully on source commit `875d907c5384dfa2afc4bdf34bdd53c04475cb98`.
+Its job logs independently confirm 169 tests and the validated 522-file static
+artifact. GitGuardian passed; CodeRabbit was skipped and is not claimed as a review.
+[PR #2](https://github.com/UnknownGod2011/agent-social-lab/pull/2) merged as
+`d07d5ecfa9268629966ee29f85d7bcfae18fc177` after all checks completed.
+
+The hourly ChatGPT development task was created and returned enabled/active, with
+the user's Asia/Kolkata timezone. Its first scheduled execution is not yet observed.
+The saved environment selection is inherited; detailed runtime information was
+not returned. Each worker must verify available execution/GitHub capabilities,
+read current state, and report only actual completed checks.
+
+The persistent work branch is `research/btt-work`. BTT-003 is the next task; early
+manuscript work is prioritized after BTT-002 source verification. Durable live
+secrets and Vercel integration remain separately unverified.
