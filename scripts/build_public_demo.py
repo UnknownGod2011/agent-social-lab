@@ -103,6 +103,7 @@ def build(output):
     with tempfile.TemporaryDirectory(prefix="agent-lab-public-") as tmp, patch.dict(os.environ, {
         "LAB_DB": str(Path(tmp) / "fixture.sqlite3"), "PYTHON_DOTENV_DISABLED": "1",
         "GEMINI_API_KEYS": "", "GEMINI_API_KEY": "", "OPENAI_API_KEY": "", "DEEPSEEK_API_KEY": "",
+        "GEMINI_CREDENTIALS_JSON": "", "GEMINI_HEALTH_EPOCH": "1",
         "GEMINI_MODEL": "gemini-3.5-flash-lite",
     }):
         from api.main import app

@@ -2,6 +2,7 @@
 import asyncio
 import hashlib
 import json
+import math
 import random
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -159,14 +160,51 @@ class Scheduler:
     def status(self, run_id, status, **payload):
         return self.store.append(run_id, [{"event_type": "status_changed", "payload_json": {"status": status, **payload}}])
 
+    def pool_metadata(self, config, *, error=None, response=None):
+        """Persist only the pool's sanitized state and application-owned identifiers."""
+        if config.provider != "gemini":
+            return {}
+        state = getattr(error, "pool_state", None)
+        metadata = {"pool_state": state if state is not None else self.pool.snapshot_cooldowns(),
+                    "requested_model": config.model}
+        for name in ("credential_id", "project_id", "cooldown_scope", "affected_model", "response_id"):
+            value = getattr(error, name, None) if error is not None else (response or {}).get(name)
+            if value is not None:
+                metadata[name] = value
+        if error is not None:
+            for name, field in (("source_retry_after", "source_retry_after_seconds"),
+                                ("next_eligible_after", "next_eligible_after_seconds")):
+                value = getattr(error, name, None)
+                if value is not None:
+                    metadata[field] = value
+        return metadata
+
     async def recover(self):
-        for run in self.store.list():
-            if run["config"]["provider"] == "gemini":
-                for event in self.store.events(run["id"], event_type="provider_attempt_failed"):
-                    p = event["payload_json"]
-                    if p.get("classification") in {"rate_limited", "daily_quota_exhausted", "pool_cooldown", "provider_unavailable", "provider_timeout"}:
-                        deadline = datetime.fromisoformat(event["ts_utc"]) + timedelta(seconds=p.get("retry_after_seconds") or 0)
-                        self.pool.restore_cooldown(deadline.timestamp())
+        runs = self.store.list()
+        pool_events = [event for run in runs if run["config"]["provider"] == "gemini"
+                       for event in self.store.events(run["id"])
+                       if event["event_type"] in {"provider_wait", "provider_attempt_failed", "provider_attempt_completed"}]
+        # Restore every run's shared pool state before allowing any recovered run to dispatch.
+        for event in sorted(pool_events, key=lambda e: (e["ts_utc"], e["run_id"], e["seq"])):
+            p = event["payload_json"]
+            if p.get("pool_state") is not None:
+                self.pool.restore_cooldowns(p["pool_state"])
+            elif event["event_type"] == "provider_attempt_failed" and p.get("classification") in {
+                    "rate_limited", "daily_quota_exhausted", "pool_cooldown", "provider_unavailable", "provider_timeout"}:
+                # Old events do not identify a project/model; retain their conservative shared scope.
+                delay = p.get("retry_after_seconds")
+                try:
+                    if isinstance(delay, bool):
+                        continue
+                    delay = float(delay or 0)
+                    if not math.isfinite(delay) or delay < 0:
+                        continue
+                    deadline = datetime.fromisoformat(event["ts_utc"]).timestamp() + delay
+                except (TypeError, ValueError, OverflowError):
+                    continue
+                # The pool also rejects nonfinite or unrepresentable absolute deadlines.
+                self.pool.restore_cooldown(deadline)
+        for run in runs:
             if run["status"] in {"running", "pausing", "stopping"}:
                 if run.get("lease_until") and run["lease_until"] > utcnow().isoformat():
                     self.tasks[run["id"]] = asyncio.create_task(self.recover_after_lease(run["id"]))
@@ -358,6 +396,24 @@ class Scheduler:
             current = self.store.get(run_id)
             if current.get("control"):
                 return
+            if len(attempts) >= 4:
+                self.status(run_id, "provider_blocked", reason="Provider attempt limit reached for this turn")
+                return
+            if config.provider == "gemini":
+                try:
+                    self.pool.check_available(config.model)
+                except ProviderError as exc:
+                    # Eligibility waits are not generation attempts and consume no call/token allowance.
+                    delay = exc.next_eligible_after if exc.next_eligible_after is not None else exc.retry_after
+                    delay = max(0.0, delay if delay is not None else 1.0) if exc.retryable else None
+                    retry_at = (utcnow() + timedelta(seconds=delay)).isoformat() if delay is not None else None
+                    self.store.append(run_id, [{**common, "event_type": "provider_wait", "severity": "warning",
+                        "payload_json": {"logical_id": logical_id, "classification": exc.classification,
+                            "retryable": exc.retryable, "retry_after_seconds": delay, "retry_at": retry_at,
+                            "key_id": exc.key_id, **self.pool_metadata(config, error=exc)}}])
+                    self.store.runtime(run_id, retry_at=retry_at)
+                    self.status(run_id, "waiting_provider" if exc.retryable else "provider_blocked", reason=exc.classification)
+                    return
             self.store.append(run_id, [started])
             try:
                 provider = make_provider(config, self.pool)
@@ -375,7 +431,8 @@ class Scheduler:
                     "estimated_cost_usd": used.get("estimated_cost_usd", None if unknown else 0),
                     "payload_json": {"attempt_id": attempt_id, "logical_id": logical_id, "classification": exc.classification, "uncertain": unknown,
                         "total_tokens": used.get("total_tokens"), "thought_tokens": used.get("thought_tokens"), "cached_tokens": used.get("cached_tokens"),
-                        "system_fingerprint": used.get("system_fingerprint"), "retry_after_seconds": delay, "key_id": exc.key_id}}])
+                        "system_fingerprint": used.get("system_fingerprint"), "retry_after_seconds": delay, "key_id": exc.key_id,
+                        **self.pool_metadata(config, error=exc)}}])
                 if exc.retryable and count < 4:
                     self.store.runtime(run_id, retry_at=(utcnow() + timedelta(seconds=delay)).isoformat())
                     self.status(run_id, "waiting_provider", reason=exc.classification)
@@ -383,7 +440,7 @@ class Scheduler:
                     self.status(run_id, "provider_blocked", reason=exc.classification)
                 return
             except Exception as exc:
-                self.store.append(run_id, [{**common, "event_type": "provider_attempt_failed", "severity": "error", "payload_json": {"attempt_id": attempt_id, "logical_id": logical_id, "classification": "adapter_error", "uncertain": True, "exception_type": type(exc).__name__}}])
+                self.store.append(run_id, [{**common, "event_type": "provider_attempt_failed", "severity": "error", "payload_json": {"attempt_id": attempt_id, "logical_id": logical_id, "classification": "adapter_error", "uncertain": True, "exception_type": type(exc).__name__, **self.pool_metadata(config)}}])
                 self.status(run_id, "provider_blocked", reason="Adapter failed; reservation retained")
                 return
             finally:
@@ -396,7 +453,8 @@ class Scheduler:
                     "estimated_cost_usd": response.get("estimated_cost_usd"), "elapsed_ms": response.get("elapsed_ms"),
                     "payload_json": {"attempt_id": attempt_id, "logical_id": logical_id,
                         "thought_tokens": response.get("thought_tokens"), "cached_tokens": response.get("cached_tokens"), "total_tokens": response.get("total_tokens"),
-                        "system_fingerprint": response.get("system_fingerprint"), "actual_cost_usd": response.get("actual_cost_usd"), "key_id": response.get("key_id"), "uncertain": response.get("input_tokens") is None or response.get("output_tokens") is None or response.get("estimated_cost_usd") is None}}
+                        "system_fingerprint": response.get("system_fingerprint"), "actual_cost_usd": response.get("actual_cost_usd"), "key_id": response.get("key_id"), "uncertain": response.get("input_tokens") is None or response.get("output_tokens") is None or response.get("estimated_cost_usd") is None,
+                        **self.pool_metadata(config, response=response)}}
             latest = self.store.get(run_id)["state"]
             drafts = process_action(latest, arm, agent_id, response["action"])
             activity = {**common, "event_type": "talk_started" if step["phase"] == "break" else "work_started", "payload_json": {"location": "table" if arm == "C" and step["phase"] == "break" else "desk"}}

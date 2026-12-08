@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix web ci --ignore-scripts && python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.lock.txt",
+  "buildCommand": ".venv/bin/python scripts/build_public_release.py"
+}

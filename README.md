@@ -2,13 +2,21 @@
 
 A local laboratory for testing whether a non-task conversation changes the subsequent decisions of four-agent teams. Compare silent breaks, private writing and shared conversation using human-dialogue-informed stimuli, distributed supplier evidence, recorded model calls and independently re-scorable awards. The original rule-based task board remains available in Experiment.
 
-**Read the [research protocol and literature review](docs/RESEARCH_PROTOCOL.md)** for the hypotheses, choice of task, design, analysis, power planning and paper outline.
+**Start with [GOAL.md](GOAL.md)** for the authoritative research direction, verified progress, next task, and blockers. The current application implements the legacy three-condition study; the proposed five-condition allocation experiment is still under development. The [legacy protocol](docs/RESEARCH_PROTOCOL.md) documents the existing implementation.
 
 ## Hosted review build
 
 Open the [Vercel demo](https://beyond-task-talk-lab-preview.vercel.app) to watch a synthetic run, scrub the actual event ledger, inspect supplier scorecards, compare decisions, and download study data. Live runs and study registration use the private app described below. The [next study plan](docs/NEXT_STUDY.md) specifies the proposed transcript control, measurements, and evidence milestones.
 
-With the local dependencies installed and Vercel CLI signed in, run `.\scripts\deploy_preview.ps1` to build and repoint that URL. Add `-BuildOnly` to stage locally without publishing. The script reuses the existing public recording. A clean build without a staged archive opens an empty workspace. A visual deployment creates no experiments or provider calls. The initial deployment was classified as production by the CLI when it created the project. Subsequent calls explicitly target Preview.
+The new repository-root `vercel.json` prepares a tested, static-only GitHub build. It runs the backend tests, frontend test/build, generates explicitly mock replay data, checks for private material, and emits Vercel Build Output API assets. It publishes no research API or live database. See [release operations](docs/RELEASE_OPERATIONS.md) for setup, verification, and the connection status. The existing Vercel project integration has not yet been verified; committing this configuration alone does not prove deployment.
+
+With locked dependencies installed, build the candidate without deploying:
+
+```sh
+.venv/bin/python scripts/build_public_release.py
+```
+
+The older PowerShell `scripts/deploy_preview.ps1` remains available for manual preview deployment; it is not the new tested GitHub build path.
 
 ## Run locally
 
@@ -85,7 +93,7 @@ Restart the server after changing `.env`. Select Gemini and an available model w
 
 Adding `--generate` makes one bounded real generation request. A successful preflight alone does not prove generation or a full experiment works. See [the final handoff](docs/FINAL_HANDOFF.md) for the exact live verification achieved in this checkout.
 
-The pool rotates eligible credentials, disables invalid ones, respects Retry-After/Google RetryInfo, and uses bounded retries and a shared cooldown for unknown project ownership. **Multiple keys do not multiply a project's quota.** Daily quota exhaustion waits for reset instead of cycling around the limit. Errors pause/block the live run honestly; live runs never silently become mock runs.
+For numbered keys from different projects, use `GEMINI_CREDENTIALS_JSON` and `GEMINI_API_KEY_1`, `GEMINI_API_KEY_2`, and so on as documented in [provider operations](docs/PROVIDER_OPERATIONS.md). The pool respects project/model scopes, server retry instructions and Pacific daily reset. Unknown project ownership remains conservatively shared. **Multiple keys do not multiply a project's quota.** Scoped cooldowns survive recorded run recovery; pure waits do not spend a request attempt. Errors pause/block the live run honestly; live runs never silently become mock runs.
 
 Token costs are paid-equivalent estimates from configured rates, not proof that Google charged your account. The app cannot certify a key's billing tier. Provider-reported actual charges remain unavailable when the provider does not supply them. Every request attempt, including retries, consumes call allowance; uncertain requests retain their conservative reservation.
 
@@ -118,9 +126,12 @@ For frontend development, start the backend on port 8000, then run `npm --prefix
 | FastAPI controls, SSE, queries, exports | `api/` |
 | React console and original SVG office | `web/` |
 | Automated checks | `tests/` |
+| Authoritative task state and acceptance gates | [GOAL.md](GOAL.md) |
+| Autonomous worker and team responsibilities | [worker contract](research/automation/WORKER.md), [team model](research/automation/TEAM.md) |
+| Provider reliability and public releases | [provider operations](docs/PROVIDER_OPERATIONS.md), [release operations](docs/RELEASE_OPERATIONS.md) |
 | Architecture and message flow | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Scientific controls and limitations | [docs/EXPERIMENT_DESIGN.md](docs/EXPERIMENT_DESIGN.md) |
 | Inspected research sources | [docs/RESEARCH_REFERENCES.md](docs/RESEARCH_REFERENCES.md) |
 | Exact verification and remaining work | [docs/FINAL_HANDOFF.md](docs/FINAL_HANDOFF.md) |
 
-The runtime is a single-researcher loopback service. Public multi-user hosting, automated provider-backed isolation probes and executable repository maintenance remain future extensions. See the [research release verification](docs/RESEARCH_HANDOFF.md) and [human dialogue methods](docs/HUMAN_DIALOGUE.md).
+The research runtime is a single-researcher loopback service. Public multi-user hosting and provider-backed isolation probes remain future work. Hosted development automation follows the repository worker contract and is separate from the private experiment runtime. Historical handoffs describe the verification achieved at their own revisions; current status is in GOAL.
