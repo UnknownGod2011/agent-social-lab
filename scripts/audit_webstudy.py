@@ -41,9 +41,15 @@ def audit(folder: Path) -> dict:
         require(all(row[k] == v for k, v in original.items()), f"{label} mismatched assignment")
         repo = folder / label
         db = repo / ".git/objects"
-        require(repo.resolve() == folder.resolve() / label and db.resolve() == repo.resolve() / ".git/objects"
+        # A .git file or a commondir pointer can redirect Git even when the
+        # lexical objects paths are distinct. Only standalone stores qualify.
+        require(repo.resolve() == folder.resolve() / label and (repo / ".git").is_dir()
+                and db.is_dir() and db.resolve() == repo.resolve() / ".git/objects"
+                and not (repo / ".git/commondir").exists()
                 and not (db / "info/alternates").exists(), "Linked repository")
-        stores.add(db.resolve())
+        actual = Path(git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir"))
+        require(actual.resolve() == db.parent.resolve(), "Shared Git directory")
+        stores.add((db.stat().st_dev, db.stat().st_ino))
         require(not git(repo, "remote") and not git(repo, "status", "--porcelain"), f"{label} dirty or remote")
         commits = row["commits"]
         phases = ["starter", "build", "change"] if rehearsal else ["starter"]

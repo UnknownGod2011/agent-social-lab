@@ -150,3 +150,18 @@ def test_timeout_retains_prior_turns_and_records_failure_without_provider_detail
     assert len(journal) == 10 and all(json.loads(event)["valid"] for event in journal[:9])
     assert json.loads(journal[-1])["interruption"] == "TimeoutError"
     assert "provider info" not in journal[-1]
+
+
+@pytest.mark.parametrize("redirect", ["gitfile", "commondir"])
+def test_audit_rejects_shared_git_database(tmp_path, redirect):
+    from scripts.audit_webstudy import audit
+    target = tmp_path / "independent"
+    prepare(target, 19)
+    first, second = (target / name / ".git" for name in ("w01-01", "w01-02"))
+    if redirect == "gitfile":
+        first.rename(tmp_path / "original")
+        first.write_text(f"gitdir: {second}\n")
+    else:
+        (first / "commondir").write_text(f"{second}\n")
+    with pytest.raises(ValueError, match="Linked repository"):
+        audit(target)

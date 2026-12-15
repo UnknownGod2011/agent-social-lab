@@ -1,8 +1,45 @@
 # Beyond Task Talk Lab
 
-A local laboratory for testing whether a non-task conversation changes the subsequent decisions of four-agent teams. Compare silent breaks, private writing and shared conversation using human-dialogue-informed stimuli, distributed supplier evidence, recorded model calls and independently re-scorable awards. The original rule-based task board remains available in Experiment.
+**Current project — [the four-department website study](research/protocol/website-v1.md).**
+Does small talk before coding change how well teams handle a new feature when
+each developer gets only part of the requirements? The new protocol compares
+work only, hobby chat, informal feedback chat and formal feedback discussion.
+Private reflection is absent from this version. The older supplier studies,
+message histories and arm labels remain available for reproducibility.
 
-**Start with [GOAL.md](GOAL.md)** for the authoritative research direction, verified progress, next task, and blockers. The current application implements the legacy three-condition study; the proposed five-condition allocation experiment is still under development. The [legacy protocol](docs/RESEARCH_PROTOCOL.md) documents the existing implementation.
+[GOAL.md](GOAL.md) has the current task and release status. This is an offline
+development milestone. No model results, remote team repositories or Vercel
+deployments are implied.
+
+## Try the website study
+
+Open **Websites** in the built lab or append `#websites`. Compare who sees a
+change in Split versus Shared mode. Select a developer, post a requirement
+and switch teams to see the separate boards. This manual exercise uses public
+example cards and never runs a model. The legacy controls still run the
+[older protocol](docs/RESEARCH_PROTOCOL.md).
+
+From the repo root with Git, Node and the locked dependencies installed, use
+fresh output paths. The portable walkthrough also works as a local HTML file.
+
+```sh
+node web/scripts/export-evidence.mjs websites.html --websites
+python scripts/website_lab.py plan --pilot
+python scripts/website_lab.py init --pilot --out data/pilot-draft
+python scripts/audit_webstudy.py data/pilot-draft
+python scripts/website_lab.py rehearse --out data/workshop
+python scripts/audit_webstudy.py data/workshop
+```
+
+The pilot command prepares 48 **empty** same-commit repositories. The separate
+workshop rehearsal uses authored source files to exercise eight slots and save
+three commits per repo. The audit checks assignments, stored traces and Git
+objects without running submitted applications. Keep all controller data private.
+A directory is not a sandbox. Do not point the trusted browser harness at model
+output. See the [verification record](research/validation/website-2026-12-15.md)
+and [publication plan](research/opportunities.md).
+
+## Previous research
 
 The new [procurement v2 task core](docs/PROCUREMENT_V2.md) is available separately: four private role views, six-lot allocations, and exact independently checked scoring. It is not yet connected to the live study UI or scheduler. The [publication tracker](research/opportunities.md) and [closest-work matrix](research/literature/closest-work.md) distinguish verified sources from remaining research decisions.
 
@@ -30,7 +67,7 @@ python scripts/rehearse_board.py --index 3 --policy signed
 
 ## Hosted review build
 
-Open the [Vercel demo](https://beyond-task-talk-lab-preview.vercel.app) to watch a synthetic run, scrub the actual event ledger, inspect supplier scorecards, compare decisions, and download study data. Live runs and study registration use the private app described below. The [next study plan](docs/NEXT_STUDY.md) specifies the proposed transcript control, measurements, and evidence milestones.
+Open the [Vercel demo](https://beyond-task-talk-lab-preview.vercel.app) to watch a synthetic run, scrub the actual event ledger, inspect supplier scorecards, compare decisions, and download study data. Live runs and study registration use the private app described below. The [earlier study plan](docs/NEXT_STUDY.md) covers the historical transcript control.
 
 The new repository-root `vercel.json` prepares a tested, static-only GitHub build. It runs the backend tests, frontend test/build, generates explicitly mock replay data, checks for private material, and emits Vercel Build Output API assets. It publishes no research API or live database. See [release operations](docs/RELEASE_OPERATIONS.md) for setup, verification, and the connection status. The existing Vercel project integration has not yet been verified; committing this configuration alone does not prove deployment.
 

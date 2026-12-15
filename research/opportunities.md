@@ -1,5 +1,27 @@
 # Publication opportunities: Beyond Task Talk
 
+## Website study • current priorities • checked 15 December 2026
+
+[Study and internal timeline](protocol/website-v1.md). The dated items below the
+new table are historical context. The poster is the first target. Later full-paper
+venues are alternatives, with ICSE first choice for a technical contribution.
+
+| Track | Abstract / submission in 2027 | Purpose |
+| --- | --- | --- |
+| [CHI 2027 Posters](https://chi2027.acm.org/authors/posters/) | Submit 21 Jan AoE. Notification 18 Feb. | An anonymous single-column extended abstract up to four pages excluding references, A0 poster and key discussion points. Finalize authors and affiliations and assign the four review slots at submission. A prototype can be submitted without a complete evaluation. A registered presenter is required if accepted. |
+| [ICSE 2028 research](https://conf.researchr.org/track/icse-2028/icse-2028-papers) | Mandatory abstract 23 Jun, paper 30 Jun | Explicitly covers collaboration between AI agents in software engineering. Reserve the full controlled multi-task study and replication for this route. |
+| [ECAI 2027 main track](https://ecai2027.org/calls/main-track.html) | Abstract 26 Apr, paper 30 Apr | Earlier alternative if the general AI contribution is ready. Final decision 16 Jul. Do not submit the same manuscript to ICSE while ECAI review is active. |
+
+CHI Posters are non-archival under the CHI call and appear as extended abstracts
+in the ACM Digital Library. Plan a distinct later contribution, cite relevant
+prior work and confirm the receiving venue's policy before submission. For CHI
+the question for discussion is which unshared or untested requirement a person
+supervising a team would need to see. A manual walkthrough establishes no benefit
+to human users. Use the [review guidance](https://chi2027.acm.org/authors/posters/guide-to-reviewing-posters/)
+for novelty, correctness, visual clarity and discussion value.
+
+## Earlier routes and dates for the supplier work
+
 **Verified:** 2026-12-08. **Task:** BTT-002, partial evidence. **Research base:**
 `93a7138f1972bcd8f3967c4bd2dc63601b577970`.
 
