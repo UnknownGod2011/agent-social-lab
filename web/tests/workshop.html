@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8">
+<output>Testing</output><iframe title="Trusted development fixture" width="390" height="844"></iframe>
+<script>
+// A test of the scoring contract on known authored software. Same-origin access
+// is intentional here. Never point this harness at generated or untrusted code.
+const frame = document.querySelector("iframe");
+const report = document.querySelector("output");
+const loadPage = (variant, reset = false) => new Promise(resolve => {
+  if (reset) localStorage.clear();
+  frame.onload = resolve;
+  frame.src = "/trusted/" + variant + "/index.html";
+});
+const find = selector => frame.contentDocument.querySelector(selector);
+function reserve(name) {
+  find("#name").value = name;
+  find("#reserve").click();
+}
+function state(name, waiting) {
+  if (find("#confirmed").innerText !== name ||
+      find("#seats").innerText !== (name ? "0" : "1")) return false;
+  if (waiting === undefined) return true;
+  const queue = [...find("#waiting").querySelectorAll("li")].map(el => el.innerText);
+  return JSON.stringify(queue) === JSON.stringify(waiting);
+}
+async function workflow(variant, test) {
+  await loadPage(variant, true);
+  if (!state("")) return false;
+  reserve("Avi");
+  if (!state("Avi")) return false;
+  if (test === "reservation") {
+    await loadPage(variant);
+    return state("Avi");
+  }
+  if (test === "cancellation") {
+    find("#cancel").click();
+    return state("");
+  }
+  reserve("Noor");
+  if (test === "capacity") return state("Avi");
+  reserve("Jules");
+  if (!state("Avi", ["Noor", "Jules"])) return false;
+  if (test === "queue") return !find("#name").value && find("#waiting").getBoundingClientRect().height > 0;
+  if (test === "duplicates" || test === "empty") {
+    for (const name of test === "empty" ? ["  "] : [" avi ", " NOOR "]) reserve(name);
+    return state("Avi", ["Noor", "Jules"]);
+  }
+  if (test === "refresh") {
+    await loadPage(variant);
+    if (!state("Avi", ["Noor", "Jules"])) return false;
+  }
+  find("#cancel").click();
+  if (!state("Noor", ["Jules"])) return false;
+  if (test === "refresh") {
+    await loadPage(variant);
+    if (!state("Noor", ["Jules"])) return false;
+  }
+  find("#cancel").click();
+  return state("Jules", []);
+}
+async function run() {
+  const base = ["reservation", "cancellation", "capacity"];
+  const added = ["queue", "promotion", "refresh", "duplicates", "empty"];
+  for (const [variant, tests] of [["build", base], ["change", [...base, ...added]]]) {
+    for (const test of tests) {
+      if (!await workflow(variant, test)) throw Error(variant + " failed " + test);
+    }
+  }
+  for (const [variant, test] of [["backward", "promotion"], ["forget", "refresh"],
+                                 ["case", "duplicates"], ["reset", "reservation"]]) {
+    if (await workflow(variant, test)) throw Error("Missed defect " + variant);
+  }
+  report.textContent = "PASS 3 initial, 8 final, 4 defects caught";
+}
+run().catch(error => { report.textContent = "FAIL " + error.message; });
+</script>
