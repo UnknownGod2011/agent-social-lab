@@ -1,0 +1,155 @@
+{
+  "case_hashes_sha256": "b745b1d7de8ee62142e4d369abdcd089c1971dcbbbdc86cb7c3c603a9a9d5b16",
+  "cases": 320,
+  "indices": [
+    0,
+    159
+  ],
+  "linear": {
+    "colliding_pairs": 46,
+    "discordance": {
+      "finance": {
+        "fixed_only": 0,
+        "widest_only": 0
+      },
+      "logistics": {
+        "fixed_only": 1,
+        "widest_only": 38
+      },
+      "operations": {
+        "fixed_only": 2,
+        "widest_only": 38
+      },
+      "quality": {
+        "fixed_only": 5,
+        "widest_only": 36
+      }
+    },
+    "hindsight_certifiable": 63,
+    "outcomes": {
+      "finance": {
+        "certified": 57,
+        "midpoint_X": 259,
+        "midpoint_Y": 261,
+        "wrong_certificates": 0
+      },
+      "logistics": {
+        "certified": 20,
+        "midpoint_X": 210,
+        "midpoint_Y": 211,
+        "wrong_certificates": 0
+      },
+      "no_query": {
+        "certified": 16,
+        "midpoint_X": 205,
+        "midpoint_Y": 204,
+        "wrong_certificates": 0
+      },
+      "operations": {
+        "certified": 21,
+        "midpoint_X": 206,
+        "midpoint_Y": 210,
+        "wrong_certificates": 0
+      },
+      "quality": {
+        "certified": 26,
+        "midpoint_X": 207,
+        "midpoint_Y": 209,
+        "wrong_certificates": 0
+      },
+      "uniform_expectation": {
+        "certified": 31.0,
+        "midpoint_X": 220.5,
+        "midpoint_Y": 222.75,
+        "wrong_certificates": 0.0
+      },
+      "widest": {
+        "certified": 57,
+        "midpoint_X": 259,
+        "midpoint_Y": 261,
+        "wrong_certificates": 0
+      }
+    },
+    "recipients": {
+      "finance": 319,
+      "logistics": 0,
+      "operations": 1,
+      "quality": 0
+    }
+  },
+  "log": {
+    "colliding_pairs": 30,
+    "discordance": {
+      "finance": {
+        "fixed_only": 6,
+        "widest_only": 8
+      },
+      "logistics": {
+        "fixed_only": 3,
+        "widest_only": 31
+      },
+      "operations": {
+        "fixed_only": 7,
+        "widest_only": 28
+      },
+      "quality": {
+        "fixed_only": 9,
+        "widest_only": 27
+      }
+    },
+    "hindsight_certifiable": 89,
+    "outcomes": {
+      "finance": {
+        "certified": 66,
+        "midpoint_X": 251,
+        "midpoint_Y": 253,
+        "wrong_certificates": 0
+      },
+      "logistics": {
+        "certified": 40,
+        "midpoint_X": 232,
+        "midpoint_Y": 231,
+        "wrong_certificates": 0
+      },
+      "no_query": {
+        "certified": 28,
+        "midpoint_X": 238,
+        "midpoint_Y": 236,
+        "wrong_certificates": 0
+      },
+      "operations": {
+        "certified": 47,
+        "midpoint_X": 240,
+        "midpoint_Y": 240,
+        "wrong_certificates": 0
+      },
+      "quality": {
+        "certified": 50,
+        "midpoint_X": 232,
+        "midpoint_Y": 232,
+        "wrong_certificates": 0
+      },
+      "uniform_expectation": {
+        "certified": 50.75,
+        "midpoint_X": 238.75,
+        "midpoint_Y": 239.0,
+        "wrong_certificates": 0.0
+      },
+      "widest": {
+        "certified": 68,
+        "midpoint_X": 252,
+        "midpoint_Y": 253,
+        "wrong_certificates": 0
+      }
+    },
+    "recipients": {
+      "finance": 145,
+      "logistics": 19,
+      "operations": 101,
+      "quality": 55
+    }
+  },
+  "pairs": 160,
+  "seed": 128973461,
+  "status": "software audit only, no LLM responses"
+}

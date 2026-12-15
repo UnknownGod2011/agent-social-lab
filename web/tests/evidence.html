@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8">
+<output>Loading</output><iframe title="Built public demo" height="950"></iframe>
+<script>
+const frame = document.querySelector("iframe");
+const statusEl = document.querySelector("output");
+const tick = () => new Promise(resolve => setTimeout(resolve, 80));
+const check = (ok, message) => { if (!ok) throw new Error(message); };
+frame.onload = async () => {
+  try {
+    const doc = frame.contentDocument;
+    const one = q => doc.querySelector(q);
+    const click = async q => {
+      const button = one(q);
+      check(button, "Missing " + q);
+      button.click();
+      await tick();
+    };
+    for (let n = 0; n < 30 && !one(".ev-board"); n++) await tick();
+    check(one(".ev-board"), "Evidence view did not load");
+    check(frame.contentWindow.getComputedStyle(one(".ev-layout")).display === "grid", "Missing board styles");
+    check(frame.contentWindow.getComputedStyle(one(".ev-panel")).borderRadius === "23px", "Missing panel styles");
+    const text = q => one(q).textContent;
+    await doc.fonts.ready;
+    if (location.pathname === "/check-portable") {
+      await click("#theme");
+      check(doc.documentElement.dataset.theme === "dark", "Theme switch");
+    }
+    const passed = [];
+    for (const [name, width, theme] of [["desktop",1440,"dark"],["tablet",900,"blue"],
+                                      ["mobile",390,"light"],["narrow",320,"dark"]]) {
+      frame.width = width;
+      doc.documentElement.dataset.theme = theme;
+      await tick();
+      await click(".ev-reset");
+      check(text(".ev-advice").includes("plan X"), "Default advice");
+      check(!one(".ev-follow"), "Follow-up visible before decision");
+      await click(".ev-pick");
+      check(text(".ev-verdict").includes("Plan X saves 29 units"), "First version");
+      await click(".ev-verdict button");
+      check(!text(".ev-verdict").includes("saves"), "Answer leaked between versions");
+      await click(".ev-pick");
+      check(text(".ev-verdict").includes("Plan Y saves 3 units"), "Reversal");
+      await click(".ev-toggle");
+      check(text(".ev-toggle").includes("Show amounts"), "Preference view");
+      check(!one('[aria-label="Case version"] b') && !one('.ev-caption strong'), "Hidden values leaked");
+      check(!text(".ev-verdict").includes("saves"), "Answer leaked between views");
+      await click('[aria-label="Advisory card"] button');
+      check(text(".ev-advice").includes("No plan recommended"), "Unendorsed card");
+      await click(".ev-arms button:nth-child(4)");
+      check(text(".ev-condition").includes("attributed"), "Attribution description");
+      const select = one(".ev-select select");
+      select.value = "0";
+      select.dispatchEvent(new Event("change", {bubbles:true}));
+      await tick();
+      check(text(".ev-caption").includes("Base quote"), "Role switch");
+      await click(".ev-pick");
+      check(text(".ev-verdict").includes("Plan Y saves"), "First-version winner counterbalancing");
+      check(text(".ev-response").includes("Y is guaranteed"), "Initial certificate");
+      await click('[aria-label="Reporting ranges"] button:last-child');
+      check(text(".ev-response").includes("uncertainty"), "Equal-width ambiguity");
+      await click(".ev-replies button:nth-child(3)");
+      check(text(".ev-response").includes("Y is guaranteed"), "Quality resolves this case");
+      await click(".ev-replies button:first-child");
+      check(text(".ev-response").includes("uncertainty"), "Second request replaces first");
+      check(doc.querySelectorAll('.ev-replies [aria-pressed="true"]').length === 1, "One request only");
+      const viewport = frame.contentWindow.innerWidth;
+      const outside = [...doc.querySelectorAll(".topbar *, .ev-board *")].filter(el =>
+          el.getBoundingClientRect().right > viewport + 0.5).map(el => el.className || el.tagName);
+      check(doc.documentElement.scrollWidth <= viewport && outside.length === 0,
+        name + " overflow " + doc.documentElement.scrollWidth + " " + outside.slice(0,6).join(" "));
+      passed.push(name);
+    }
+    statusEl.textContent = "PASS " + passed.join(" ");
+  } catch (e) {
+    statusEl.textContent = "FAIL " + e.message;
+  }
+};
+frame.src = location.pathname === "/check-portable" ? "/exercise.html" : "/#evidence";
+</script>

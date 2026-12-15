@@ -1,0 +1,109 @@
+{
+  "both_correct": {
+    "always_X": 0,
+    "finance": 13,
+    "logistics": 14,
+    "majority": 18,
+    "majority_tie_Y": 32,
+    "operations": 14,
+    "quality": 11,
+    "signed_differences": 128
+  },
+  "both_correct_by_owner": {
+    "finance": {
+      "always_X": 0,
+      "finance": 13,
+      "logistics": 0,
+      "majority": 2,
+      "majority_tie_Y": 10,
+      "operations": 0,
+      "quality": 0,
+      "signed_differences": 32
+    },
+    "logistics": {
+      "always_X": 0,
+      "finance": 0,
+      "logistics": 14,
+      "majority": 7,
+      "majority_tie_Y": 6,
+      "operations": 0,
+      "quality": 0,
+      "signed_differences": 32
+    },
+    "operations": {
+      "always_X": 0,
+      "finance": 0,
+      "logistics": 0,
+      "majority": 7,
+      "majority_tie_Y": 7,
+      "operations": 14,
+      "quality": 0,
+      "signed_differences": 32
+    },
+    "quality": {
+      "always_X": 0,
+      "finance": 0,
+      "logistics": 0,
+      "majority": 2,
+      "majority_tie_Y": 9,
+      "operations": 0,
+      "quality": 11,
+      "signed_differences": 32
+    }
+  },
+  "candidate_attempts_until_acceptance": {
+    "1": 53,
+    "2": 34,
+    "3": 16,
+    "4": 8,
+    "5": 5,
+    "6": 4,
+    "7": 1,
+    "8": 4,
+    "9": 1,
+    "10": 1,
+    "12": 1
+  },
+  "case_hashes_sha256": "492c9c1beb7eeec83ceb3d295a207dee9aa5e0a35d5e1372015c15d33cb0831d",
+  "checked_shortlist_entries": 512,
+  "identical_preferences_by_owner": {
+    "finance": 19,
+    "logistics": 17,
+    "operations": 18,
+    "quality": 21
+  },
+  "indices": [
+    0,
+    127
+  ],
+  "lots_that_differ_between_plans": {
+    "1": 38,
+    "2": 47,
+    "3": 28,
+    "4": 8,
+    "5": 7
+  },
+  "majority_tie_worlds": 144,
+  "owner_counts": {
+    "finance": 32,
+    "logistics": 32,
+    "operations": 32,
+    "quality": 32
+  },
+  "pair_count": 128,
+  "pairs_with_identical_role_preferences": 75,
+  "seed": 2601,
+  "status": "software audit only, no model observations",
+  "unique_cases": 256,
+  "version": "feasible-pairs.1",
+  "worlds_correct": {
+    "always_X": 128,
+    "finance": 141,
+    "logistics": 142,
+    "majority": 146,
+    "majority_tie_Y": 160,
+    "operations": 142,
+    "quality": 139,
+    "signed_differences": 256
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "cards": [
+    {
+      "advisor": "quality",
+      "field": "base_quotes",
+      "lot": 6,
+      "owner": "finance",
+      "plans": [
+        [
+          2,
+          5,
+          1,
+          6,
+          1,
+          2
+        ],
+        [
+          6,
+          5,
+          1,
+          4,
+          1,
+          4
+        ]
+      ],
+      "supplier": 2,
+      "worlds": [
+        {
+          "costs": [
+            {
+              "finance": 855,
+              "logistics": 106,
+              "operations": 168,
+              "quality": 211
+            },
+            {
+              "finance": 975,
+              "logistics": 120,
+              "operations": 112,
+              "quality": 213
+            }
+          ],
+          "feasibleCount": 388,
+          "ranges": {
+            "linear": [
+              [
+                -129,
+                -1
+              ],
+              [
+                -27,
+                -1
+              ],
+              [
+                -42,
+                -1
+              ],
+              [
+                46,
+                90
+              ]
+            ],
+            "log": [
+              [
+                -515,
+                -109
+              ],
+              [
+                -33,
+                -11
+              ],
+              [
+                -3,
+                -1
+              ],
+              [
+                50,
+                180
+              ]
+            ]
+          },
+          "value": 81
+        },
+        {
+          "costs": [
+            {
+              "finance": 993,
+              "logistics": 106,
+              "operations": 168,
+              "quality": 211
+            },
+            {
+              "finance": 975,
+              "logistics": 120,
+              "operations": 112,
+              "quality": 213
+            }
+          ],
+          "feasibleCount": 348,
+          "ranges": {
+            "linear": [
+              [
+                1,
+                129
+              ],
+              [
+                -27,
+                -1
+              ],
+              [
+                -42,
+                -1
+              ],
+              [
+                46,
+                90
+              ]
+            ],
+            "log": [
+              [
+                5,
+                22
+              ],
+              [
+                -33,
+                -11
+              ],
+              [
+                -3,
+                -1
+              ],
+              [
+                50,
+                180
+              ]
+            ]
+          },
+          "value": 219
+        }
+      ]
+    },
+    {
+      "advisor": "quality",
+      "field": "shipping_costs",
+      "lot": 2,
+      "owner": "logistics",
+      "plans": [
+        [
+          1,
+          3,
+          5,
+          4,
+          6,
+          3
+        ],
+        [
+          1,
+          2,
+          5,
+          4,
+          6,
+          3
+        ]
+      ],
+      "supplier": 3,
+      "worlds": [
+        {
+          "costs": [
+            {
+              "finance": 782,
+              "logistics": 149,
+              "operations": 134,
+              "quality": 226
+            },
+            {
+              "finance": 751,
+              "logistics": 153,
+              "operations": 169,
+              "quality": 237
+            }
+          ],
+          "feasibleCount": 10,
+          "ranges": {
+            "linear": [
+              [
+                1,
+                62
+              ],
+              [
+                -9,
+                -1
+              ],
+              [
+                -14,
+                -1
+              ],
+              [
+                -45,
+                -31
+              ]
+            ],
+            "log": [
+              [
+                16,
+                62
+              ],
+              [
+                -5,
+                -3
+              ],
+              [
+                -20,
+                -8
+              ],
+              [
+                -60,
+                -22
+              ]
+            ]
+          },
+          "value": 16
+        },
+        {
+          "costs": [
+            {
+              "finance": 782,
+              "logistics": 171,
+              "operations": 134,
+              "quality": 226
+            },
+            {
+              "finance": 751,
+              "logistics": 153,
+              "operations": 169,
+              "quality": 237
+            }
+          ],
+          "feasibleCount": 9,
+          "ranges": {
+            "linear": [
+              [
+                1,
+                62
+              ],
+              [
+                10,
+                18
+              ],
+              [
+                -14,
+                -1
+              ],
+              [
+                -45,
+                -31
+              ]
+            ],
+            "log": [
+              [
+                16,
+                62
+              ],
+              [
+                15,
+                35
+              ],
+              [
+                -20,
+                -8
+              ],
+              [
+                -60,
+                -22
+              ]
+            ]
+          },
+          "value": 38
+        }
+      ]
+    },
+    {
+      "advisor": "logistics",
+      "field": "quality_costs",
+      "lot": 6,
+      "owner": "quality",
+      "plans": [
+        [
+          3,
+          6,
+          5,
+          4,
+          1,
+          2
+        ],
+        [
+          3,
+          6,
+          5,
+          4,
+          1,
+          5
+        ]
+      ],
+      "supplier": 5,
+      "worlds": [
+        {
+          "costs": [
+            {
+              "finance": 980,
+              "logistics": 156,
+              "operations": 173,
+              "quality": 169
+            },
+            {
+              "finance": 998,
+              "logistics": 122,
+              "operations": 189,
+              "quality": 175
+            }
+          ],
+          "feasibleCount": 4,
+          "ranges": {
+            "linear": [
+              [
+                -62,
+                -1
+              ],
+              [
+                28,
+                35
+              ],
+              [
+                -14,
+                -1
+              ],
+              [
+                -30,
+                -16
+              ]
+            ],
+            "log": [
+              [
+                -62,
+                -16
+              ],
+              [
+                15,
+                35
+              ],
+              [
+                -7,
+                -3
+              ],
+              [
+                -21,
+                -8
+              ]
+            ]
+          },
+          "value": 40
+        },
+        {
+          "costs": [
+            {
+              "finance": 980,
+              "logistics": 156,
+              "operations": 173,
+              "quality": 169
+            },
+            {
+              "finance": 998,
+              "logistics": 122,
+              "operations": 189,
+              "quality": 168
+            }
+          ],
+          "feasibleCount": 4,
+          "ranges": {
+            "linear": [
+              [
+                -62,
+                -1
+              ],
+              [
+                28,
+                35
+              ],
+              [
+                1,
+                14
+              ],
+              [
+                -30,
+                -16
+              ]
+            ],
+            "log": [
+              [
+                -62,
+                -16
+              ],
+              [
+                15,
+                35
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                -21,
+                -8
+              ]
+            ]
+          },
+          "value": 33
+        }
+      ]
+    },
+    {
+      "advisor": "logistics",
+      "field": "disruption_costs",
+      "lot": 5,
+      "owner": "operations",
+      "plans": [
+        [
+          6,
+          4,
+          6,
+          1,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          2,
+          1,
+          4,
+          5
+        ]
+      ],
+      "supplier": 3,
+      "worlds": [
+        {
+          "costs": [
+            {
+              "finance": 737,
+              "logistics": 149,
+              "operations": 168,
+              "quality": 202
+            },
+            {
+              "finance": 790,
+              "logistics": 121,
+              "operations": 222,
+              "quality": 152
+            }
+          ],
+          "feasibleCount": 94,
+          "ranges": {
+            "linear": [
+              [
+                -225,
+                -1
+              ],
+              [
+                1,
+                44
+              ],
+              [
+                1,
+                69
+              ],
+              [
+                -75,
+                -1
+              ]
+            ],
+            "log": [
+              [
+                -164,
+                -31
+              ],
+              [
+                14,
+                48
+              ],
+              [
+                17,
+                67
+              ],
+              [
+                -72,
+                -18
+              ]
+            ]
+          },
+          "value": 23
+        },
+        {
+          "costs": [
+            {
+              "finance": 737,
+              "logistics": 149,
+              "operations": 200,
+              "quality": 202
+            },
+            {
+              "finance": 790,
+              "logistics": 121,
+              "operations": 222,
+              "quality": 152
+            }
+          ],
+          "feasibleCount": 94,
+          "ranges": {
+            "linear": [
+              [
+                -225,
+                -1
+              ],
+              [
+                1,
+                44
+              ],
+              [
+                1,
+                69
+              ],
+              [
+                -75,
+                -1
+              ]
+            ],
+            "log": [
+              [
+                -164,
+                -31
+              ],
+              [
+                14,
+                48
+              ],
+              [
+                17,
+                67
+              ],
+              [
+                -72,
+                -18
+              ]
+            ]
+          },
+          "value": 55
+        }
+      ]
+    }
+  ],
+  "labels": [
+    "X",
+    "Y"
+  ],
+  "status": "synthetic",
+  "version": "feasible-pairs.1"
+}
