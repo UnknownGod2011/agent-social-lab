@@ -206,3 +206,48 @@ used as evidence.
 - **D1:** [Authors' Zenodo dataset record, v1.0.0](https://zenodo.org/records/24179025),
   DOI `10.5281/zenodo.24179025`: corrected-run limitations and declared licenses.
 
+
+## Focused methods review · 15 December 2026
+
+Search boundary for this pass: pre-task interaction, agreement history, divided
+information, endorsement effects and shared boards in language-model groups.
+We checked the specified texts below. This is a targeted comparison, not a
+systematic review. No task text, benchmark data, transcripts or implementations
+were imported. A citation does not convey permission to redistribute materials.
+
+| Work and coverage | What the intervention or measurement actually does | Implication for this experiment |
+| --- | --- | --- |
+| L8 · Liang, Zhu & Yang, [AntEval v3](https://arxiv.org/pdf/2401.06509v3), §§3–5, pp. 4–7 | Tabletop player roles exchange information or express intentions in a game. Knowledge questions and a GPT-4 summarisation step enter the information metric. The intention metric involves training virtual game masters. The article refers out to supplementary examples. A complete executable prompt bank was not verified. | Conversation itself is assessed. A later objective choice between feasible allocations measures a different endpoint. Do not treat the frequency of small talk or extracted key points as a success measure. |
+| L10 · Madmoun & Lahlou, [EACL 2026](https://aclanthology.org/2026.eacl-short.23.pdf), §3, appendices E.2.1–2 and E.7 | A four-player Stag Hunt uses a single-word broadcast, followed by action selection with those signals and game history. A separate curriculum uses lessons from previous stages. | If agents already know their actionable alternatives, pre-play chat could directly signal a solution. Delay both the shortlist and role data. Retain a same-topic formal discussion to control for rehearsal. |
+| L11 · Zhang et al., [ACL 2024](https://aclanthology.org/2024.acl-long.782/), §2, App. D.3 Table 5 and App. I | Instructions manipulate persuadability and confidence. Debate invites reconsideration with other answers, whereas reflection rechecks one's own answer. The appendix checks how the role instructions are understood. | Avoid personality prompts and prescriptions to challenge or cooperate. Keep work wording identical. Observe whether a peer note actually changes a decision. |
+| L13 · Song et al., [Measuring and Mitigating Rapport Bias of Large Language Models under Multi-Agent Social Interactions](https://openreview.net/pdf/e6a0d312fd4750c5ef3bb6f91ef311e3e9778540.pdf), ICLR 2026, KAIROS construction, steps 1–2 | In quiz histories, peer agreement with the focal model varies from 0% to 100%. Current peer stances are constructed against that model's beliefs. | Prior interactions and misleading peer advice are established research questions. Our distinct manipulation is an actual pre-reveal exchange, followed by independently varied advice and private evidence. Avoid claims of measuring subjective trust. |
+| L14 · Ko et al., [ACL 2026](https://aclanthology.org/2026.acl-long.1756/), publisher abstract, DOI 10.18653/v1/2026.acl-long.1756 | Manipulates opposing group size, agent capability, argument length and rhetorical form for a representative decision-maker. | Keep the simulated source, presentation and suggestion template fixed across the two endorsements. A no-endorsement branch estimates whether a note helps or harms relative to an unendorsed choice. |
+| L15 · Han & Zhang, [Exploring Advanced LLM Multi-Agent Systems Based on Blackboard Architecture](https://arxiv.org/abs/2507.01701), 2025 preprint abstract | Agents share information through a blackboard. | A board is prior art. Giving it to just one department confounds access to evidence with conversational style. Use the same board in all arms and vary the endorsement separately. |
+
+**L2 follow-up.** The [v1.0.0 deposit](https://zenodo.org/records/24179025)
+was read directly on 15 December. It identifies the archive
+`hidden-profile-llm-groups-v1.0.0.zip` (listed MD5
+`3162b0ecef70c43ac2c1686d87e4fe5b`), original sessions, corrected runs and
+a separate length control. The record explicitly flags a model mismatch, count
+changes, unparsed votes, missing inference code and an omitted re-vote script.
+Declared terms are CC BY 4.0 for data and MIT for code. We did not retrieve the
+archive or infer which poster estimates survive. Exclude these estimates from
+power and benchmark comparisons. No derivative release is planned.
+
+**Competing explanations.** A team might perform well because the coordinator can
+infer the answer from public features, because peers shared evidence, or because
+a recommendation happened to be right. On the same shortlist, changing one
+private value with the recommendation fixed probes evidence sensitivity.
+Reversing the recommendation under unchanged facts probes endorsement sensitivity.
+Keeping an unendorsed comparison separates gains on correct advice from damage
+on misleading advice. A changed answer alone can also be sampling noise.
+Independent repetitions and fixed-case controls are needed before attributing
+variation to a mechanism.
+
+**Open comparison.** Screen the full text of the candidate
+[Hao et al., arXiv:2606.00820](https://arxiv.org/abs/2606.00820) before making
+a priority claim about stance reversals. Its primary full text was unavailable
+in this pass. L3–L7, L9 and L12 still need deeper checks. The synthetic,
+author-written development fixtures require no third-party benchmark license.
+Held-out reuse of HiddenBench or any external task still requires separate
+file-level review. Nothing in this review establishes a first result.

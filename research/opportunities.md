@@ -116,3 +116,28 @@ conference's own current track guidelines and official ACM CSCW rolling call.
 - **O9:** [AAMAS 2027 Demo Track on OpenReview](https://openreview.net/group?id=ifaamas.org/AAMAS/2027/Demo_Track):
   verified destination of the official submission link; no submission made.
 
+
+## Technical paper update · 15 December 2026
+
+**Working target for the agent-only design:** [ECAI 2027 main track](https://ecai2027.org/calls/main-track.html),
+Multiagent Systems and Agentic AI. This is a proposed fit judgment, conditional
+on results and author review. A study of distributed evidence and advice can be
+evaluated directly in this area. A CSCW submission would need a convincing
+collaborative-systems contribution. Avoid promising a user impact from simulated
+procurement.
+
+The official call lists a mandatory meaningful abstract with final author list
+by **26 April 2027**, and paper by **30 April 2027**, both 23:59 AoE
+(27 April and 1 May at 17:29 IST). Seven main pages plus up to two pages for
+references and optional ethics statement. Use the official template when
+preparing submission. Include essential evidence in the main paper. Check
+anonymisation, supplementary material, qualifying reciprocal reviewer,
+generative AI documentation, in-person presentation and dual-submission rules.
+Treat this public development repository as identifiable. Do not link it from
+an anonymised submission without checking the call. Verify all rules again
+before submission.
+
+The [AAMAS demo call](https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-demonstrations/)
+still lists 27 December 2026. Do not rush an archival demo with overlapping
+claims to meet that date. A working instrument, measured effects and a reviewed
+paper have separate evidence requirements.
