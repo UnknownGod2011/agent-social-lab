@@ -1,5 +1,13 @@
 # Beyond Task Talk · working manuscript
 
+**15 December 2026 update.** The website project now has a separate
+[protocol](../protocol/website-v1.md) and [verification record](../validation/website-2026-12-15.md).
+The manuscript below belongs to the earlier supplier diagnostic. Preserve its
+claims and counts separately. No website-team model data have been collected.
+Codex assisted with the website protocol, code, automated verification, related
+work screening and plan text. Researchers retain responsibility for validation,
+authorship, disclosure and the decision to submit.
+
 [Read the source](paper.tex) for **When preferences stay fixed but the best
 decision changes**. This eight-page working draft presents three synthetic
 development panels, one reanalysis and a prospective experiment. It has no

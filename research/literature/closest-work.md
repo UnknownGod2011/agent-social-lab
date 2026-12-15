@@ -1,5 +1,26 @@
 # Closest work and controls: bounded first pass
 
+## Website task • 15 December 2026
+
+The new [study plan](../protocol/website-v1.md) asks about an interaction between
+pre-task conversational style and access to a later change request. This is a
+candidate contribution. The following primary records and abstracts were checked
+on 15 December. No benchmark assets were copied or adapted.
+
+| Related work | Prior contribution | Boundary for this project |
+| --- | --- | --- |
+| [ChatDev, ACL 2024](https://aclanthology.org/2024.acl-long.810/) | Agents with specialized design, coding and testing roles communicate during development. | Assigning four roles and building software together cannot carry the novelty claim. |
+| [CooperBench, arXiv:2601.13295](https://arxiv.org/abs/2601.13295) | Studies coordination failures on collaborative coding tasks, including inaccurate communication and unmet commitments. | Measure both disclosure of a constraint and the subsequent behavior of the running software. |
+| [WebGen-Bench, NeurIPS 2025](https://proceedings.nips.cc/paper_files/paper/2025/hash/6841eed8bb6a2ec49e49235c8115efee-Abstract-Datasets_and_Benchmarks_Track.html) | Evaluates functional website generation with curated feature tests. | The website itself and functional grading are existing ideas. Vary information distribution and pre-task exchange while holding functionality fixed. |
+
+Before an originality claim, inspect full protocols and recent related work,
+including informal LLM conversation, social priming and distributed requirements.
+A positive effect is unnecessary for the study to be informative. Concretely
+compare which details appeared in messages versus in code alone. Test outcomes
+can contradict board impressions in either direction.
+
+## Earlier evidence and decision tasks
+
 **Verified:** 2026-12-08. **Task:** BTT-002, partial. **Research base:**
 `93a7138f1972bcd8f3967c4bd2dc63601b577970`.
 

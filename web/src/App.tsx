@@ -34,10 +34,11 @@ import type { InspectorTab } from "./Inspector";
 import Compare from "./Compare";
 import Experiment from "./Experiment";
 import Studies from "./Studies";
+import WebsiteStudy from "./WebsiteStudy";
 import EvidenceBoard from "./EvidenceBoard";
 import "./research.css";
 
-type View = "evidence" | "history" | "lab" | "compare" | "experiment" | "studies";
+type View = "websites" | "evidence" | "history" | "lab" | "compare" | "experiment" | "studies";
 const phases = [
   { id: "wake", name: "Wake", icon: "sun" },
   { id: "planning", name: "Plan", icon: "board" },
@@ -58,6 +59,8 @@ export default function App() {
   const [view, setView] = useState<View>(
     !hostedDemo && location.hash === "#experiment"
       ? "experiment"
+      : location.hash === "#websites"
+        ? "websites"
       : location.hash === "#evidence"
         ? "evidence"
       : location.hash === "#history"
@@ -115,7 +118,7 @@ export default function App() {
     function openRegistry() {
       const page = location.hash.slice(1);
       if (
-        ["lab", "compare", "studies", "history", "evidence"].includes(page) ||
+        ["lab", "compare", "studies", "history", "evidence", "websites"].includes(page) ||
         (!hostedDemo && page === "experiment")
       )
         setView(page as View);
@@ -506,6 +509,12 @@ export default function App() {
               title: "Observe the department",
             },
             {
+              id: "websites",
+              label: "Websites",
+              icon: "window",
+              title: "Explore four software teams",
+            },
+            {
               id: "evidence",
               label: "Evidence",
               icon: "focus",
@@ -567,7 +576,7 @@ export default function App() {
           <div className="brand-wordmark">
             beyond task talk<span>RESEARCH LAB</span>
           </div>
-          {run && view !== "evidence" && (
+          {run && view !== "websites" && view !== "evidence" && (
             <div className="run-locator">
               {" "}
               <div className="breadcrumb">
@@ -598,7 +607,7 @@ export default function App() {
               <span
                 className={`status-dot ${connected || hostedDemo ? "" : "sleep"}`}
               />
-              {view === "evidence" ? "Local demonstration" : hostedDemo
+              {view === "websites" || view === "evidence" ? "Local demonstration" : hostedDemo
                 ? "Replay archive"
                 : connected
                   ? "Engine connected"
@@ -608,7 +617,9 @@ export default function App() {
           </div>
         </header>
         <main>
-          {view === "evidence" ? (
+          {view === "websites" ? (
+            <WebsiteStudy />
+          ) : view === "evidence" ? (
             <EvidenceBoard />
           ) : loading ? (
             <div className="loading-screen">

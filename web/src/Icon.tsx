@@ -6,6 +6,7 @@ export default function Icon({
   size?: number;
 }) {
   const paths: Record<string, React.ReactNode> = {
+    window: <><rect x="2" y="4" width="20" height="16" rx="3" /><path d="M2 9h20M6 6.5h.1M9 6.5h.1M9 9v11" /></>,
     orbit: (
       <>
         <ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-34 12 12)" />

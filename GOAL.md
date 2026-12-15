@@ -1,8 +1,10 @@
 # Beyond Task Talk — authoritative project state
 
-**Goal:** produce a novel, rigorous, reproducible research paper about how informal
-communication affects evidence integration and collective performance in LLM teams.
-The project is research infrastructure; animation is a way to inspect it.
+**Current goal:** test whether pre-task conversation changes how four-agent
+software teams handle a new requirement, especially when its details are split
+between roles. Read the [website study plan](research/protocol/website-v1.md).
+The four-department pilot replaces the earlier five-condition proposal as the
+active direction. Private reflection is removed from this protocol.
 
 **Owner:** Tanush Shah, collaborating with Dr. Gao. **Status:** development started;
 proposed methodology, no confirmatory findings. **Tracking:** [issue #1](https://github.com/UnknownGod2011/agent-social-lab/issues/1).
@@ -32,18 +34,20 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 6,
+  "active_pr": 7,
   "tracking_issue": 1,
   "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
-  "next_task": "BTT-002",
-  "next_action": "Reconcile PR #6 and its exact merge/CI state first. In BTT-002, screen the arXiv:2606.00820 and Consilience methods and verified artifact terms against the paired fact/advice design. Record only new verifiable evidence. If unavailable, continue the within-case negative controls (irrelevant edit and independent same-case repeat), preserving board-diagnostic.0.2.1 and the original six-case proposal. No automated live inference.",
+  "next_task": "BTT-019",
+  "next_action": "Reconcile PR #7 and CI on its exact tip, preserving the new web-team protocol. For BTT-019, start with the reservation transfer draft. Define selectors and observable behaviors, create clean and faulty reference versions, verify shared/split equivalence, and build a blinded, isolated grader before running any generated code. Never run an untrusted app in the same-origin fixture checker. No automated model calls.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
     "BTT-003",
+    "BTT-018",
+    "BTT-019",
     "BTT-002",
     "BTT-015",
     "BTT-004",
@@ -82,16 +86,12 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   ],
   "last_checkpoint": {
     "date": "2026-12-15",
-    "summary": "PR #6, diagnostic board-diagnostic.0.2.1. Added an isolated five-preparation development controller, three independently recomputed software panels (960 unique cases), one explicitly post-hoc check, Evidence and offline views, methods manuscript and evidence tests. Research CI 49533387871 passed 287 Python tests, one Node test, both Chrome paths at four widths and static validation (522 files). Earlier v1 replays and design-v0.1 preserved. BTT-002 methods/reuse review, BTT-004 full v2 integration and BTT-015 author review remain open. No model runs, publication or verified deployment.",
+    "summary": "PR #6 merged at 38c0fe0. PR #7 advances the four-department website study. Independent local Git repositories, fresh per-role views, workboard, replay checks, reference workshop and walkthrough. Pilot draft contains 48 empty workspaces, development rehearsal uses eight scripted builds. No website model results, cloud team repositories or verified deployment. See the validation record for CI and limitations.",
     "evidence": [
-      "research/validation/board-2026-12-15.md",
-      "research/literature/closest-work.md",
-      "research/manuscript/README.md",
+      "research/validation/website-2026-12-15.md",
+      "research/protocol/website-v1.md",
       "research/opportunities.md",
-      "research/validation/board-audit-2026-12-15.json",
-      "research/validation/board-precision-2026-12-15.json",
-      "research/validation/board-sensitivity-2026-12-15.json",
-      "research/validation/board-clarification-2026-12-15.json"
+      "research/literature/closest-work.md"
     ]
   },
   "tasks": {
@@ -138,7 +138,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-004": {
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "BTT-002",
         "BTT-003"
@@ -148,14 +148,15 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
         "engine/board/protocol.py",
         "tests/test_board_protocol.py",
         "research/validation/board-2026-12-15.md"
-      ]
+      ],
+      "blocker": "The website study supersedes five-condition procurement integration. Keep it only as a historical proposal unless the authors explicitly reopen it."
     },
     "BTT-005": {
       "status": "todo",
       "depends_on": [
-        "BTT-004"
+        "BTT-019"
       ],
-      "acceptance": "Durable event/manifests, stable IDs, raw-to-score lineage, provider usage and retry accounting; crash, timeout and idempotency tests pass.",
+      "acceptance": "Web-team durable ledgers, role and artifact lineage, attempt and actual token cost accounting, crash recovery and idempotent resumption checks. Keep development manifests distinct from locked ones.",
       "evidence": []
     },
     "BTT-006": {
@@ -189,7 +190,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "depends_on": [
         "BTT-008"
       ],
-      "acceptance": "Run separately labeled 15-block-per-model pilot only under recorded budget; report failures, fidelity, variance, consumption and runtime.",
+      "acceptance": "Only after approval, run the six-brief, four-department, two-setting feasibility pilot, with one model family. Report failures, fidelity, costs and uncertainty. Never treat the 48 team builds as 48 independent briefs.",
       "evidence": []
     },
     "BTT-010": {
@@ -239,7 +240,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "depends_on": [
         "BTT-002"
       ],
-      "acceptance": "Human-reviewed manuscript outline, related work and methods with source/artifact mapping and AI-use log; no unobserved results.",
+      "acceptance": "Human-reviewed CHI prototype or pilot draft and new full-paper plan. Maintain a separate claim map and AI assistance log for website work, with no unsupported behavioral results.",
       "evidence": [
         "research/manuscript/README.md",
         "research/manuscript/paper.tex",
@@ -261,6 +262,32 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
         "BTT-016"
       ],
       "acceptance": "Resolve independent review findings; validate current venue rules; authors control submission and presentation commitments.",
+      "evidence": []
+    },
+    "BTT-018": {
+      "status": "review",
+      "depends_on": [
+        "BTT-001"
+      ],
+      "acceptance": "Four-department web-app pilot scaffold with independent same-commit Git workspaces, delayed split/shared changes, a trusted browser test and documented study design. Preserve prior evidence. No live inference.",
+      "evidence": [
+        "research/protocol/website-v1.md",
+        "research/protocol/website-v1.json",
+        "engine/webstudy.py",
+        "scripts/website_lab.py",
+        "scripts/audit_webstudy.py",
+        "web/src/WebsiteStudy.tsx",
+        "tests/test_webstudy.py",
+        "web/tests/workshop.html",
+        "research/validation/website-2026-12-15.md"
+      ]
+    },
+    "BTT-019": {
+      "status": "todo",
+      "depends_on": [
+        "BTT-018"
+      ],
+      "acceptance": "For the six draft briefs, build role-neutral interface contracts, independent graders and fault controls, safe disposable execution and isolation tests. Separate all unpublished material from the controller view. No model calls.",
       "evidence": []
     }
   },
@@ -289,12 +316,36 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "status": "sent",
       "summary": "Reported PR #4 merge, independent 1000-fixture audit and passing local/remote release gates in active chat. Do not send a duplicate email for this milestone."
     }
-  ]
+  ],
+  "active_protocol": "web-team.1-dev"
 }
 ```
 <!-- btt-state:end -->
 
-## Current development diagnostic · 15 December 2026
+## Current experiment • web-team.1-dev • 15 December 2026
+
+Each matched brief has four departments in two settings. **A** starts work
+immediately, **B** chats casually about a hobby, **C** chats casually about
+receiving feedback and **D** discusses the same feedback question formally.
+After eight coding turns the team saves its first build. Every agent now gets
+all four new requirements, or each receives a different one. They have eight
+more work turns to adapt the app. Every role can read its team's code and board.
+The role owner decides whether to apply a suggestion.
+
+The [study plan](research/protocol/website-v1.md) specifies the primary test,
+sample, limits, access boundaries and schedule. The primary paired comparison is
+the C minus D gap on new workflow pass rates under split instructions minus
+the same gap under shared instructions. Six proposed briefs give **48 builds**
+in the feasibility pilot. Only the separate development fixture has been
+rehearsed using scripted responses. The [validation record](research/validation/website-2026-12-15.md)
+covers repository checks, browser tests and what remains. Use **Websites**
+in the lab or the offline walkthrough for a manual exercise.
+
+## Earlier development diagnostic • evidence board
+
+The following sections preserve separate supplier designs. Do not reuse their
+arm identifiers, sample sizes, prompts or outcomes in the active website study.
+
 
 **When a teammate gives advice, does informal discussion before work change
 how effectively a team uses private evidence compared with a formal exchange
@@ -384,7 +435,7 @@ to `deepseek-flash` and `gemini-3.5-flash-lite`. The original proposal names Gem
 not a silent runtime fallback. Every run pins its configured identifier/settings
 and records returned versions. Do not resume old registered blocks under new code.
 
-## Verified architecture and current gap
+## Historical supplier architecture and remaining limitations
 
 Baseline is a Python FastAPI API (`api/`), domain and scheduler (`engine/`), REST
 adapters (`providers/`), SQLite event ledger (`storage/`), React/TypeScript/Vite
@@ -408,14 +459,12 @@ follows from these software checks.
 
 ## Development sequence and acceptance
 
-The state block contains the complete BTT-000 through BTT-017 roadmap and dependencies.
-Provider reliability and research CI are established. The separate exact v2 core
-is accepted and merged in [PR #4](https://github.com/UnknownGod2011/agent-social-lab/pull/4); the next research gate is full closest-method/prompt comparison,
-construct definitions and exact-version license review. Follow with
-five-arm scheduling, instrumentation, headless execution and process metrics.
-Calibration/pilot lead to power analysis, researcher review and protocol freeze;
-only then execute main and replication cohorts. Build the manuscript from verified
-sources and actual analysis artifacts alongside implementation.
+The roadmap now includes BTT-018 and BTT-019. Start with the concrete next
+action in the state block. Prioritize the six website contracts and evaluator,
+safe execution, validated tracing, cost controls and replay. Check closest
+methods and licenses before piloting. Keep the interactive exercise separate
+from recorded experiments. The supplier allocation core remains reusable
+for a possible later transfer study. Do not extend its superseded schedule.
 
 Acceptance is evidence-based: correct oracle, isolated information, matched work,
 valid measurements, statistically justified sample, frozen analysis, reproducible
@@ -433,7 +482,7 @@ methodology, large paid studies and manuscript submission retain human gates.
 No automatic paid calls until durable secret injection and a total cap are recorded.
 The initial session's bounded credential smoke tests are separate from experiments.
 
-The original main-study estimate (264–550M tokens, $100–300 research API spend,
+The historical supplier main-study estimate (264–550M tokens, $100–300 research API spend,
 45–75 researcher hours) is a planning assumption, **not a measured budget or spend
 authorization**. Recalculate from pilot using the chosen models, actual prompt
 sizes, attempted requests and current prices. Development-model billing is separate.
@@ -441,16 +490,15 @@ All runtimes must enforce study/global caps and checkpoint on depletion.
 
 ## Paper and opportunities
 
-The [working draft](research/manuscript/paper.tex) and
-[claim map](research/manuscript/README.md) separate verified synthetic panels
-from a proposed language-model study. Keep the AI assistance record current.
-Dr. Gao and Tanush control interpretation, authorship, disclosure and submission.
-The [opportunity tracker](research/opportunities.md) proposes ECAI 2027 for a
-technical multiagent contribution. CSCW remains contingent on scope. Recheck
-the official call and anonymity requirements before submission. The
-[comparison matrix](research/literature/closest-work.md) distinguishes sources
-and reading depth. BTT-002 remains open for methods and file-level reuse checks.
-Monitor opportunities weekly and avoid duplicating earlier reviews.
+Target [CHI 2027 Posters](https://chi2027.acm.org/authors/posters/) on
+21 January 2027 for a discussion of human oversight of AI development teams.
+Prioritize a credible interactive prototype if evidence is incomplete.
+[ICSE 2028](https://conf.researchr.org/track/icse-2028/icse-2028-papers) is
+the proposed full-paper venue, with June 2027 submissions. Read the
+[opportunity tracker](research/opportunities.md) and
+[related work](research/literature/closest-work.md). Keep the
+[earlier manuscript](research/manuscript/README.md) separate and retain
+its evidence map. No novelty or presentation claim without appropriate evidence.
 
 ## Human decisions that remain
 

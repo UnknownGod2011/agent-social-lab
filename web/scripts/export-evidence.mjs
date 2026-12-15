@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const file = process.argv[2];
+const website = process.argv[3] === "--websites";
 if (!file || !file.endsWith(".html")) throw new Error("Specify a new .html output path");
 const read = p => readFileSync(resolve(root, p), "utf8");
 const style = (path, start, end) => {
@@ -18,7 +19,7 @@ const bundle = await build({
   stdin: {
     contents: [
       'import { createRoot } from "react-dom/client";',
-      'import EvidenceBoard from "./src/EvidenceBoard";',
+      website ? 'import EvidenceBoard from "./src/WebsiteStudy";' : 'import EvidenceBoard from "./src/EvidenceBoard";',
       'createRoot(document.querySelector("#root")).render(<EvidenceBoard />);',
       'const t = document.querySelector("#theme");',
       't.onclick = () => { const d = document.documentElement.dataset;',
@@ -53,7 +54,7 @@ const page = [
   '<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
   '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data:; img-src data:; base-uri \'none\'; form-action \'none\'">',
-  "<title>Beyond Task Talk · The evidence test</title><style>", css, "</style></head><body>",
+  "<title>Beyond Task Talk · ", website ? "The website handoff" : "The evidence test", "</title><style>", css, "</style></head><body>",
   '<nav><b>Beyond Task Talk</b><button id="theme">Dark mode</button></nav>',
   '<main id="root"><noscript>Enable JavaScript for the offline exercise.</noscript></main>',
   "<script>", source(".js").replace(/<\/script/gi,"<\\/script"), "</script>",

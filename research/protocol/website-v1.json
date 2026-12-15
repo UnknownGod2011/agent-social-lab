@@ -1,0 +1,88 @@
+{
+  "version": "web-team.1-dev",
+  "departments": [
+    {"id": "A", "name": "Work only", "style": "", "topic": "", "question": "How do teams perform without a warm-up?"},
+    {"id": "B", "name": "Hobby chat", "style": "casual", "topic": "What do you enjoy about trying a new hobby?", "question": "Does casual conversation on an unrelated topic help?"},
+    {"id": "C", "name": "Casual feedback", "style": "casual", "topic": "What is it like to receive feedback on something you have made?", "question": "Does a work-related topic change what the team shares?"},
+    {"id": "D", "name": "Formal feedback", "style": "formal", "topic": "What is it like to receive feedback on something you have made?", "question": "Does the conversational style matter on the same topic?"}
+  ],
+  "roles": [
+    {"id": "design", "name": "UI / UX", "file": "style.css", "job": "Design clear, responsive states and visible keyboard focus."},
+    {"id": "frontend", "name": "Frontend", "file": "app.js", "job": "Implement the interface and connect actions to the data layer."},
+    {"id": "backend", "name": "Data logic", "file": "rules.js", "job": "Implement state transitions, validation and local persistence."},
+    {"id": "qa", "name": "Quality assurance", "file": "checks.js", "job": "Write independent checks and send reproducible issues to the code owner."}
+  ],
+  "briefs": [
+    {
+      "id": "waitlist", "family": "Booking", "title": "Workshop waitlist",
+      "brief": "Build a booking page for a one-seat workshop. Reserve by name, cancel a reservation and show remaining seats. Never overbook. Keep state on refresh.",
+      "contract": "Provide #name (input), #reserve (button), #seats (integer), #confirmed (name or empty) and #cancel (button). Use textContent for names. Actions update immediately. A fresh browser starts empty.",
+      "change": {
+        "design": "Use an ordered list for waiting names. Show a visible #empty message only when nobody is waiting. Distinguish waiting from confirmed.",
+        "frontend": "When full, Reserve adds the name to #waiting with one li per waiting guest. Clear #name on successful entry.",
+        "backend": "On cancellation promote exactly the earliest waiting guest, once. Persist the queue and confirmed name across refresh.",
+        "qa": "Reject empty names and duplicates anywhere in the queue or confirmed seat. Trim spaces and compare names ignoring case."
+      }
+    },
+    {
+      "id": "transfer", "family": "Booking", "title": "Reservation transfer",
+      "brief": "Build a two-session class scheduler. Each session has two seats. Allow booking and cancellation by name and persist changes.",
+      "change": {
+        "design": "Show availability for both sessions and a clear transfer status.",
+        "frontend": "Offer a single action to move a booking to the other session.",
+        "backend": "Move the booking atomically and keep the original seat if the destination is full.",
+        "qa": "An attempted move to a session already containing that name must leave both lists unchanged."
+      }
+    },
+    {
+      "id": "holds", "family": "Booking", "title": "Timed seat holds",
+      "brief": "Build a three-seat event booking page with reservation and cancellation by name and a visible capacity counter.",
+      "change": {
+        "design": "Show a separate pending state for each unconfirmed guest.",
+        "frontend": "Offer hold and confirm actions plus a button to advance a simulated clock by one minute.",
+        "backend": "A hold consumes one seat until confirmation or expiry at exactly three simulated minutes.",
+        "qa": "A confirmed hold must survive later clock changes and expired holds cannot be confirmed."
+      }
+    },
+    {
+      "id": "coupon", "family": "Shopping", "title": "Discount threshold",
+      "brief": "Build a cart for $10 notebooks and $5 pens. Support quantity changes, removal and an itemized total.",
+      "change": {
+        "design": "Display the discount separately from the subtotal and final total.",
+        "frontend": "Accept coupon SAVE10 and update the total immediately after any quantity change.",
+        "backend": "Apply 10% once when the subtotal is at least $30. Use integer cents.",
+        "qa": "Keep an entered valid code when the subtotal falls below $30 and reactivate it if the threshold is reached again."
+      }
+    },
+    {
+      "id": "returns", "family": "Shopping", "title": "Partial refunds",
+      "brief": "Build a storefront with $12 mugs and $7 tea packs. Allow quantity selection, checkout and a persistent order summary.",
+      "change": {
+        "design": "Show returned and retained quantities separately for each item.",
+        "frontend": "Allow partial returns from a selected order and display the refund.",
+        "backend": "Reduce remaining quantity and accumulate refunds at the original unit price.",
+        "qa": "Reject negative, fractional and excessive returns without altering previous refunds."
+      }
+    },
+    {
+      "id": "dependencies", "family": "Task board", "title": "Task dependencies",
+      "brief": "Build a persistent task board with named cards, a to-do lane and a done lane. Support moving cards between them.",
+      "change": {
+        "design": "Label blocked cards and show the unmet prerequisite.",
+        "frontend": "Allow one prerequisite to be selected or removed per card.",
+        "backend": "Only permit completion when every upstream task is complete. Reject cycles.",
+        "qa": "Reopening a prerequisite returns all completed dependents to the to-do lane."
+      }
+    },
+    {
+      "id": "undo", "family": "Task board", "title": "Undo an archive",
+      "brief": "Build a persistent two-lane board with ordered, named cards. Support adding, moving and archiving cards.",
+      "change": {
+        "design": "Show the name and original lane of the most recently archived card.",
+        "frontend": "Add an undo action and disable it when there is nothing to restore.",
+        "backend": "Restore cards in reverse archive order to their original lane and position, clamping to its current length.",
+        "qa": "After refresh, undo must still work and must never duplicate a restored card."
+      }
+    }
+  ]
+}
