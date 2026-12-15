@@ -18,6 +18,49 @@ const total = (costs: Record<string, number>) => Object.values(costs).reduce((a,
 const number = (n: number) => n.toLocaleString("en-US");
 const choices = ["X", "Y"];
 
+type Example = (typeof demo.cards)[number]["worlds"][number];
+
+function FollowUp({ example }: { example: Example }) {
+  const [who, setWho] = useState<number | null>(null);
+  const [mode, setMode] = useState<"linear" | "log">("log");
+  const ranges = example.ranges[mode];
+  const values = roles.map(r => example.costs[0][r] - example.costs[1][r]);
+  const sums = [0, 1].map(edge => ranges.reduce((sum, row, i) =>
+    sum + (who === i ? values[i] : row[edge]), 0));
+  const [low, high] = sums;
+  const widest = ranges.map(([lo, hi]) => hi - lo);
+  const suggested = widest.indexOf(Math.max(...widest));
+  const signed = (n: number) => (n > 0 ? "+" : "") + n;
+  return (
+    <section className="ev-panel ev-method ev-follow" aria-labelledby="ev-ask-title">
+      <div className="ev-row">
+        <h2 id="ev-ask-title">Who would you ask?</h2>
+        <div className="ev-switch" role="group" aria-label="Reporting ranges">
+          <button aria-pressed={mode === "log"} onClick={() => setMode("log")}>Logarithmic</button>
+          <button aria-pressed={mode === "linear"} onClick={() => setMode("linear")}>Equal width</button>
+        </div>
+      </div>
+      <p className="ev-caption">Imagine each person shared only a range for their cost difference (X minus Y).
+        Ask one specialist for the exact amount. Each new choice replaces the previous one.</p>
+      <div className="ev-replies" role="group" aria-label="Ask one specialist">
+        {ranges.map(([lo, hi], i) => <button key={i} aria-pressed={who === i}
+          onClick={() => setWho(who === i ? null : i)}>
+          <span><i className={"ev-dot ev-r" + i} />{labels[i]}</span>
+          <strong>{who === i ? signed(values[i]) + " exact" : signed(lo) + " to " + signed(hi)}</strong>
+          <small>{who === i ? "Undo question" : i === suggested ? "Widest range" : "Ask for amount"}</small>
+        </button>)}
+      </div>
+      <div className="ev-response" aria-live="polite">
+        <span>Combined range <b>{signed(low)} to {signed(high)}</b></span>
+        <strong>{high < 0 ? "X is guaranteed cheaper." : low > 0 ? "Y is guaranteed cheaper."
+          : "The ranges still allow uncertainty."}</strong>
+      </div>
+      <p className="ev-caption">If the whole range is negative, X wins. If it is positive, Y wins.
+        Try Logistics, first version, then ask Finance. Each range uses a sign and two extra bits.</p>
+    </section>
+  );
+}
+
 export default function EvidenceBoard() {
   const [index, setIndex] = useState(3);
   const [world, setWorld] = useState(0);
@@ -135,10 +178,11 @@ export default function EvidenceBoard() {
           <div className="ev-verdict" aria-live="polite">
             {reveal ? <><strong>{answer === best ? "Correct." : "Check the totals."} Plan {choices[best]} saves {margin} units.</strong>
               <button onClick={() => setWorld(1-world)}>Switch one fact <Icon name="arrow" size={14} /></button></>
-              : <span>Choose a plan to reveal the totals. Your choices stay on this page.</span>}
+              : <span>Pick a plan to see the totals and try one follow-up question. Your choices stay on this page.</span>}
           </div>
         </article>
       </div>
+      {reveal && <FollowUp key={key} example={selected} />}
       <section className="ev-panel ev-method">
         <h2>Five ways to prepare</h2>
         <p className="ev-caption">All teams receive the same fictional scenario before seeing any case facts. All use the same workboard afterward.</p>

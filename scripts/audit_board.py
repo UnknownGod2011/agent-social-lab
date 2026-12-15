@@ -97,11 +97,19 @@ def audit(count: int = COUNT) -> dict:
 
 
 def demo():
-    # First four indices, one per role. No agent messages or private run records.
+    # First four indices, one per role. Same interval decoder as the follow-up audit.
+    from scripts.board_clarification import decode
+    from scripts.board_precision import encode, public_bounds
     cards = []
     for index in range(4):
         pair = make_pair(SEED, index)
         worlds = inspect_pair(pair)
+        bounds = public_bounds(pair.plans, pair.cases[0].public["quantities"])
+        for world in worlds:
+            x, y = world["costs"]
+            values = tuple(x[r] - y[r] for r in ROLES)
+            world["ranges"] = {mode: decode(encode(values, 2, mode, bounds), bounds, mode)
+                               for mode in ("linear", "log")}
         field, lot, supplier = pair.fact.split(".")[1:]
         row, column = int(lot[4:]) - 1, int(supplier[9:]) - 1
         for case, data in zip(pair.cases, worlds):

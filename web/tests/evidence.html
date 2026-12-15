@@ -17,8 +17,14 @@ frame.onload = async () => {
     };
     for (let n = 0; n < 30 && !one(".ev-board"); n++) await tick();
     check(one(".ev-board"), "Evidence view did not load");
+    check(frame.contentWindow.getComputedStyle(one(".ev-layout")).display === "grid", "Missing board styles");
+    check(frame.contentWindow.getComputedStyle(one(".ev-panel")).borderRadius === "23px", "Missing panel styles");
     const text = q => one(q).textContent;
     await doc.fonts.ready;
+    if (location.pathname === "/check-portable") {
+      await click("#theme");
+      check(doc.documentElement.dataset.theme === "dark", "Theme switch");
+    }
     const passed = [];
     for (const [name, width, theme] of [["desktop",1440,"dark"],["tablet",900,"blue"],
                                       ["mobile",390,"light"],["narrow",320,"dark"]]) {
@@ -27,6 +33,7 @@ frame.onload = async () => {
       await tick();
       await click(".ev-reset");
       check(text(".ev-advice").includes("plan X"), "Default advice");
+      check(!one(".ev-follow"), "Follow-up visible before decision");
       await click(".ev-pick");
       check(text(".ev-verdict").includes("Plan X saves 29 units"), "First version");
       await click(".ev-verdict button");
@@ -48,6 +55,14 @@ frame.onload = async () => {
       check(text(".ev-caption").includes("Base quote"), "Role switch");
       await click(".ev-pick");
       check(text(".ev-verdict").includes("Plan Y saves"), "First-version winner counterbalancing");
+      check(text(".ev-response").includes("Y is guaranteed"), "Initial certificate");
+      await click('[aria-label="Reporting ranges"] button:last-child');
+      check(text(".ev-response").includes("uncertainty"), "Equal-width ambiguity");
+      await click(".ev-replies button:nth-child(3)");
+      check(text(".ev-response").includes("Y is guaranteed"), "Quality resolves this case");
+      await click(".ev-replies button:first-child");
+      check(text(".ev-response").includes("uncertainty"), "Second request replaces first");
+      check(doc.querySelectorAll('.ev-replies [aria-pressed="true"]').length === 1, "One request only");
       const viewport = frame.contentWindow.innerWidth;
       const outside = [...doc.querySelectorAll(".topbar *, .ev-board *")].filter(el =>
           el.getBoundingClientRect().right > viewport + 0.5).map(el => el.className || el.tagName);
@@ -60,5 +75,5 @@ frame.onload = async () => {
     statusEl.textContent = "FAIL " + e.message;
   }
 };
-frame.src = "/#evidence";
+frame.src = location.pathname === "/check-portable" ? "/exercise.html" : "/#evidence";
 </script>
