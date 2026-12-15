@@ -1,0 +1,90 @@
+.ws {
+  --ws-tone: var(--series-4);
+  --ws-tint: color-mix(in srgb, var(--ws-tone) 9%, var(--surface));
+  max-width: 1140px;
+  margin: auto;
+  color: var(--ink);
+  padding: clamp(12px, 2vw, 28px) 0 40px;
+  font: 450 14px/1.5 "DM Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+.ws :is(h1,h2,p,ol) { margin: 0; }
+.ws :is(h1,h2) { letter-spacing: -.045em; line-height: 1.12; }
+.ws h1 { font-size: clamp(31px, 3.4vw, 47px); margin: 9px 0 6px; }
+.ws h2 { font-size: 23px; }
+.ws p, .ws footer, .ws small, .ws-intent, .ws-duty { color: var(--muted-ink); }
+.ws button { font: inherit; line-height: 1.25; }
+.ws button:disabled { cursor: default; opacity: .7; }
+.ws button:enabled:hover { filter: brightness(.96); }
+.ws button:focus-visible, .ws select:focus-visible { outline: 2px solid var(--ws-tone); outline-offset: 2px; }
+.ws-row, .ws-post, .ws-reset, .ws-tag, .ws-teams button, .ws-switch { display: flex; align-items: center; gap: 10px; }
+.ws-row { justify-content: space-between; }
+.ws-title { align-items: flex-start; }
+.ws-tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: .105em; color: var(--muted-ink); font-weight: 650; }
+.ws-tag i { width: 7px; height: 7px; background: var(--ws-tone); border-radius: 50%; flex-shrink: 0; }
+.ws .ws-reset { white-space: nowrap; font-size: 13px; background: var(--surface); border: 1px solid var(--edge); border-radius: 30px; padding: 9px 15px; }
+.ws-teams, .ws-roles, .ws-meter { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.ws-teams { margin: 24px 0 9px; }
+.ws-teams button, .ws-roles button, .ws-panel {
+  min-width: 0; background: var(--surface); color: var(--ink); border: 1px solid var(--edge);
+  border-radius: 17px; padding: 15px; text-align: left;
+}
+.ws-teams button, .ws-roles button { transition: background .16s, border-color .16s; }
+.ws-teams button:hover, .ws-roles button:hover { border-color: var(--strong-rule); }
+.ws-teams button[aria-pressed=true], .ws-roles button[aria-pressed=true] { background: var(--ws-tint); border-color: var(--ws-tone); }
+.ws-letter { background: var(--raised); min-width: 36px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; font: 650 20px Bricolage, sans-serif; }
+.ws-teams [aria-pressed=true] .ws-letter, .ws .ws-post { background: var(--ws-tone); color: var(--canvas); }
+.ws-teams small { display: block; margin-top: 4px; font-size: 12px; }
+.ws-intent { font-size: 13px; padding-left: 2px; }
+.ws-tools { display: grid; grid-template-columns: minmax(190px, 1fr) 1.35fr .7fr; gap: 17px; margin: 24px 0 17px; }
+.ws-tools .ws-tag { margin-bottom: 7px; }
+.ws-switch, .ws-brief select { width: 100%; min-height: 44px; border-radius: 13px; padding: 4px; background: var(--well); color: var(--ink); border: 1px solid var(--edge); gap: 3px; }
+.ws-brief select { font: 550 14px "DM Sans", sans-serif; padding: 0 12px; cursor: pointer; }
+.ws-switch button { color: var(--muted-ink); padding: 7px; font-weight: 550; font-size: 13px; min-width: 0; flex: 1; border-radius: 9px; }
+.ws-switch button:hover { color: var(--ink); }
+.ws-switch button[aria-pressed=true] { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
+.ws-panels { display: grid; grid-template-columns: 1.36fr 1fr; gap: 16px; align-items: start; }
+.ws-panel { padding: clamp(16px,2vw,26px); border-radius: 23px; }
+.ws-roles { margin: 20px 0 15px; }
+.ws-roles button { display: grid; justify-items: center; text-align: center; align-items: start; padding: 10px 4px 12px; gap: 7px; font: 550 12.5px/1.2 "DM Sans", sans-serif; border-radius: 14px; }
+.ws-roles svg { max-width: 100%; }
+.ws-duty { font-size: 13px; }
+.ws-duty code { display: inline-block; margin-right: 5px; padding: 2px 7px; border-radius: 5px; background: var(--raised); color: var(--ink); }
+.ws-card { background: var(--well); border: 1px solid var(--edge); padding: 18px 20px; border-radius: 16px; margin-top: 16px; }
+.ws-card p { margin: 8px 0 0; color: var(--ink); font-size: 16px; letter-spacing: -.015em; }
+.ws-card small { display: block; margin-top: 12px; font-size: 13px; }
+.ws .ws-post { padding: 11px 16px; margin-top: 18px; border-radius: 30px; font-weight: 600; font-size: 13px; }
+.ws-board > p { font-size: 13px; margin-top: 13px; }
+.ws-count { font-size: 14px; font-weight: 600; margin: 21px 0 10px; }
+.ws-meter { gap: 5px; }
+.ws-meter span { height: 6px; background: var(--edge); border-radius: 5px; }
+.ws-meter .filled { background: var(--ws-tone); }
+.ws-board ol { margin-top: 17px; padding: 0; list-style: none; }
+.ws-board li { border-top: 1px solid var(--edge); padding: 12px 0; }
+.ws-board li:last-child { padding-bottom: 1px; }
+.ws-board strong { font-size: 13.5px; font-weight: 580; }
+.ws-board li p { margin-top: 5px; font-size: 13px; }
+.ws-board li button { color: var(--ws-tone); font-size: 13px; padding: 2px 0; }
+.ws footer { font-size: 12px; padding: 18px 0 0; max-width: 82ch; }
+@media (max-width: 1080px) {
+  .ws-tools { grid-template-columns: 1fr 1fr; }
+  .ws-tools > :nth-child(2) { grid-row: 2; grid-column: 1/-1; }
+  .ws-teams { grid-template-columns: 1fr 1fr; }
+  .ws-panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .ws-title { flex-wrap: wrap; }
+  .ws-teams, .ws-roles { gap: 7px; }
+  .ws-teams button { padding: 11px; display: grid; font-size: 13px; }
+  .ws-teams small { font-size: 11px; }
+  .ws-letter { min-width: 27px; justify-self: start; font-size: 16px; border-radius: 8px; }
+  .ws-tools { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ws-panel > .ws-row { flex-wrap: wrap; }
+  .ws-tools button { font-size: 12px; }
+  .ws-roles { grid-template-columns: 1fr 1fr; }
+  .ws-roles button { padding: 6px 5px 9px; }
+  .ws-card { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws * { animation: none !important; transition: none !important; }
+}

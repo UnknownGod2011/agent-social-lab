@@ -32,7 +32,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": null,
+  "active_pr": 7,
   "tracking_issue": 1,
   "lease": {
     "run_id": "website-155bf50bc067",

@@ -45,10 +45,16 @@ def main():
             server.fixtures[url] = ((ROOT / "web/tests/evidence.html").read_bytes(), "text/html")
         server.fixtures["/exercise.html"] = (offline.read_bytes(), "text/html")
         server.fixtures["/workshop"] = ((ROOT / "web/tests/workshop.html").read_bytes(), "text/html")
+        portable = Path(profile) / "walkthrough.html"
+        subprocess.run(["node", "web/scripts/export-evidence.mjs", str(portable), "--websites"],
+                       cwd=ROOT, check=True)
+        server.fixtures["/walkthrough.html"] = (portable.read_bytes(), "text/html")
+        for url in ("/websites", "/websites-portable"):
+            server.fixtures[url] = ((ROOT / "web/tests/websites.html").read_bytes(), "text/html")
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            for route in ("check", "check-portable", "workshop"):
+            for route in ("check", "check-portable", "workshop", "websites", "websites-portable"):
                 result = subprocess.run([
                     chrome, "--headless", "--disable-gpu", "--disable-background-networking",
                     "--no-first-run", f"--user-data-dir={Path(profile) / route}", "--dump-dom",

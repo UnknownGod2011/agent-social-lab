@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8">
+<output>Testing</output><iframe title="Web study" height="980"></iframe>
+<script>
+const frame = document.querySelector("iframe");
+const report = document.querySelector("output");
+const tick = () => new Promise(resolve => setTimeout(resolve, 65));
+const check = (ok, reason) => { if (!ok) throw Error(reason); };
+const portable = location.pathname === "/websites-portable";
+frame.onload = async () => {
+  try {
+    const doc = frame.contentDocument;
+    const one = selector => doc.querySelector(selector);
+    const click = async selector => {
+      check(one(selector), "Missing " + selector);
+      one(selector).click();
+      await tick();
+    };
+    for (let n = 0; n < 30 && !one(".ws"); n++) await tick();
+    check(one(".ws"), "Walkthrough did not load");
+    check(doc.querySelectorAll(".ws-teams button").length === 4, "Wrong team count");
+    check(one(".ws-brief select").options.length === 7, "Missing brief");
+    check(frame.contentWindow.getComputedStyle(one(".ws-panels")).display === "grid", "Missing CSS");
+    if (!portable) check(one('.rail-nav button[aria-current=page]').innerText.includes("Websites"), "Web navigation");
+    const visible = () => one(".ws-count").textContent[0];
+    await doc.fonts.ready;
+    const passed = [];
+    for (const [name, width, theme] of [["desktop",1440,"dark"],["tablet",900,"blue"],
+                                      ["mobile",390,"light"],["narrow",320,"dark"]]) {
+      frame.width = width;
+      doc.documentElement.dataset.theme = theme;
+      await click(".ws-reset");
+      check(visible() === "0" && !one(".ws").innerText.includes("earliest"), "Split visibility");
+      await click(".ws-roles button:nth-child(3)");
+      check(one(".ws-card").innerText.includes("earliest"), "Role card");
+      await click(".ws-post");
+      check(visible() === "1" && one(".ws-board").innerText.includes("earliest"), "Posting");
+      await click(".ws-teams button:first-child");
+      check(visible() === "0", "Board leaked across teams");
+      await click(".ws-teams button:nth-child(3)");
+      check(visible() === "1", "Board lost");
+      await click(".ws-board li button");
+      check(visible() === "0", "Undo");
+      await click('[aria-label="Stage"] button:first-child');
+      check(!one(".ws-count") && one(".ws-card").innerText.includes("feedback"), "Warm-up");
+      await click(".ws-post");
+      check(one(".ws-card").innerText.includes("workshop") && !one(".ws-count"), "Initial task");
+      await click(".ws-post");
+      await click('[aria-label="Information access"] button:last-child');
+      check(visible() === "4" && doc.querySelectorAll(".ws-card").length === 4, "Shared visibility");
+      const select = one(".ws-brief select");
+      select.value = "3";
+      select.dispatchEvent(new Event("change", {bubbles:true}));
+      await tick();
+      check(one(".ws").innerText.includes("SAVE10"), "Wrong draft content");
+      const viewport = frame.contentWindow.innerWidth;
+      const outside = [...doc.querySelectorAll(".topbar *, .ws *")].filter(el =>
+        el.getBoundingClientRect().right > viewport + 0.5);
+      check(doc.documentElement.scrollWidth <= viewport && !outside.length,
+            name + " overflow " + doc.documentElement.scrollWidth + " " + outside.slice(0,3).map(n => n.tagName));
+      passed.push(name);
+    }
+    report.textContent = "PASS " + passed.join(" ");
+  } catch (error) { report.textContent = "FAIL " + error.message; }
+};
+frame.src = portable ? "/walkthrough.html" : "/#websites";
+</script>
