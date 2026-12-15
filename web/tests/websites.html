@@ -34,6 +34,7 @@ frame.onload = async () => {
       check(one(".ws-card").innerText.includes("earliest"), "Role card");
       await click(".ws-post");
       check(visible() === "1" && one(".ws-board").innerText.includes("earliest"), "Posting");
+      check(one(".ws-card .ws-tag").textContent.includes("Shared instruction"), "Stale private label");
       await click(".ws-teams button:first-child");
       check(visible() === "0", "Board leaked across teams");
       await click(".ws-teams button:nth-child(3)");
@@ -42,6 +43,7 @@ frame.onload = async () => {
       check(visible() === "0", "Undo");
       await click('[aria-label="Stage"] button:first-child');
       check(!one(".ws-count") && one(".ws-card").innerText.includes("feedback"), "Warm-up");
+      check(!one(".ws-brief select").textContent.includes("waitlist"), "Early title");
       await click(".ws-post");
       check(one(".ws-card").innerText.includes("workshop") && !one(".ws-count"), "Initial task");
       await click(".ws-post");
@@ -56,7 +58,7 @@ frame.onload = async () => {
       const outside = [...doc.querySelectorAll(".topbar *, .ws *")].filter(el =>
         el.getBoundingClientRect().right > viewport + 0.5);
       check(doc.documentElement.scrollWidth <= viewport && !outside.length,
-            name + " overflow " + doc.documentElement.scrollWidth + " " + outside.slice(0,3).map(n => n.tagName));
+            name + " overflow " + doc.documentElement.scrollWidth + " " + outside.slice(0,3).map(n => n.getAttribute("class") || n.tagName));
       passed.push(name);
     }
     report.textContent = "PASS " + passed.join(" ");

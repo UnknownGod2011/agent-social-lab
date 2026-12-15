@@ -31,7 +31,7 @@ Save = Callable[[str, dict[str, str]], None]
 
 
 def encode(data: Any) -> str:
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True, allow_nan=False)
+    return json.dumps(data, ensure_ascii=True, separators=(",", ":"), sort_keys=True, allow_nan=False)
 
 
 def digest(data: Any) -> str:
@@ -75,7 +75,7 @@ def parse(raw: str, phase: str) -> dict | None:
     try:
         raw.encode("utf-8")
         value = json.loads(raw, object_pairs_hook=_no_duplicates)
-        encode(value).encode("utf-8")
+        json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
     except (ValueError, RecursionError, UnicodeError):
         return None
     if not isinstance(value, dict):
@@ -95,7 +95,8 @@ def parse(raw: str, phase: str) -> dict | None:
     return value
 
 
-def run_team(cell: dict, respond: Responder, save: Save) -> dict:
+def run_team(cell: dict, respond: Responder, save: Save, *,
+             journal: Callable[[str], None] | None = None) -> dict:
     """Run fresh state, never execute submitted source or send scores back to the team."""
     dep = DEPARTMENTS[cell["department"]]
     brief = BRIEFS[cell["brief"]]
@@ -131,10 +132,21 @@ def run_team(cell: dict, respond: Responder, save: Save) -> dict:
                     if phase == "change":
                         request["change"] = instructions(brief["id"], cell["mode"], role)
                 payload = encode(request)
-                raw = respond(payload, CAPS[phase])
+                event = dict(phase=phase, role=role, round=round_id, prompt_sha256=digest(request),
+                             cap=CAPS[phase])
+                try:
+                    raw = respond(payload, CAPS[phase])
+                    if not isinstance(raw, str):
+                        raise TypeError("Responder returned a non-text transport result")
+                except Exception as exc:
+                    if journal:
+                        journal(encode({**event, "interruption": type(exc).__name__}))
+                    raise
                 reply = parse(raw, phase)
-                events.append(dict(phase=phase, role=role, round=round_id, prompt_sha256=digest(request),
-                                   cap=CAPS[phase], raw=raw, valid=reply is not None))
+                event.update(raw=raw, valid=reply is not None)
+                if journal:
+                    journal(encode(event))
+                events.append(event)
                 if reply is None:
                     continue
                 if phase == "prepare":

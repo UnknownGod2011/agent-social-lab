@@ -107,3 +107,46 @@ def test_independent_git_history_no_remote_or_hidden_files(tmp_path):
         prepare(target, 2)
     with pytest.raises(ValueError):
         prepare(tmp_path / "blocked", 2, rehearse=True, pilot=True)
+
+
+def test_malformed_unicode_is_preserved_and_non_text_is_a_transport_error():
+    from engine.webstudy import encode
+    cell = schedule(0, development=True)[0]
+    raw = chr(0xd800)
+    trace = run_team(cell, lambda *_: raw, lambda *_: None)
+    assert digest(trace) == digest(json.loads(encode(trace).encode("utf-8")))
+    assert all(e["raw"] == raw and not e["valid"] for e in trace["events"])
+    with pytest.raises(TypeError, match="non-text"):
+        run_team(cell, lambda *_: b'bad', lambda *_: None)
+
+
+def test_audit_detects_modified_logs_and_dirty_workspaces(tmp_path):
+    from scripts.audit_webstudy import audit
+    target = tmp_path / "check"
+    prepare(target, 11, rehearse=True)
+    assert audit(target)["scripted_turns"] == {"build": 64, "change": 64, "prepare": 48}
+    t = target / "controller/w01-01.json"
+    saved = t.read_bytes()
+    t.write_text("{}")
+    with pytest.raises(ValueError, match="trace"):
+        audit(target)
+    t.write_bytes(saved)
+    (target / "w01-01/style.css").write_text("unexpected")
+    with pytest.raises(ValueError, match="dirty"):
+        audit(target)
+
+
+def test_timeout_retains_prior_turns_and_records_failure_without_provider_details():
+    journal = []
+
+    def respond(*args):
+        if len(journal) == 9:
+            raise TimeoutError("provider info must not be recorded")
+        return '{"text":"note","source":null,"to":null}'
+
+    cell = next(c for c in schedule(11, development=True) if c["department"] == "A")
+    with pytest.raises(TimeoutError):
+        run_team(cell, respond, lambda *_: None, journal=journal.append)
+    assert len(journal) == 10 and all(json.loads(event)["valid"] for event in journal[:9])
+    assert json.loads(journal[-1])["interruption"] == "TimeoutError"
+    assert "provider info" not in journal[-1]

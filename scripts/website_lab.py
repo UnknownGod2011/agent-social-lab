@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from engine.webstudy import CAPS, ROLES, SPEC, STARTER, digest, encode, run_team, schedule
+from engine.webstudy import CAPS, SPEC, STARTER, digest, encode, run_team, schedule
 
 FIXTURES = ROOT / "tests/website"
 STAMP = "2000-01-01T00:00:00+00:00"
@@ -72,7 +72,13 @@ def prepare(out: Path, seed: int, *, rehearse: bool = False, pilot: bool = False
             def save(phase, files):
                 commits[phase] = snapshot(folder, phase, files)
 
-            trace = run_team(cell, fixture, save)
+            with (records / (cell["slot"] + ".jsonl")).open("x", encoding="utf-8") as stream:
+                def record(event):
+                    stream.write(event + "\n")
+                    stream.flush()
+                    os.fsync(stream.fileno())
+
+                trace = run_team(cell, fixture, save, journal=record)
             cell["trace_sha256"] = digest(trace)
             (records / (cell["slot"] + ".json")).write_text(encode(trace) + "\n", encoding="utf-8")
     if len({c["commits"]["starter"] for c in cells}) != 1:

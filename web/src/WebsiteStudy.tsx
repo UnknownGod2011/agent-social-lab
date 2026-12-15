@@ -52,9 +52,9 @@ export default function WebsiteStudy() {
     <div className="ws-intent">{selected.question}</div>
 
     <div className="ws-row ws-tools">
-      <label className="ws-brief"><span className="ws-tag">Website brief</span>
+      <label className="ws-brief"><span className="ws-tag">Supervisor · Website brief</span>
         <select value={project} onChange={e => chooseProject(Number(e.target.value))}>
-          {briefs.map((b, i) => <option key={b.id} value={i}>{b.title}{i ? " · draft" : ""}</option>)}
+          {briefs.map((b, i) => <option key={b.id} value={i}>{phase === 2 ? b.title : "Project " + (i + 1)}{i ? " · draft" : ""}</option>)}
         </select>
       </label>
       <div>
@@ -96,7 +96,7 @@ export default function WebsiteStudy() {
             <small>Save the first build after eight work turns. The new request is still hidden.</small>
           </div> : <div className="ws-cards">
             {(split ? [role] : [0, 1, 2, 3]).map(i => <div className="ws-card" key={i}>
-              <span className="ws-tag">{split ? "Only this agent sees" : "Everyone sees"} · {i + 1} / 4</span>
+              <span className="ws-tag">{split && !shared.includes(i) ? "Private instruction" : "Shared instruction"} · {i + 1} / 4</span>
               <p>{cards[i]}</p>
               {split && <button className="ws-post" onClick={() => toggle(i)} disabled={shared.includes(i)}>
                 <Icon name={shared.includes(i) ? "check" : "arrow"} size={16} />

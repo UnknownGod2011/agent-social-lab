@@ -72,7 +72,14 @@
   .ws-teams { grid-template-columns: 1fr 1fr; }
   .ws-panels { grid-template-columns: 1fr; }
 }
-@media (max-width: 600px) {
+@media (max-width: 400px) {
+  .topbar:has(+ main .ws) .brand-wordmark span { display: none; }
+}
+@media (max-width: 610px) {
+  body:has(.ws), .ws, .ws-tools > *, .ws-title > div, .ws-brief select { min-width: 0; }
+  .topbar:has(+ main .ws) .connection { display: none; }
+  .ws-brief select { max-width: 100%; }
+  .ws-panels { grid-template-columns: minmax(0,1fr); }
   .ws-title { flex-wrap: wrap; }
   .ws-teams, .ws-roles { gap: 7px; }
   .ws-teams button { padding: 11px; display: grid; font-size: 13px; }

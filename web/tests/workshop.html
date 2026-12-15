@@ -15,16 +15,26 @@ function reserve(name) {
   find("#name").value = name;
   find("#reserve").click();
 }
+function visible(node) {
+  return node && node.checkVisibility({opacityProperty: true, visibilityProperty: true});
+}
 function state(name, waiting) {
   if (find("#confirmed").innerText !== name ||
       find("#seats").innerText !== (name ? "0" : "1")) return false;
   if (waiting === undefined) return true;
-  const queue = [...find("#waiting").querySelectorAll("li")].map(el => el.innerText);
+  const items = [...find("#waiting").querySelectorAll("li")];
+  if (!items.every(visible)) return false;
+  const queue = items.map(el => el.innerText);
   return JSON.stringify(queue) === JSON.stringify(waiting);
 }
 async function workflow(variant, test) {
   await loadPage(variant, true);
   if (!state("")) return false;
+  if (test === "empty") {
+    if (!visible(find("#empty")) || !find("#empty").innerText.trim()) return false;
+    reserve("   ");
+    if (!state("", [])) return false;
+  }
   reserve("Avi");
   if (!state("Avi")) return false;
   if (test === "reservation") {
@@ -39,7 +49,8 @@ async function workflow(variant, test) {
   if (test === "capacity") return state("Avi");
   reserve("Jules");
   if (!state("Avi", ["Noor", "Jules"])) return false;
-  if (test === "queue") return !find("#name").value && find("#waiting").getBoundingClientRect().height > 0;
+  if (test === "queue") return !find("#name").value && !visible(find("#empty")) &&
+    find("#waiting").tagName === "OL" && find("#waiting").getBoundingClientRect().height > 0;
   if (test === "duplicates" || test === "empty") {
     for (const name of test === "empty" ? ["  "] : [" avi ", " NOOR "]) reserve(name);
     return state("Avi", ["Noor", "Jules"]);

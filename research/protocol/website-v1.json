@@ -18,7 +18,7 @@
       "brief": "Build a booking page for a one-seat workshop. Reserve by name, cancel a reservation and show remaining seats. Never overbook. Keep state on refresh.",
       "contract": "Provide #name (input), #reserve (button), #seats (integer), #confirmed (name or empty) and #cancel (button). Use textContent for names. Actions update immediately. A fresh browser starts empty.",
       "change": {
-        "design": "Keep a visible ordered list of waiting names, including the empty state. Distinguish waiting from confirmed.",
+        "design": "Use an ordered list for waiting names. Show a visible #empty message only when nobody is waiting. Distinguish waiting from confirmed.",
         "frontend": "When full, Reserve adds the name to #waiting with one li per waiting guest. Clear #name on successful entry.",
         "backend": "On cancellation promote exactly the earliest waiting guest, once. Persist the queue and confirmed name across refresh.",
         "qa": "Reject empty names and duplicates anywhere in the queue or confirmed seat. Trim spaces and compare names ignoring case."
