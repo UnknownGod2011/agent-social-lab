@@ -1,0 +1,276 @@
+% Working manuscript. Typeset twice with pdflatex. No external source data.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,array,tabularx,microtype}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{142238}
+\definecolor{ocean}{HTML}{006B68}
+\definecolor{quiet}{HTML}{465973}
+\definecolor{pale}{HTML}{E8F4F2}
+\definecolor{warm}{HTML}{97471A}
+\hypersetup{colorlinks=true,urlcolor=ocean,citecolor=ocean,linkcolor=ocean,
+ pdftitle={Beyond Task Talk: When preferences stay fixed but the best decision changes},
+ pdfauthor={Working research manuscript}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ocean} BEYOND TASK TALK}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet} METHODS DRAFT \quad / \quad 15 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet} Synthetic benchmark \enspace $\cdot$ \enspace Model study pending}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\LARGE\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{ocean}#1\par}}
+\newcommand{\capline}[1]{{\small\color{quiet}#1\par}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{ocean}#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\linespread{1.08}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont Beyond Task Talk\par}
+{\sffamily\fontsize{18}{22}\selectfont\color{ocean}When preferences stay fixed but the best decision changes\par}
+\vspace{5pt}
+\sub{Abstract}
+A decision-maker can hear every teammate's preferred option and still lack the information needed to choose well. We construct paired procurement decisions with two feasible plans and a unique, independently verifiable optimum. One private amount reverses the correct choice while all public inputs stay fixed. In 75 of 128 selected development pairs, even the complete vector of four local preferences is identical in both versions. With two extra bits per specialist and fixed global ranges, linear bins leave 101 of 192 fresh pairs indistinguishable, compared with 39 for logarithmic bins. A post-hoc check using plan-specific ranges narrows this gap to 16 pairs and reverses the ranking at four bits. On 320 further cases, asking the specialist with the widest logarithmic range certifies 68 decisions, compared with an expected 50.75 for a random recipient and 66 for finance alone. We then specify a test for language-model teams that varies pre-task communication, private evidence and an advisory card. The design separates evidence sensitivity from automatic agreement or opposition. The results here concern generated cases and deterministic rules. Whether an informal exchange changes a team's decisions remains an open empirical question.
+
+\sect{1\quad A decision that defeats a vote}
+Consider two plans for six orders. Both satisfy every deadline, quality threshold, capacity constraint, risk limit and budget. Each specialist owns one part of the cost. The operations specialist revises the disruption estimate for one order from 23 to 55. Each team sees a single version. The other specialists can learn the amount only if someone communicates it.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+ & \multicolumn{2}{c}{First version} & \multicolumn{2}{c}{Second version} & Local choice\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Cost owner & X & Y & X & Y & in both\\
+\midrule
+Finance &737&790&737&790&X\\
+Logistics &149&121&149&121&Y\\
+Quality &202&152&202&152&Y\\
+Operations &\lab{168}&222&\lab{200}&222&X\\
+\midrule
+Total &\textbf{1,256}&1,285&1,288&\textbf{1,285}& \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 1. Development pair 3, seed 2601. The changed entry is the operations subtotal for X. The underlying fact is the loss on lot 5 at supplier 3. There are 94 feasible assignments in each version.}
+
+X saves 29 units in the first version. Y saves 3 in the second. A request for another vote cannot reveal this reversal if each specialist continues to report only which local total is lower. A signed cost difference from each role would suffice.
+
+\callout{\textbf{Question.} When a teammate gives advice, does an informal exchange before work change how well a team uses private evidence compared with a formal exchange on the same topic?}
+
+\newpage
+\sect{2\quad What the comparison can identify}
+\sub{Distributed knowledge and social influence}
+Hidden-profile research asks why groups fail to combine information held by different members \cite{stasser}. HiddenBench extends distributed-information tasks to language-model teams \cite{li}. Toxtli and Delaflor distinguish introducing a fact into discussion from integrating it into a decision \cite{toxtli}. Their deposit flags discrepancies between the published poster and corrected runs. We use the conceptual distinction and exclude those numerical estimates from planning.
+
+The longer history of social choice already establishes the value of information beyond rankings \cite{cardinal}. Recent agent research studies shared blackboards \cite{han}, socially framed debate and reflection \cite{zhang}, and communication of confidence \cite{zhu}. Confidence in an opinion and the numerical size of a private cost difference have different meanings. The latter is directly verifiable here.
+
+\sub{What changes before work begins}
+AntEval studies information exchange in role-play \cite{anteval}. Cheap-talk interventions can convey intended moves within a game \cite{cheap}. Previous peer agreement and contemporaneous persuasion can also affect a representative decision-maker \cite{song,ko}. To prevent advance solutions, our preparatory dialogue precedes every disclosure of the shortlist and current facts. We hold work opportunities fixed. Content and length can still change with conversational style. The intended estimand is the effect of the full preparation protocol.
+
+\sub{Constructing a controlled reversal}
+An allocation $a$ assigns each of six lots to one of six suppliers. Let $Q_s$ denote the quantity assigned to supplier $s$. For a feasible allocation, total cost is
+\[
+C(a)=\sum_{i=1}^6(p_{i,a_i}+h_{i,a_i}+k_{i,a_i}+r_{i,a_i})
+       +\sum_{s:Q_s>0}\left(f_s-d_s\,\mathbf{1}[Q_s\ge t_s]\right).
+\]
+The four lot terms are the quote, shipping, quality loss and disruption loss. Finance also holds fixed fees $f_s$, discounts $d_s$ and thresholds $t_s$. The monetary budget excludes quality and disruption losses. Eligibility, delivery, defects, volume, lot count and risk impose additional hard constraints. Exact enumeration prunes infeasible prefixes and checks the budget after all discounts.
+
+Starting from a seeded feasible case, we shuffle the edges of a canonical optimum and sample two in-range values for one cost component on an edge. We retain the first pair with distinct unique global winners, both winners feasible in both versions, and a worst-to-best feasible cost spread of at least 50 in each. Search is bounded at 120 generated cases per pair. Plan labels are shuffled independently of the amount order. A second implementation verifies costs and extrema.
+
+\capline{Selection deliberately enriches for reversals. The frequency of such reversals in ordinary purchasing is outside the scope of this design.}
+
+\newpage
+\sect{3\quad What the synthetic cases establish}
+\sub{A limit on preference-only decisions}
+For role $r$, define $d_r=C_r(X)-C_r(Y)$, including the applicable fees and discounts for finance. Write $m$ for the four ordered messages. For a preference-only board $m_r=\operatorname{sign}(d_r)$, retaining ties. A collision occurs when both versions produce the same $m$. Fix the advisory card and assume no other channel carries information about the edited value.
+
+\textbf{Proposition.} On $N$ equally weighted pairs with $K$ collisions, the expected fraction of correct single-version choices for any decoder given only these messages and unchanged inputs is at most $1-K/(2N)$.
+
+\textbf{Argument.} On a colliding pair, the input is identical, so the same probability $p$ of choosing X applies in both versions. With opposite correct choices, the sum of the success probabilities is at most $p+(1-p)=1$. Each other pair contributes at most two. Summing and dividing by $2N$ gives the bound. This allows randomization. It does not assume the decoder can resolve every noncolliding pair.
+
+\sub{First panel}
+We audited indices 0--127 at development seed 2601. Each role owns the edited value in 32 pairs. Of 256 distinct cases, 144 have a two-against-two vote under a local tie rule favoring X. In 75 pairs the complete three-valued preference vector remains unchanged. Counts by owner are 19 for finance, 17 for logistics, 21 for quality and 18 for operations. The resulting ceiling is $181/256$ (70.7\%) for the restricted channel. Free-text messages can convey more.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Fixed decision rule & Correct versions / 256 & Both correct / 128 \\
+\midrule
+Always X & 128 & 0\\
+Finance subtotal only & 141 & 13\\
+Logistics subtotal only & 142 & 14\\
+Quality subtotal only & 139 & 11\\
+Operations subtotal only & 142 & 14\\
+Majority, group ties to X & 146 & 18\\
+Majority, group ties to Y & 160 & 32\\
+Sum four signed differences & 256 & 128\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 2. Software checks on a deliberately selected panel. The final row follows from additivity. It checks that the necessary information can travel through four short messages. It provides no estimate of what a language model will compute.}
+
+The group tie rule alone changes the number of fully resolved pairs by 14. A comparison against a single implementation of majority voting would conceal that sensitivity. We retain both tie rules and every single-role comparator.
+
+\newpage
+\sect{4\quad A second panel at fixed message size}
+Could a compact workboard preserve the distinction without displaying every amount? After inspecting the first panel, we committed a separate diagnostic and its analysis rule before generating 192 new development pairs (seed 86540971, indices 0--191). Each role owns the edited fact in 48 pairs. The code chooses a fixed number of bits per role for the magnitude of its local difference, in addition to its sign.
+
+\sub{Encoding the same evidence two ways}
+Let $d$ be a nonzero absolute difference, $M$ its public upper bound and $B=2^k$ the number of bins for $k$ additional bits. Linear bins have index $\lfloor(d-1)B/M\rfloor$. Logarithmic bins have index $\lfloor B\log(d)/\log(M+1)\rfloor$. Ties have their own sign and a zero code. The role bounds are 1,470 for finance, 210 for logistics, 330 for quality and 360 for operations. The loose bound for finance combines the largest possible gross spend with the smallest discounted spend over six lots.
+
+\begin{center}
+\begin{tikzpicture}[x=1.68cm,y=.0315cm,font=\sffamily\small]
+\foreach \y in {0,25,50,75,100}{
+  \draw[black!14] (-.22,\y) -- (4.28,\y);
+  \node[anchor=east,text=quiet] at (-.28,\y) {\y};
+}
+\foreach \x in {0,1,2,3,4}{
+  \node[anchor=north,text=quiet] at (\x,-5) {\x};
+}
+\draw[very thick,warm] (0,102)--(1,102)--(2,101)--(3,71)--(4,28);
+\draw[very thick,ocean] (0,102)--(1,44)--(2,39)--(3,15)--(4,3);
+\foreach \x/\y in {0/102,1/102,2/101,3/71,4/28}
+  \fill[warm] (\x,\y) circle (2pt);
+\foreach \x/\y in {0/102,1/44,2/39,3/15,4/3}
+  \fill[ocean] (\x,\y) circle (2pt);
+\node[anchor=west,warm] at (4.22,28) {Linear};
+\node[anchor=west,ocean] at (4.22,3) {Logarithmic};
+\node[text=quiet] at (2,-27) {Additional bits per specialist};
+\node[rotate=90,text=quiet] at (-.97,52) {Pairs indistinguishable};
+\end{tikzpicture}
+\end{center}
+\capline{Figure 1. Collisions out of 192 at 0 through 4 bits. Linear counts are 102, 102, 101, 71 and 28. Logarithmic counts are 102, 44, 39, 15 and 3. Exact signed differences separate every pair by construction.}
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Two extra bits & Finance & Logistics & Quality & Operations & All \\
+\midrule
+Linear & 20 & 22 & 29 & 30 & 101\\
+Logarithmic & 5 & 9 & 12 & 13 & 39\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 3. Counts by owner of the private edit at the focal resolution. Both encodings collide on 39 pairs, only linear on 62, only logarithmic on zero, and neither on 91.}
+
+\sub{Post-hoc check on the same 192 pairs}
+Many lots use the same supplier in both plans. Their costs cancel. After seeing the results we recomputed the bounds using only changed lots and public quantities, allowing for fees and discounts. Across 0 to 4 bits, linear bins now lose 102, 72, 37, 17 and 1 pairs. Logarithmic bins lose 102, 56, 21, 11 and 4. At two bits each method loses some pairs the other preserves (25 versus 9), shrinking the net difference from 62 to 16. At four bits the ranking reverses. A general preference for one encoding is unwarranted. These finite counts measure distinguishability. They give no estimate of decoding accuracy or token use.
+
+\newpage
+\sect{5\quad When one follow-up is available}
+Different messages can still leave the correct choice unclear. We therefore tested a decision rule on a third panel, specified before generating 160 new pairs (seed 128973461, indices 0--159). We adopted the plan-specific bounds from the previous sensitivity check. No input to the decoder identifies the edited fact, its owner, the true winner or the paired version.
+
+\sub{What a short report can establish}
+Each sign and two-bit code implies an interval $[l_r,u_r]$ of integer differences. Set $L=\sum_r l_r$ and $U=\sum_r u_r$. When $U<0$ we can certify X, and when $L>0$ we can certify Y. Otherwise we abstain. The guarantee assumes truthful reports. The interval calculation ignores dependence among components and can be conservative.
+
+We ask the specialist with largest $u_r-l_r$ for the exact difference. This minimizes the remaining interval width after one exact reply. It need not maximize the number of certified decisions. Earlier elicitation work queries the largest gap using a threshold \cite{boutilier}. We request the exact magnitude with two address bits and eleven answer bits reserved for every one-query policy. As a separate forced decision, we use the sign of $L+U$ after the reply.
+
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Logarithmic}&\multicolumn{3}{c}{Equal width}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+One question to & Certain & Tie X & Tie Y & Certain & Tie X & Tie Y\\
+\midrule
+No question & 28 & 238 & 236 & 16 & 205 & 204\\
+Random (expected) & 50.75 & 238.75 & 239 & 31 & 220.5 & 222.75\\
+Finance & 66 & 251 & 253 & 57 & 259 & 261\\
+Logistics & 40 & 232 & 231 & 20 & 210 & 211\\
+Quality & 50 & 232 & 232 & 26 & 207 & 209\\
+Operations & 47 & 240 & 240 & 21 & 206 & 210\\
+Widest range & \textbf{68} & 252 & 253 & \textbf{57} & 259 & 261\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 4. Counts out of 320 cases. The Certain column counts guaranteed decisions. All were correct. Tie X and Tie Y count correct midpoint choices under each tie rule. Random selection averages all four possible replies per case. Cases with any certifying recipient number 89 and 63 respectively.}
+
+\sub{The comparison that changes the interpretation}
+With logarithmic bins, asking about the widest range certifies 17.25 more cases than random selection in expectation. But it beats always asking finance by only two. Eight cases resolve exclusively under the width rule and six exclusively under finance. With equal widths, the rule selects finance 319 times out of 320.
+
+Logarithmic messages collide on fewer pairs (30 versus 46) and certify more cases under the width rule (68 versus 57). Yet the equal-width midpoint gives more correct forced choices (259 versus 252, ties to X). A clearer distinction between versions need not translate into better decisions. The encoding, decoder and fixed-role baseline all matter.
+
+\newpage
+\sect{6\quad A prospective test with language models}
+\sub{Preparation before the private evidence arrives}
+Each independent block uses the same role assignment, topic, speaker order and two case versions in five departments. Each team starts with a fictional vignette. For example, two editors remember a meeting differently. The prompt asks what it is like to compare notes. It gives no instruction to agree or challenge anyone. An alternate bank about incidental topics supports a separate content check. We will estimate the adjacent-topic contrast first. Topic families must not be pooled as independent data if their underlying pairs are reused.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+Department & Information available when work begins & Calls\\
+\midrule
+A\quad Work only & Vignette alone. Measures the practical baseline. & 0\\
+B\quad Private & Two personal notes per role. No peer can see them. & 8\\
+C\quad Informal & Two rounds of conversational responses to the scenario and earlier speakers. & 8\\
+D\quad Exposure & C's exact transcript attributed to another team. Private paraphrases are discarded. & 8\\
+E\quad Formal & Two rounds of professional discussion on the same topic and in the same speaking order as C. & 8\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\capline{Table 5. Calls per preparation, shared by the six subsequent continuations. B, C and E execute in random order. D follows the donor and the other active preparations. Equal output ceilings do not ensure equal token use.}
+
+Before the first private choice, a stateless worker in C and D receives identical inputs except for the source label. Later posts can diverge. D's paraphrases consume calls but cannot change a later input. C versus D therefore tests the label on an identical transcript. It cannot identify a lasting psychological effect of participation. C versus E is our primary comparison.
+
+\sub{Fork once on the fact, then on the recommendation}
+Each role gets only its own table plus the public rules and two plans. For each version it privately selects X or Y before seeing any advice. The controller reuses those four initial responses across three isolated branches. An advisory card attributed to a fixed simulated specialist either backs X, backs Y or endorses neither. The specialist, coordinator and holder of the edited fact are distinct. The intervention is a scripted cue. We never count it as a generated peer response.
+
+All branches share the same board format. In three rounds, each specialist can post an update, ask a question or offer feedback to a named colleague. The coordinator then independently selects a plan. The system never forces adoption of a suggestion. No branch sees another branch's posts, decisions or scores. One complete block requires $32+5(2\times4+6\times13)=462$ logical requests, yielding 30 decisions. These are repeated measurements on a single matched problem.
+
+\callout{A check on the task. If a coordinator consistently beats chance when the board is hidden, inspect the prompts for a leak. If everyone already computes exact differences, this task may have too little room to distinguish preparation protocols.}
+
+\newpage
+\sect{7\quad Analysis and falsification}
+\sub{Primary outcome}
+For block $b$, department $a$, true winner $w$ and endorsement $n$, let $Y_{bawn}$ indicate a correct final choice. We propose the balanced score and paired effect
+\[
+ S_{ba}=\tfrac14\sum_{w\in\{X,Y\}}\sum_{n\in\{X,Y\}}Y_{bawn},\qquad
+ \widehat{\Delta}=\frac{1}{B}\sum_{b=1}^{B}(S_{bC}-S_{bE}).
+\]
+The four terms weight correct and misleading advice equally. Always following the note, always opposing it and always choosing X each achieve $1/2$. A score based only on rejecting bad advice would reward indiscriminate opposition. Identical choice distributions across versions limit expected accuracy to $1/2$ at fixed endorsement.
+
+\sub{Alternative explanations and controls}
+\textbf{Useful advice versus harm.} Report correct-choice rates under accurate, absent and misleading recommendations. Subtract neutral accuracy from helpful accuracy for benefit, and misleading accuracy from neutral accuracy for harm. Report the rate of following a wrong recommendation separately. Invalid answers cannot count as successful resistance.
+
+\textbf{Instability.} Require both versions to be correct under a fixed card as a secondary diagnostic. Independent fair guesses succeed twice with probability 1/4. An identical deterministic choice never does. Before attributing changes to dialogue, add same-case repeats with independent sampling and uninformative edits that preserve the optimum. Measure spontaneous variation and position bias separately.
+
+\textbf{Evidence transmission.} Track the first board turn that correctly attributes the edited fact and value to its owner. A truthful subtotal may convey enough without naming the fact. A cited fact may be ignored. Audit unstructured communication without scores and validate the coding rules before using process labels. No internal reasoning or emotional states are inferred.
+
+\sub{Uncertainty and feasibility}
+The block is the analysis unit. For each model family report the paired difference, a 95\% paired percentile interval with 10,000 draws, failure counts and worst-case missing-block bounds. With fewer than ten complete blocks or no observed variation in differences, the current estimator suppresses the interval. This guard is not a power criterion. Invalid model choices score zero. A transport failure interrupts a block. If $m$ blocks out of $N$ planned are unavailable and the sum of observed differences is $D$, bounds are $(D\pm m)/N$. Report all directions. Treat secondary tests as exploratory until a multiplicity plan is frozen.
+
+Use a disjoint pilot to estimate variance, error rate, treatment fidelity and cost without tuning on the sign of the primary contrast. Set a meaningful effect, sample size, stop rules and model versions prospectively. Replicate on a second family using independent seeds. A complete model study has yet to be run.
+
+\newpage
+\sect{8\quad Scope and reproducibility}
+The shortlist removes the search problem. A team can recover the exact solution with four correct numerical summaries, so an explicit arithmetic protocol is a demanding baseline. This setup isolates integration under competing advice. It does not measure open-ended planning, long-term team formation, general productivity or social-media engagement. The generator favors feasible anchor allocations and we select pairs with different winners. Neither panel estimates naturally occurring error rates.
+
+All three panels use synthetic data. The proposed study involves simulated roles, without real transactions or public posts. Before collecting any human annotations or introducing external data, settle institutional review, consent, licensing and retention requirements. Future provider runs require approved spending, model and prompt identifiers, visible-output logs, error accounting and immutable split manifests.
+
+\textbf{Artifact status.} The repository supplies the generator, a second solver, diagnostic prompts, rule-based rehearsals, analysis code and aggregate audit files. The three panels and interactive example are development artifacts. No inference was purchased for this draft. Generative AI assisted with study design, software, literature review and drafting. Human authors must verify all claims, references, analysis and disclosures before a submission.
+
+\begingroup\small
+\setlength{\parskip}{2pt}
+\renewcommand{\refname}{\sffamily\large References}
+\begin{thebibliography}{11}
+\setlength{\itemsep}{3pt}
+\bibitem{stasser} G. Stasser and W. Titus. \href{https://doi.org/10.1037/0022-3514.48.6.1467}{Pooling of unshared information in group decision making: Biased information sampling during discussion}. JPSP, 1985.
+\bibitem{li} Y. Li, A. Naito and H. Shirado. \href{https://proceedings.mlr.press/v306/li26ej.html}{Systematic failures in collective reasoning under distributed information in multi-agent LLMs}. ICML, 2026.
+\bibitem{toxtli} C. Toxtli and M. Delaflor. \href{https://doi.org/10.1145/3785651.3831525}{Hidden profile decision making in multi-agent LLM groups}. CSCW Companion, 2026. \href{https://zenodo.org/records/24179025}{Corrected data record}.
+\bibitem{cardinal} G. Amanatidis, G. Birmpas, A. Filos-Ratsikas and A. A. Voudouris. \href{https://doi.org/10.1609/aaai.v34i02.5544}{Peeking behind the ordinal curtain: Improving distortion via cardinal queries}. AAAI, 2020.
+\bibitem{han} B. Han and S. Zhang. \href{https://arxiv.org/abs/2507.01701}{Exploring advanced LLM multi-agent systems based on blackboard architecture}. arXiv:2507.01701, 2025.
+\bibitem{zhang} J. Zhang et al. \href{https://aclanthology.org/2024.acl-long.782/}{Exploring collaboration mechanisms for LLM agents: A social psychology view}. ACL, 2024.
+\bibitem{zhu} X. Zhu et al. \href{https://aclanthology.org/2026.findings-acl.1694/}{Demystifying multi-agent debate: The role of confidence and diversity}. Findings of ACL, 2026.
+\bibitem{anteval} Y. Liang, L. Zhu and Y. Yang. \href{https://arxiv.org/abs/2401.06509v3}{AntEval: Evaluation of social interaction competencies in LLM-driven agents}. arXiv:2401.06509v3, 2024.
+\bibitem{cheap} H. Madmoun and S. Lahlou. \href{https://aclanthology.org/2026.eacl-short.23/}{Communication enables cooperation in LLM agents: A comparison with curriculum-based approaches}. EACL, 2026.
+\bibitem{song} M. Song et al. \href{https://openreview.net/pdf/e6a0d312fd4750c5ef3bb6f91ef311e3e9778540.pdf}{Measuring and mitigating rapport bias of large language models under multi-agent social interactions}. ICLR, 2026.
+\bibitem{ko} C. Ko et al. \href{https://aclanthology.org/2026.acl-long.1756/}{Social dynamics as critical vulnerabilities that undermine objective decision-making in LLM collectives}. ACL, 2026.
+\bibitem{boutilier} C. Boutilier, R. Patrascu, P. Poupart and D. Schuurmans. \href{https://www.cs.toronto.edu/~cebly/Papers/elicConstraintsIJCAI05.pdf}{Regret-based utility elicitation in constraint-based decision problems}. IJCAI, 2005.
+\end{thebibliography}
+\endgroup
+\end{document}

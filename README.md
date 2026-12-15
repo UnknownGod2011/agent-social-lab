@@ -6,6 +6,28 @@ A local laboratory for testing whether a non-task conversation changes the subse
 
 The new [procurement v2 task core](docs/PROCUREMENT_V2.md) is available separately: four private role views, six-lot allocations, and exact independently checked scoring. It is not yet connected to the live study UI or scheduler. The [publication tracker](research/opportunities.md) and [closest-work matrix](research/literature/closest-work.md) distinguish verified sources from remaining research decisions.
 
+## Explore the evidence test
+
+Open **Evidence** in the rebuilt lab or append `#evidence` to the local URL.
+Change just one private fact, compare votes with cost differences, and see
+whether a recommendation still makes sense. Pick a plan to unlock the one-question
+exercise. Choose Logistics, first version, then ask Finance. All examples are
+synthetic and stay on the page. The live study registry remains on v1.
+
+The [working manuscript](research/manuscript/README.md) links the software
+findings to [three disjoint panels and their reproduction commands](research/validation/board-2026-12-15.md).
+The five-condition controller is a standalone development diagnostic. Its
+scripted runs are software checks. There are no model results for this study.
+
+With locked dependencies installed, build a portable single-page exercise
+and rehearse the protocol without model calls. The exporter requires a fresh
+output path and does not publish anything.
+
+```sh
+node web/scripts/export-evidence.mjs evidence.html
+python scripts/rehearse_board.py --index 3 --policy signed
+```
+
 ## Hosted review build
 
 Open the [Vercel demo](https://beyond-task-talk-lab-preview.vercel.app) to watch a synthetic run, scrub the actual event ledger, inspect supplier scorecards, compare decisions, and download study data. Live runs and study registration use the private app described below. The [next study plan](docs/NEXT_STUDY.md) specifies the proposed transcript control, measurements, and evidence milestones.

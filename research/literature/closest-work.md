@@ -251,3 +251,20 @@ in this pass. L3–L7, L9 and L12 still need deeper checks. The synthetic,
 author-written development fixtures require no third-party benchmark license.
 Held-out reuse of HiddenBench or any external task still requires separate
 file-level review. Nothing in this review establishes a first result.
+
+## Technical neighbors for the diagnostic · checked 15 December 2026
+
+| Source and reading coverage | Relevant overlap | Consequence |
+| --- | --- | --- |
+| L16 · Stasser and Titus, [JPSP, 1985](https://doi.org/10.1037/0022-3514.48.6.1467), bibliographic record and abstract | Groups can fail to pool uniquely held information. | Motivate private evidence. Human effects cannot supply a prior effect size for simulated teams. |
+| L17 · Amanatidis et al., [AAAI, 2020](https://doi.org/10.1609/aaai.v34i02.5544), abstract | Extra cardinal queries can improve decisions based on ordinal reports. | Neither asking for numbers nor the general insufficiency of rankings is a novelty claim. Our numerical channel concerns four additive, verifiable costs. |
+| L18 · Zhu et al., [Findings of ACL, 2026](https://aclanthology.org/2026.findings-acl.1694/), publisher record and abstract | Studies confidence and diversity in multi-agent debate. | A verified cost difference is distinct from a statement of confidence. Preserve the difference in elicitation and coding. |
+| L19 · Boutilier et al., [IJCAI, 2005](https://www.cs.toronto.edu/~cebly/Papers/elicConstraintsIJCAI05.pdf), § on the largest-gap rule, p. 4 | Selects the widest uncertain utility parameter for a midpoint query. | The width rule has a close antecedent. Our one exact signed reply closes the interval. Evaluate against each fixed specialist because heterogeneous scales can make the adaptive rule nearly constant. |
+| L20 · Lu and Boutilier, [Artificial Intelligence 279, 2020](https://research.google/pubs/preference-elicitation-and-robust-winner-determination-for-single-and-multi-winner-social-choice/), abstract | Robust social choice under partial rankings and query selection. | Do not claim a general elicitation algorithm. The conservative interval certificate ignores correlations and abstains if zero lies inside the summed range. |
+
+The strongest potential contribution is a controlled distinction between following
+a teammate and using a changed private fact, paired with an audit of what can be
+recovered from the messages. This is a contribution hypothesis. The numerical
+benchmarks are transparent software controls. A behavioral claim still requires
+model data and a calibrated intervention. The 2005 antecedent was identified
+after the follow-up rule was committed, with no change to the analysis.

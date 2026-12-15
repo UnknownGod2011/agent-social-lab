@@ -3,7 +3,7 @@
 **Verified:** 2026-12-08. **Task:** BTT-002, partial evidence. **Research base:**
 `93a7138f1972bcd8f3967c4bd2dc63601b577970`.
 
-This tracker covers three submission routes. Dates below come from the linked
+The original three routes are below. The [15 December update](#technical-paper-update--15-december-2026) adds ECAI for an agent-only technical paper. Dates below come from the linked
 official calls; fit and readiness assessments are our judgments. It does not
 authorize a submission or establish scientific novelty. The protocol remains
 proposed, with no confirmatory findings. See [closest work](literature/closest-work.md)
@@ -13,7 +13,7 @@ for the overlap and control issues that must be resolved before a full paper.
 
 | Route | Submission unit | Verified deadline and status | Fit and decision |
 | --- | --- | --- | --- |
-| **PACM HCI/CSCW, with possible CSCW 2027 presentation** | Full journal research paper; Quantitative or Systems track depending on the final contribution | **Rolling: no fixed submission deadline or deadline timezone.** Acceptance before the conference program is set determines the presentation year; the reviewed pages give no program-lock date. CSCW 2027 is **16–20 October 2027**, Philadelphia. [O1–O3] | Primary target, conditional on a convincing contribution to collaborative systems and CSCW scholarship. Submit when the study is ready; a February–March internal aim would not be an official deadline or guarantee of a 2027 presentation. |
+| **PACM HCI/CSCW, with possible CSCW 2027 presentation** | Full journal research paper; Quantitative or Systems track depending on the final contribution | **Rolling: no fixed submission deadline or deadline timezone.** Acceptance before the conference program is set determines the presentation year; the reviewed pages give no program-lock date. CSCW 2027 is **16–20 October 2027**, Philadelphia. [O1–O3] | Conditional route for a convincing contribution to collaborative systems and CSCW scholarship. Submit when the study is ready; a February–March internal aim would not be an official deadline or guarantee of a 2027 presentation. |
 | **AAMAS 2027 Demonstrations** | Archival system demonstration paper, video, and applicable student endorsement; **not** a full empirical-paper track | **27 December 2026, 23:59 AoE (UTC−12)** = **28 December 2026, 11:59 UTC**. **Future, confirmed.** Demonstrations: 5–7 May 2027, Hanoi. [O5] | A plausible near-term route for a working, inspectable multiagent research platform. Conditional on system readiness, supervisor endorsement where required, travel feasibility, and resolving overlap with the later full paper. Do not present an unrun small-talk experiment as a result. |
 | **AAMAS 2027 topical workshops** | Individual workshop paper or other contribution; accepted formats and archival status depend on the selected CFP | **Recommended** paper date: **24 January 2027, 23:59 AoE (UTC−12)** = **25 January 2027, 11:59 UTC**. **Future planning date, not a confirmed deadline for a specific workshop.** Individual sites/CFPs are due to be posted by 9 December 2026. Workshops: 3–4 May 2027, Hanoi. [O6] | A suitable route for methods or explicitly preliminary findings about agent communication. No particular accepted workshop and submission category was verified in this check. Select one whose actual CFP covers multiagent communication/evaluation; prefer non-archival feedback if preserving the full-paper route. |
 
