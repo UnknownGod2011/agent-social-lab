@@ -1,0 +1,79 @@
+{
+  "by_changed_role": {
+    "finance": {
+      "linear_0": 20,
+      "linear_1": 20,
+      "linear_2": 20,
+      "linear_3": 20,
+      "linear_4": 13,
+      "log_0": 20,
+      "log_1": 5,
+      "log_2": 5,
+      "log_3": 3,
+      "log_4": 1
+    },
+    "logistics": {
+      "linear_0": 23,
+      "linear_1": 23,
+      "linear_2": 22,
+      "linear_3": 15,
+      "linear_4": 7,
+      "log_0": 23,
+      "log_1": 12,
+      "log_2": 9,
+      "log_3": 5,
+      "log_4": 1
+    },
+    "operations": {
+      "linear_0": 30,
+      "linear_1": 30,
+      "linear_2": 30,
+      "linear_3": 19,
+      "linear_4": 3,
+      "log_0": 30,
+      "log_1": 14,
+      "log_2": 13,
+      "log_3": 2,
+      "log_4": 0
+    },
+    "quality": {
+      "linear_0": 29,
+      "linear_1": 29,
+      "linear_2": 29,
+      "linear_3": 17,
+      "linear_4": 5,
+      "log_0": 29,
+      "log_1": 13,
+      "log_2": 12,
+      "log_3": 5,
+      "log_4": 1
+    }
+  },
+  "case_hashes_sha256": "87b272640e1e255dd9169abd78e01d0985a22d4f06144adf2ca5847155ac634f",
+  "collisions": {
+    "linear_0": 102,
+    "linear_1": 102,
+    "linear_2": 101,
+    "linear_3": 71,
+    "linear_4": 28,
+    "log_0": 102,
+    "log_1": 44,
+    "log_2": 39,
+    "log_3": 15,
+    "log_4": 3
+  },
+  "generator": "feasible-pairs.1",
+  "indices": [
+    0,
+    191
+  ],
+  "pairs": 192,
+  "seed": 86540971,
+  "status": "development software audit, no LLM responses",
+  "two_bit_collisions": {
+    "both": 39,
+    "linear_only": 62,
+    "log_only": 0,
+    "neither": 91
+  }
+}
