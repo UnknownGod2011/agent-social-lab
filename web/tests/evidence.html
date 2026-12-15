@@ -35,6 +35,8 @@ frame.onload = async () => {
       check(text(".ev-verdict").includes("Plan Y saves 3 units"), "Reversal");
       await click(".ev-toggle");
       check(text(".ev-toggle").includes("Show amounts"), "Preference view");
+      check(!one('[aria-label="Case version"] b') && !one('.ev-caption strong'), "Hidden values leaked");
+      check(!text(".ev-verdict").includes("saves"), "Answer leaked between views");
       await click('[aria-label="Advisory card"] button');
       check(text(".ev-advice").includes("No plan recommended"), "Unendorsed card");
       await click(".ev-arms button:nth-child(4)");
@@ -44,8 +46,13 @@ frame.onload = async () => {
       select.dispatchEvent(new Event("change", {bubbles:true}));
       await tick();
       check(text(".ev-caption").includes("Base quote"), "Role switch");
-      check(doc.documentElement.scrollWidth <= frame.contentWindow.innerWidth,
-        name + " overflow " + doc.documentElement.scrollWidth);
+      await click(".ev-pick");
+      check(text(".ev-verdict").includes("Plan Y saves"), "First-version winner counterbalancing");
+      const viewport = frame.contentWindow.innerWidth;
+      const outside = [...doc.querySelectorAll(".topbar *, .ev-board *")].filter(el =>
+          el.getBoundingClientRect().right > viewport + 0.5).map(el => el.className || el.tagName);
+      check(doc.documentElement.scrollWidth <= viewport && outside.length === 0,
+        name + " overflow " + doc.documentElement.scrollWidth + " " + outside.slice(0,6).join(" "));
       passed.push(name);
     }
     statusEl.textContent = "PASS " + passed.join(" ");

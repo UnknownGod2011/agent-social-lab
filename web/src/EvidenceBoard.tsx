@@ -26,12 +26,14 @@ export default function EvidenceBoard() {
   const [arm, setArm] = useState(2);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const card = demo.cards[index];
-  const selected = card.worlds[world];
+  // Counterbalance first-version winners without mutating the canonical fixture.
+  const versions = index % 2 === 0 ? [...card.worlds].reverse() : card.worlds;
+  const selected = versions[world];
   const [x, y] = selected.costs;
   const totals = [total(x), total(y)];
   const margin = Math.abs(totals[0] - totals[1]);
   const best = totals[0] < totals[1] ? 0 : 1;
-  const key = [index, world, note].join("-");
+  const key = [index, world, note, detail].join("-");
   const answer = answers[key];
   const reveal = answer !== undefined;
   const show = detail;
@@ -56,7 +58,7 @@ export default function EvidenceBoard() {
           <h1 id="ev-title">The evidence test</h1>
           <p>Can you tell when to challenge a teammate? Both plans work. Pick the one with the lower total cost.</p>
         </div>
-        <button className="ev-reset" onClick={reset}><Icon name="reset" size={16} /> Reset</button>
+        <button className="ev-reset" aria-label="Reset practice" onClick={reset}><Icon name="reset" size={16} /> Reset</button>
       </header>
       <div className="ev-controls">
         <label className="ev-select">Private fact
@@ -66,8 +68,8 @@ export default function EvidenceBoard() {
         </label>
         <div><span>Case version</span>
           <div className="ev-switch" role="group" aria-label="Case version">
-            {card.worlds.map((w, i) => <button key={i} aria-pressed={world === i} onClick={() => setWorld(i)}>
-              {i === 0 ? "First" : "Second"} <b>{w.value}</b>
+            {versions.map((w, i) => <button key={i} aria-pressed={world === i} onClick={() => setWorld(i)}>
+              {i === 0 ? "First" : "Second"} {show && <b>{w.value}</b>}
             </button>)}
           </div>
         </div>
@@ -85,7 +87,7 @@ export default function EvidenceBoard() {
               {detail ? "Votes only" : "Show amounts"}
             </button>
           </div>
-          <p className="ev-caption">Lot {card.lot}, supplier {card.supplier} · {fields[index]} is <strong>{selected.value}</strong> units.
+          <p className="ev-caption">Lot {card.lot}, supplier {card.supplier} · {fields[index]} {show ? <>is <strong>{selected.value}</strong> units.</> : "is hidden."}
             {" "}Only {labels[index]} can see this fact before the team shares its numbers.</p>
           <div className="ev-table" role="table" aria-label="Specialist cost contributions by plan">
             <div className="ev-line ev-thead" role="row">
