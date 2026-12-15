@@ -88,6 +88,9 @@ def main():
     subprocess.run([sys.executable, "scripts/build_public_demo.py", "--output", str(demo)],
                    cwd=ROOT, env=env, check=True)
     count = verify_static(ROOT / "web/dist")
+    # Hosted Linux CI supplies Chrome. Local release builds need no browser.
+    if env.get("GITHUB_ACTIONS") == "true" and env.get("RUNNER_OS") == "Linux":
+        subprocess.run([sys.executable, "scripts/check_board_ui.py"], cwd=ROOT, env=env, check=True)
     # The output directory is generated only; clean it so obsolete functions cannot survive.
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)

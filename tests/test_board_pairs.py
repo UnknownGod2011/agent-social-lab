@@ -38,3 +38,11 @@ def test_pair_bounds_and_projection():
     p = make_pair(SEED, 0)
     p.shortlist()["X"][0] = -1
     assert p.plans[0][0] != -1
+
+
+def test_explorer_uses_the_independently_scored_development_export():
+    import json
+    from scripts.audit_board import ROOT, demo
+    public = json.loads((ROOT / "web/src/board-demo.json").read_text())
+    assert public == json.loads(json.dumps(demo()))
+    assert public["status"] == "synthetic"

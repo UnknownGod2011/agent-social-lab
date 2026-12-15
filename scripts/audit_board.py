@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from engine.board.pairs import FIELDS, OPTIONS, PAIR_VERSION, Pair, digest, make_pair
+from engine.board.protocol import team_roles
 from engine.procurement_v2 import ROLES, case_fingerprint, enumerate_oracle, evaluate_submission
 from scripts.validate_procurement_v2 import reference_oracle, reference_values
 
@@ -105,7 +106,7 @@ def demo():
         row, column = int(lot[4:]) - 1, int(supplier[9:]) - 1
         for case, data in zip(pair.cases, worlds):
             data["value"] = case.private[pair.owner][field][row][column]
-        cards.append(dict(owner=pair.owner, field=field, lot=row + 1, supplier=column + 1,
+        cards.append(dict(owner=pair.owner, advisor=team_roles(pair.owner, index)[1], field=field, lot=row + 1, supplier=column + 1,
                           plans=[[s + 1 for s in plan] for plan in pair.plans], worlds=worlds))
     return {"version": PAIR_VERSION, "status": "synthetic", "labels": OPTIONS, "cards": cards}
 

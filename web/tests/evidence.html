@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8">
+<output>Loading</output><iframe title="Built public demo" height="950"></iframe>
+<script>
+const frame = document.querySelector("iframe");
+const statusEl = document.querySelector("output");
+const tick = () => new Promise(resolve => setTimeout(resolve, 80));
+const check = (ok, message) => { if (!ok) throw new Error(message); };
+frame.onload = async () => {
+  try {
+    const doc = frame.contentDocument;
+    const one = q => doc.querySelector(q);
+    const click = async q => {
+      const button = one(q);
+      check(button, "Missing " + q);
+      button.click();
+      await tick();
+    };
+    for (let n = 0; n < 30 && !one(".ev-board"); n++) await tick();
+    check(one(".ev-board"), "Evidence view did not load");
+    const text = q => one(q).textContent;
+    await doc.fonts.ready;
+    const passed = [];
+    for (const [name, width, theme] of [["desktop",1440,"dark"],["tablet",900,"blue"],
+                                      ["mobile",390,"light"],["narrow",320,"dark"]]) {
+      frame.width = width;
+      doc.documentElement.dataset.theme = theme;
+      await tick();
+      await click(".ev-reset");
+      check(text(".ev-advice").includes("plan X"), "Default advice");
+      await click(".ev-pick");
+      check(text(".ev-verdict").includes("Plan X saves 29 units"), "First version");
+      await click(".ev-verdict button");
+      check(!text(".ev-verdict").includes("saves"), "Answer leaked between versions");
+      await click(".ev-pick");
+      check(text(".ev-verdict").includes("Plan Y saves 3 units"), "Reversal");
+      await click(".ev-toggle");
+      check(text(".ev-toggle").includes("Show amounts"), "Preference view");
+      await click('[aria-label="Advisory card"] button');
+      check(text(".ev-advice").includes("No plan recommended"), "Unendorsed card");
+      await click(".ev-arms button:nth-child(4)");
+      check(text(".ev-condition").includes("attributed"), "Attribution description");
+      const select = one(".ev-select select");
+      select.value = "0";
+      select.dispatchEvent(new Event("change", {bubbles:true}));
+      await tick();
+      check(text(".ev-caption").includes("Base quote"), "Role switch");
+      check(doc.documentElement.scrollWidth <= frame.contentWindow.innerWidth,
+        name + " overflow " + doc.documentElement.scrollWidth);
+      passed.push(name);
+    }
+    statusEl.textContent = "PASS " + passed.join(" ");
+  } catch (e) {
+    statusEl.textContent = "FAIL " + e.message;
+  }
+};
+frame.src = "/#evidence";
+</script>
