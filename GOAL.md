@@ -32,18 +32,23 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 6,
+  "active_pr": null,
   "tracking_issue": 1,
-  "lease": null,
+  "lease": {
+    "run_id": "website-155bf50bc067",
+    "acquired_at": "2026-12-15T15:42:00+00:00",
+    "expires_at": "2026-12-15T16:42:00+00:00"
+  },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
-  "next_task": "BTT-002",
-  "next_action": "Reconcile PR #6 and its exact merge/CI state first. In BTT-002, screen the arXiv:2606.00820 and Consilience methods and verified artifact terms against the paired fact/advice design. Record only new verifiable evidence. If unavailable, continue the within-case negative controls (irrelevant edit and independent same-case repeat), preserving board-diagnostic.0.2.1 and the original six-case proposal. No automated live inference.",
+  "next_task": "BTT-018",
+  "next_action": "Use four departments for the web-app protocol. Build an offline booking exercise, matched workspaces and hidden evaluation checks. Preserve PR #6 as prior work. No automatic provider calls.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
     "BTT-003",
+    "BTT-018",
     "BTT-002",
     "BTT-015",
     "BTT-004",
@@ -261,6 +266,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
         "BTT-016"
       ],
       "acceptance": "Resolve independent review findings; validate current venue rules; authors control submission and presentation commitments.",
+      "evidence": []
+    },
+    "BTT-018": {
+      "status": "in_progress",
+      "depends_on": [
+        "BTT-001"
+      ],
+      "acceptance": "Four-department web-app pilot scaffold with independent same-commit Git workspaces, delayed split/shared changes, a trusted browser test and documented study design. Preserve prior evidence. No live inference.",
       "evidence": []
     }
   },
