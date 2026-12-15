@@ -1,7 +1,7 @@
 # Beyond Task Talk — authoritative project state
 
-**Goal:** produce a novel, rigorous, reproducible research paper about whether informal
-communication improves evidence integration and collective performance in LLM teams.
+**Goal:** produce a novel, rigorous, reproducible research paper about how informal
+communication affects evidence integration and collective performance in LLM teams.
 The project is research infrastructure; animation is a way to inspect it.
 
 **Owner:** Tanush Shah, collaborating with Dr. Gao. **Status:** development started;
@@ -32,18 +32,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": null,
+  "active_pr": 6,
   "tracking_issue": 1,
-  "lease": {
-    "run_id": "btt-methods-20261215-111918",
-    "acquired_at": "2026-12-15T11:19:18+00:00",
-    "expires_at": "2026-12-15T12:19:18+00:00"
-  },
+  "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-002",
-  "next_action": "Continue BTT-002 with full methods/prompts for AntEval (L8), Social Psychology View (L11) and cheap-talk cooperation (L10), then exact-version artifact/license checks and unresolved L2 deposit lineage. L1 now has a pinned full-method/artifact follow-up. Record remaining construct/venue decisions for the researchers; do not claim novelty or borrow effect sizes. No live studies.",
+  "next_action": "Reconcile PR #6 and its exact merge/CI state first. In BTT-002, screen the arXiv:2606.00820 and Consilience methods and verified artifact terms against the paired fact/advice design. Record only new verifiable evidence. If unavailable, continue the within-case negative controls (irrelevant edit and independent same-case repeat), preserving board-diagnostic.0.2.1 and the original six-case proposal. No automated live inference.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -85,13 +81,17 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
     }
   ],
   "last_checkpoint": {
-    "date": "2026-12-08",
-    "summary": "BTT-003 accepted and merged in PR #4 at cade7b959e3bd2b27f54368be72e7011c13a87f4 after independent review and successful Research CI 48080517736 (250 tests, frontend and static release gates). The 1000-fixture audit agrees with independent scoring. BTT-002 remains in progress: 12-paper matrix, pinned HiddenBench methods/artifact review and official opportunity tracker; other full methods/licenses and researcher decisions remain. No live experiments or verified deployment.",
+    "date": "2026-12-15",
+    "summary": "PR #6, diagnostic board-diagnostic.0.2.1. Added an isolated five-preparation development controller, three independently recomputed software panels (960 unique cases), one explicitly post-hoc check, Evidence and offline views, methods manuscript and evidence tests. Research CI 49533387871 passed 287 Python tests, one Node test, both Chrome paths at four widths and static validation (522 files). Earlier v1 replays and design-v0.1 preserved. BTT-002 methods/reuse review, BTT-004 full v2 integration and BTT-015 author review remain open. No model runs, publication or verified deployment.",
     "evidence": [
-      "research/validation/procurement-v2-2026-12-08.md",
-      "research/validation/procurement-v2-fixtures-2026-12-08.json",
+      "research/validation/board-2026-12-15.md",
+      "research/literature/closest-work.md",
+      "research/manuscript/README.md",
       "research/opportunities.md",
-      "research/literature/closest-work.md"
+      "research/validation/board-audit-2026-12-15.json",
+      "research/validation/board-precision-2026-12-15.json",
+      "research/validation/board-sensitivity-2026-12-15.json",
+      "research/validation/board-clarification-2026-12-15.json"
     ]
   },
   "tasks": {
@@ -122,7 +122,8 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "acceptance": "Primary-source matrix verifies novelty overlap, construct definitions, dataset licenses, target venue fit and current official deadlines; record researcher decisions still needed.",
       "evidence": [
         "research/opportunities.md",
-        "research/literature/closest-work.md"
+        "research/literature/closest-work.md",
+        "research/validation/board-2026-12-15.md"
       ]
     },
     "BTT-003": {
@@ -137,13 +138,17 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-004": {
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [
         "BTT-002",
         "BTT-003"
       ],
       "acceptance": "Implement A/B/C/D/E in v2 with fresh facts after intervention, yoked C-to-D dialogue, equal formal work, explicit response-invalid policy, bounded memory and isolation tests.",
-      "evidence": []
+      "evidence": [
+        "engine/board/protocol.py",
+        "tests/test_board_protocol.py",
+        "research/validation/board-2026-12-15.md"
+      ]
     },
     "BTT-005": {
       "status": "todo",
@@ -230,12 +235,16 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "evidence": []
     },
     "BTT-015": {
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [
         "BTT-002"
       ],
       "acceptance": "Human-reviewed manuscript outline, related work and methods with source/artifact mapping and AI-use log; no unobserved results.",
-      "evidence": []
+      "evidence": [
+        "research/manuscript/README.md",
+        "research/manuscript/paper.tex",
+        "tests/test_board_artifacts.py"
+      ]
     },
     "BTT-016": {
       "status": "todo",
@@ -258,9 +267,12 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_status": {
     "schedule": "hourly",
     "timezone": "Asia/Kolkata",
-    "enabled_confirmed": true,
-    "first_scheduled_run_verified": false,
-    "environment": "inherited; runtime details were not returned at creation"
+    "enabled_confirmed": false,
+    "first_scheduled_run_verified": true,
+    "environment": "inherited; runtime details were not returned at creation",
+    "last_check": "2026-12-15",
+    "observed_status": "paused",
+    "detail": "One recorded hourly run completed on 8 December. The repository permission flag and the actual hosted schedule are separate. No future run is assumed."
   },
   "notifications": [
     {
@@ -282,7 +294,33 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
 ```
 <!-- btt-state:end -->
 
-## One research design
+## Current development diagnostic · 15 December 2026
+
+**When a teammate gives advice, does informal discussion before work change
+how effectively a team uses private evidence compared with a formal exchange
+on the same topic?** The [working manuscript](research/manuscript/README.md)
+presents the candidate test. See the [run record](research/validation/board-2026-12-15.md)
+for commands, department definitions, caveats, verified software outcomes and
+release checks. This diagnostic deliberately removes search and feasibility
+as explanations. Its usefulness for the full study remains subject to review.
+
+In board-diagnostic.0.2.1, all five preparations use the same workboard. A single
+private cost reverses the optimum between two legal plans. The coordinator and
+a scripted advisor are distinct from the owner of that fact. Cross each version
+with endorsements of X, Y or neither, reusing private choices before any advice.
+Each matched block contains 30 related decisions. Compare C and E on accuracy
+balanced over helpful and misleading advice. Analyze neutral advice, harm,
+corrections and exact evidence transmission separately. D changes transcript
+attribution. With stateless calls it cannot identify a retained experience of
+participation. Do not pool this diagnostic with the six-case proposal below.
+
+The software tests establish message constraints and decision-rule behavior
+on selected synthetic cases. They establish no effect of small talk on a model.
+The precision and one-question analysis commitments precede generation of their
+respective new panels. The alternative scale analysis on panel two is post-hoc.
+These are development seeds only. Use new, immutable manifests for a model pilot.
+
+## Original six-case proposal for comparison
 
 Use a separate **procurement_allocation_v2** task: four agents hold different
 finance, delivery, quality and operational facts about allocating six purchase
@@ -302,9 +340,9 @@ the intervention; previous task facts are excluded from intervention prompts.
 All arms receive equal formal work opportunities, role prompts and tools.
 
 Primary contrast: **C versus E**, the effect of an informal versus formal protocol.
-D helps investigate participation versus exposure, but its comprehension calls
-make it an exposure-plus-comprehension control. Neither comparison isolates pure
-emotional warmth. Vignettes concern fictional work experiences, uncertainty,
+D was intended as an exposure-plus-comprehension control. A stateless
+implementation retaining only the source label cannot identify participation.
+Neither comparison isolates emotional warmth. Vignettes concern fictional work experiences, uncertainty,
 questioning and collaboration preferences. Do not script the expected benefit.
 No arbitrary energy, mood or relationship bonuses. No Instagram accounts or real
 purchasing. LLM mental states are not measured.
@@ -316,7 +354,7 @@ history and preserve equal information access. Explicitly separate invalid model
 answers from infrastructure failures; v2 may not obtain unlimited retries for bad
 answers. Keep v1 behavior versioned for reproduction.
 
-## Measurement and analysis
+## Measurement and analysis for the original six-case proposal
 
 Primary outcome is team-mean objective decision score (0–100 across six cases),
 with feasibility, optimum rate and cost regret reported separately. Process data:
@@ -355,9 +393,10 @@ frontend (`web/`) and scripts/tests. It has **three arms** and
 [procurement v2 core](docs/PROCUREMENT_V2.md) now implements generated cases, private
 role views and independently checked exact scoring. Its 1,000 audited fixtures are
 software tests, not pilot data. It is not yet connected to the API or study runner.
-Existing small talk selects catalog utterances. Free reciprocal work-adjacent
-conversation, formal and yoked controls, runner integration and revised analysis
-are still to be built. Prototype difficulty needs baseline calibration; per-role
+Legacy small talk selects catalog utterances. The separate board controller
+provides reciprocal, formal and attributed-transcript prompts, strict parsing
+and a paired estimator. Live runner integration, durable attempt accounting,
+raw-to-score replay and the full original six-case schedule remain unverified. Prototype difficulty needs baseline calibration; per-role
 relevance witnesses are not an exhaustive process-metric denominator.
 Preserve legacy replay and study implementation hashes. Add v2 rather than silently
 relabeling old runs. Do not rebuild the frontend or move working directories.
@@ -402,17 +441,16 @@ All runtimes must enforce study/global caps and checkpoint on depletion.
 
 ## Paper and opportunities
 
-[Manuscript workspace](research/manuscript/README.md) starts with an evidence-backed
-outline. Write methods only after their implementation is verified; fill results
-only from frozen analysis outputs. Verify source metadata and maintain claim links.
+The [working draft](research/manuscript/paper.tex) and
+[claim map](research/manuscript/README.md) separate verified synthetic panels
+from a proposed language-model study. Keep the AI assistance record current.
 Dr. Gao and Tanush control interpretation, authorship, disclosure and submission.
-CSCW/PACM HCI is the proposed target, conditional on scope review. The
-[opportunity tracker](research/opportunities.md) records verified rolling CSCW
-submissions and the AAMAS 2027 demo deadline; the workshop date is explicitly a
-recommendation pending individual CFPs. The [closest-work matrix](research/literature/closest-work.md)
-records twelve papers and reading coverage. BTT-002 remains incomplete until full
-methods/prompts and reuse licenses are reviewed. Track opportunities weekly, not
-by scraping every hour; recheck the selected official call before submission.
+The [opportunity tracker](research/opportunities.md) proposes ECAI 2027 for a
+technical multiagent contribution. CSCW remains contingent on scope. Recheck
+the official call and anonymity requirements before submission. The
+[comparison matrix](research/literature/closest-work.md) distinguishes sources
+and reading depth. BTT-002 remains open for methods and file-level reuse checks.
+Monitor opportunities weekly and avoid duplicating earlier reviews.
 
 ## Human decisions that remain
 

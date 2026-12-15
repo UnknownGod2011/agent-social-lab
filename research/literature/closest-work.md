@@ -268,3 +268,31 @@ recovered from the messages. This is a contribution hypothesis. The numerical
 benchmarks are transparent software controls. A behavioral claim still requires
 model data and a calibrated intervention. The 2005 antecedent was identified
 after the follow-up rule was committed, with no change to the analysis.
+
+## Further method checks · 15 December 2026
+
+- **L3.** In the [author-posted article, p. 6](https://hcai-munich.com/pubs/Akata2025Games.pdf),
+  the model is prompted to anticipate actions and consequences before choosing.
+  The study resets the prompts between repeated games in the human evaluation.
+  Partner modeling and cross-task history can be active treatments. Keep case
+  histories isolated when testing the effect of preparation.
+- **L4.** The [author manuscript, Fig. 3 and p. 4](https://arxiv.org/pdf/2503.01935)
+  compares planning prompts and coordination structures. Its group discussion
+  shares constraints while forming a task plan. Its evolving planning approach
+  retains expectations and compares them with subsequent outcomes. Keep current
+  constraints out of preparation and exclude prior task outcomes here. The
+  publisher PDF could not be retrieved in this check.
+- **L9.** In the [ACL proceedings, §3 and Appendix A](https://aclanthology.org/2026.acl-long.1354.pdf),
+  SILO-BENCH partitions local inputs. Messages for directed and broadcast
+  protocols become available in the next round. Its shared files permit
+  immediate reads after a write. Our sequential workboard lets later speakers
+  see earlier posts in a round. Match turn order across preparations, rotate
+  the first speaker and log who can read each entry before inferring peer effects.
+
+The [CollabBench publisher PDF](https://raw.githubusercontent.com/mlresearch/v306/main/assets/qian26c/qian26c.pdf),
+[author version](https://arxiv.org/pdf/2606.05793),
+[Consilience](https://arxiv.org/pdf/2608.20564) and
+[voluntary communication](https://arxiv.org/pdf/2611.35556) did not return
+full texts in this pass. Keep prior abstract-level qualifications in force.
+The additions supersede earlier reading-depth notes only for the specific
+sections inspected. No external task, prompts or results were redistributed.

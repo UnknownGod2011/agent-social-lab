@@ -141,3 +141,17 @@ The [AAMAS demo call](https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for
 still lists 27 December 2026. Do not rush an archival demo with overlapping
 claims to meet that date. A working instrument, measured effects and a reviewed
 paper have separate evidence requirements.
+
+## Proposed working calendar for the full paper
+
+These are planning targets and depend on approval for the model pilot.
+The dates do not authorize expenditure, fix a sample size or schedule submission.
+
+| Target | Deliverable | Decision |
+| --- | --- | --- |
+| 15–31 December 2026 | Compare the paired diagnostic with the original six-case task. Complete simulator checks for repeated inputs, irrelevant edits, hidden boards and label order. Resolve closest-work and reuse questions. | Select the primary task on interpretability, isolation and cost before inspecting any treatment effect. |
+| January 2027 | Build durable replay with usage accounting and run zero-cost fault checks. Once authorized, measure latency, input/output tokens and schema failures in a small dry run. Pilot on fresh seeds with blinded dialogue checks. | Verify that informal and formal exchanges differ as intended and the task avoids floor or ceiling performance. Record pilot exclusions and revised costs. |
+| February 2027 | Agree on the smallest useful difference with the authors, simulate paired power from pilot variability and plausible missingness, and lock the design, primary comparison and logs. | Commit a dated protocol and a protected manifest for disjoint seeds before collecting confirmatory results. If infeasible, narrow claims or postpone. |
+| March 2027 | Run the approved fixed design and independent model-family replication. Keep failures. Test transfer only on cleared, separately identified material. | Recompute the tables from raw records independently. Include null results, uncertainty, costs and sensitivity. |
+| 1–19 April 2027 | Freeze the claim map, draft in the official format, request independent critique, verify anonymity, AI use, author eligibility and reviewer obligations. | Authors decide whether the evidence supports a competitive submission. A missed milestone is a reason to reassess the venue, never to trim controls after results. |
+| 26 and 30 April 2027 | Mandatory abstract with final authors, then full paper. | Only the authors can authorize submission. Recheck the current official call first. |
