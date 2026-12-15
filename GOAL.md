@@ -34,7 +34,11 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "active_branch": "research/btt-work",
   "active_pr": null,
   "tracking_issue": 1,
-  "lease": null,
+  "lease": {
+    "run_id": "btt-methods-20261215-111918",
+    "acquired_at": "2026-12-15T11:19:18+00:00",
+    "expires_at": "2026-12-15T12:19:18+00:00"
+  },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
