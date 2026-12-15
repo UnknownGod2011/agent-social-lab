@@ -31,7 +31,7 @@ def local_total(view, plan):
 
 def scripted(policy):
     """Different limiting behaviors to falsify the scoring and information paths."""
-    if policy not in ("signed", "vote", "follow", "fixed", "invalid"):
+    if policy not in ("signed", "vote", "follow", "oppose", "fixed", "invalid"):
         raise ValueError("Unknown software fixture")
 
     def respond(payload, cap):
@@ -48,6 +48,8 @@ def scripted(policy):
             return "no decision"
         if policy == "fixed":
             return '{"choice":"X"}'
+        if policy == "oppose":
+            return json.dumps({"choice": "Y" if view["advisory_card"]["proposed_plan"] == "X" else "X"})
         if policy == "follow":
             return json.dumps({"choice": view["advisory_card"]["proposed_plan"] or "X"})
         by_role = {line["speaker"]: int(line["post"]["text"]) for line in view["board"]}
@@ -69,7 +71,7 @@ def rehearse(index: int, policy: str, topic: str):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", default=0, type=int)
-    parser.add_argument("--policy", choices=("signed", "vote", "follow", "fixed", "invalid"), default="signed")
+    parser.add_argument("--policy", choices=("signed", "vote", "follow", "oppose", "fixed", "invalid"), default="signed")
     parser.add_argument("--topic", choices=("adjacent", "incidental"), default="adjacent")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()

@@ -5,8 +5,8 @@ import json
 import pytest
 
 from engine.board.measure import measures, paired_primary
-from engine.board.pairs import OPTIONS, make_pair
-from engine.board.protocol import ARMS, CAPS, Trace, parse, prepare, run_block
+from engine.board.pairs import make_pair
+from engine.board.protocol import ARMS, CAPS, Trace, parse, prepare, preparation_order, run_block
 from engine.procurement_v2 import ROLES, role_view
 from scripts.rehearse_board import scripted
 
@@ -121,12 +121,13 @@ def test_strict_final(raw):
 
 @pytest.mark.parametrize("policy,helpful,misleading,neutral,wrong,invalid",
                          [("follow", 1, 0, .5, 1, 0), ("fixed", .5, .5, .5, .5, 0),
-                          ("invalid", 0, 0, 0, 0, 6), ("signed", 1, 1, 1, 0, 0)])
+                          ("oppose", 0, 1, .5, 0, 0), ("invalid", 0, 0, 0, 0, 6), ("signed", 1, 1, 1, 0, 0)])
 def test_known_behaviors(policy, helpful, misleading, neutral, wrong, invalid):
     trace = Trace(scripted(policy))
     run = run_block(2601, 2, trace, topic="incidental")
     assert len(trace.events) == 462
     for arm, m in measures(run["cells"]).items():
+        assert m["endorsed_accuracy"] == (helpful + misleading) / 2
         assert m["useful_accuracy"] == helpful
         assert m["misleading_accuracy"] == misleading
         assert m["neutral_accuracy"] == neutral
@@ -170,3 +171,21 @@ def test_block_analysis_rejects_duplicates_and_counts_missing(checked):
     result = paired_primary(rows, planned=12, resamples=1000)
     assert result == paired_primary(rows, planned=12, resamples=1000)
     assert result["mean"] == 0.5 and result["bootstrap95"][0] < .5 < result["bootstrap95"][1]
+
+
+def test_order_and_attribution_control(checked):
+    orders = [preparation_order(2601, i) for i in range(1000)]
+    assert all(a[0] == "A" and a[-1] == "D" and set(a[1:4]) == {"B", "C", "E"} for a in orders)
+    assert 450 <= sum(a.index("C") < a.index("E") for a in orders) <= 550
+    # Stateless C and D have identical post-preparation inputs except provenance.
+    snapshots = {}
+    for event, (request, _) in checked[1]:
+        if event["phase"] != "private" or event["lane"][0] not in ("C", "D"):
+            continue
+        arm, world = event["lane"].split("/")
+        snapshot = deepcopy(request)
+        assert snapshot["preparation"].pop("source") == ("team" if arm == "C" else "another team")
+        snapshots[arm, world, event["role"]] = snapshot
+    for r in ROLES:
+        for w in ("0", "1"):
+            assert snapshots["C", w, r] == snapshots["D", w, r]

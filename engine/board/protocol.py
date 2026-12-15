@@ -13,7 +13,7 @@ from typing import Any
 from engine.board.pairs import NOTES, OPTIONS, Pair, digest, make_pair, stream
 from engine.procurement_v2 import ROLES, evaluate_submission, role_view
 
-VERSION = "board-diagnostic.0.2"
+VERSION = "board-diagnostic.0.2.1"
 ARMS = ("A", "B", "C", "D", "E")
 VIGNETTES = (
     "A fictional museum crew has several ways to hand a shift over. What makes a handover feel natural?",
@@ -182,24 +182,31 @@ def _track(board: list, views: dict, pair: Pair) -> dict:
     return dict(correct_unique_ids=len(shared), misattributed_or_wrong=wrong, pivotal_first_turn=first)
 
 
+def team_roles(owner: str, index: int) -> tuple[str, str]:
+    others = [r for r in ROLES if r != owner]
+    return others[(index // 4) % 3], others[(index // 4 + 1 + (index // 12) % 2) % 3]
+
+
+def preparation_order(seed: int, index: int) -> list[str]:
+    # Conditioning a five-way shuffle on C preceding D also advances C relative
+    # to E. Always read last so the two primary arms remain exchangeable.
+    arms = ["B", "C", "E"]
+    stream(seed, index, "prepare").shuffle(arms)
+    return ["A", *arms, "D"]
+
+
 def run_block(seed: int, index: int, trace: Trace, *, topic: str = "adjacent") -> dict:
     """One fresh team per arm, six isolated continuations per team, one paired unit."""
     if trace.events or topic not in ("adjacent", "incidental"):
         raise ValueError("Use a fresh trace and an explicit topic family")
     pair = make_pair(seed, index)
     rng = stream(seed, index, "order")
-    arms = list(ARMS)
-    rng.shuffle(arms)
-    if arms.index("D") < arms.index("C"):
-        i, j = arms.index("C"), arms.index("D")
-        arms[i], arms[j] = arms[j], arms[i]
+    arms = preparation_order(seed, index)
     start = (index + index // 4) % 4
     order = ROLES[start:] + ROLES[:start]
-    others = [r for r in ROLES if r != pair.owner]
-    lead = others[(index // 4) % 3]
-    advisor = others[(index // 4 + 1 + (index // 12) % 2) % 3]
+    lead, advisor = team_roles(pair.owner, index)
     bank = VIGNETTES if topic == "adjacent" else INCIDENTAL
-    vignette = bank[(index // 4) % len(bank)]
+    vignette = stream(seed, index, "topic").choice(bank)
     contexts = prepare(trace, order, vignette, arms)
     cells = []
     jobs = [(arm, world) for arm in arms for world in range(2)]

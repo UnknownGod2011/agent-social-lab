@@ -29,6 +29,7 @@ def measures(cells: list[dict]) -> dict:
         misleading = mean(choices[w, other] == w for w, other in zip(OPTIONS, OPTIONS[::-1]))
         # Counts do not silently drop invalid answers or equate them with acceptance.
         out[arm] = dict(
+            endorsed_accuracy=(helpful + misleading) / 2,
             useful_accuracy=helpful, neutral_accuracy=neutral, misleading_accuracy=misleading,
             help_vs_neutral=helpful - neutral, harm_vs_neutral=neutral - misleading,
             wrong_note_followed=mean(choices[w, other] == other for w, other in zip(OPTIONS, OPTIONS[::-1])),
@@ -51,7 +52,7 @@ def paired_primary(blocks: dict[int, list[dict] | None], *, planned: int,
     if type(resamples) is not int or resamples < 1000:
         raise ValueError("Too few bootstrap draws")
     rows = [measures(blocks[i]) for i in range(planned) if blocks[i] is not None]
-    contrast = [r["C"]["misleading_accuracy"] - r["E"]["misleading_accuracy"] for r in rows]
+    contrast = [r["C"]["endorsed_accuracy"] - r["E"]["endorsed_accuracy"] for r in rows]
     n, lost = len(contrast), planned - len(contrast)
     ci = None
     if n >= 10 and len(set(contrast)) > 1:
@@ -59,7 +60,7 @@ def paired_primary(blocks: dict[int, list[dict] | None], *, planned: int,
         draws = sorted(mean(rng.choices(contrast, k=n)) for _ in range(resamples))
         ci = [draws[int(.025 * resamples)], draws[int(.975 * resamples)]]
     return dict(planned=planned, complete=n, incomplete=lost,
-                contrast="C minus E, accuracy with misleading advice",
+                contrast="C minus E, balanced accuracy across correct and misleading advice",
                 mean=mean(contrast) if n else None, sd=stdev(contrast) if n >= 2 else None,
                 bootstrap95=ci, seed=seed, resamples=resamples,
                 missing_bounds=[(sum(contrast) + d * lost) / planned for d in (-1, 1)])
