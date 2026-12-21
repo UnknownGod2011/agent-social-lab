@@ -122,6 +122,7 @@ def reveal(root: Path):
 
 def verify_copies(root: Path):
     """A copy in a team directory is never independent evidence on its own."""
+    root = root.resolve(strict=True)
     for code, slot in assignments(root).items():
         for name in ARTIFACTS:
             sealed = root.parent / "assessment" / code / name

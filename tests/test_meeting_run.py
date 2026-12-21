@@ -1,5 +1,6 @@
 """No network, secrets or application code. Exercise controller bookkeeping only."""
 import json
+from pathlib import Path
 from threading import Event
 
 import pytest
@@ -160,7 +161,7 @@ def test_verify_independent_grade():
         verify_grade({**row, "score": 100}, "change", files)
 
 
-def test_blinding_and_lock(tmp_path):
+def test_blinding_and_lock(tmp_path, monkeypatch):
     from scripts.meeting_blind import prepare, lock, reveal, verify_copies
     from scripts.meeting_analysis import measure, analyze
     root = tmp_path / "private"
@@ -191,7 +192,9 @@ def test_blinding_and_lock(tmp_path):
     keymap.write_bytes(before)
     reveal(root)
     assert len(list(root.glob("*/grade.json"))) == 4
-    verify_copies(root)
+    with monkeypatch.context() as m:
+        m.chdir(tmp_path)
+        verify_copies(Path("private"))
     stale = root / cells(1512)[0]["slot"] / "change-mobile.png"
     stale.write_bytes(b"unexpected image")
     with pytest.raises(ValueError, match="copy mismatch"):
