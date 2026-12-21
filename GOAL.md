@@ -34,14 +34,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 12,
+  "active_pr": null,
   "tracking_issue": 1,
   "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
-  "next_task": "BTT-022",
-  "next_action": "BTT-022 is in review under PR #12. After green CI, review and merge, reconcile the persistent branch and mark the completed workshop done. Keep the evidence and manuscript local. No additional inference or benchmark expansion. Next review measurement validity and the proposed replication with the researchers.",
+  "next_task": "BTT-002",
+  "next_action": "BTT-002. Review construct validity, measurement reliability, literature overlap and the proposed replication with the researchers. Preserve the single completed workshop and manuscript offline. No further inference. Keep benchmark extensions paused. No protocol freeze or submission.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -84,16 +84,17 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "id": "generated-site-isolation",
       "scope": "executing-untrusted-websites",
       "owner": "grader maintainers",
-      "detail": "Disposable authored Chrome controls passed. Inner sandbox unavailable in the tested Docker configuration. Review a pinned containment boundary, provenance and adversarial checks before executing any generated app. Offline authored briefs can proceed."
+      "detail": "Only the pinned, supervised workshop guest in research/validation/meeting-path.md was qualified for its limited scope. The earlier Docker driver remains ineligible for generated sites. Review isolation and requalify before any extension or runtime change."
     }
   ],
   "last_checkpoint": {
     "date": "2026-12-21",
-    "summary": "Checkpoint PR #11 at owner request. Code 7f7098f. Timed holds 3/3 original, 4/4 new, 1/1 reuse, 12 faulty controls caught. Independent authored review passed. No model generation or charges. Check PR #11 for final CI and deployment. PR #10 verified on 34036ba.",
+    "summary": "BTT-022 completed under PR #12, merge e263402. Independent engineering review and fixes, 379 Python tests, framing, build, state validation and eight authored guest controls passed. GitHub runs 50772826687 and 50773894622 passed. Verified static release. First production navigation timed out at 18 seconds. Two subsequent public scripted history checks passed at the same limit. Cause unconfirmed. Private workshop evidence and exploratory manuscript excluded from Git and Vercel. No additional study authorized.",
     "evidence": [
-      "research/validation/holds-2026-12-21.md",
+      "research/validation/meeting-path.md",
       "research/manuscript/website-study.md",
-      "research/literature/closest-work.md"
+      "research/literature/closest-work.md",
+      "research/opportunities.md"
     ]
   },
   "tasks": {
@@ -333,7 +334,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-022": {
-      "status": "review",
+      "status": "done",
       "depends_on": [
         "BTT-020"
       ],
