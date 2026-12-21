@@ -42,7 +42,9 @@ examining handoffs. None of these patterns alone demonstrates trust, empathy or 
 used a fixed hobby question. Use its code for earlier audits. Never pool its B with the new B.
 The new version gives B no icebreaker or topic list. Each agent chooses what to say.
 A valid `{"pass":true}` consumes one opportunity and enters only the run log.
-Nobody has to fill the silence. Blank, malformed or failed responses remain distinct.
+Nobody has to fill the silence. Public workboard turns start at one in every
+department, independent of the number of preparation opportunities. The audit
+log retains the chronological sequence, including passes and invalid replies. Blank, malformed or failed responses remain distinct.
 Keep all-pass teams. The conversation is self-selected within a scheduled break.
 There is no claim of uniform random topics or spontaneous initiation of the break.
 

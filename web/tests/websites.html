@@ -75,6 +75,8 @@ frame.onload = async () => {
       check(!rows().length && one(".ws-log").innerText.includes("immediately"), "Work-only team spoke");
       await click('[aria-label="Recorded stage"] button:last-child');
       check(rows().length === 8 && one(".ws-log").innerText.includes("8 / 8"), "Lost change or test log");
+      check(one(".ws-log aside").innerText.includes("5 / 5") && one(".ws-log aside").innerText.includes("unmeasured"),
+            "Reference checks were confused with team results");
       await click(".ws-log summary");
       check(doc.documentElement.scrollWidth <= viewport, name + " project overflow");
       await click(".ws-log header button");

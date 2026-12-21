@@ -238,3 +238,23 @@ def test_history_preserves_spoken_text_without_publishing_raw_replies():
     assert shown[8]["to"] == "qa"
     assert shown[8]["edited"] == "style.css" and shown[12]["edited"] is None
     assert all(x not in json.dumps(shown) for x in ("private content", "secret", "raw", "source"))
+
+
+def test_silent_break_and_immediate_start_send_identical_coding_prompts():
+    def collect(team):
+        cell = next(c for c in schedule(1, development=True)
+                    if c["department"] == team and c["mode"] == "split")
+        prompts = []
+
+        def respond(payload, cap):
+            if json.loads(payload)["phase"] == "prepare":
+                return '{"pass":true}'
+            prompts.append(payload)
+            return "invalid" if len(prompts) == 3 else '{"text":"OK","to":null,"source":null}'
+
+        run_team(cell, respond, lambda *_: None)
+        return prompts
+    work, quiet = collect("A"), collect("B")
+    assert len(work) == len(quiet) == 16
+    assert json.loads(work[4])["board"][-1]["turn"] == 4
+    assert work == quiet

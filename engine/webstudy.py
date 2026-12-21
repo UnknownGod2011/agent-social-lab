@@ -110,6 +110,9 @@ def run_team(cell: dict, respond: Responder, save: Save, *,
     for phase in ("prepare", "build", "change"):
         if phase == "prepare" and not dep["style"]:
             continue
+        if phase == "build":
+            # Hidden passes cannot reveal the break through public board numbering.
+            work_start = len(events)
         for round_id in (1, 2):
             for role in order:
                 agent = ROLES[role]
@@ -163,7 +166,7 @@ def run_team(cell: dict, respond: Responder, save: Save, *,
                 if phase == "prepare":
                     prep.append(dict(role=role, text=reply["text"]))
                 else:
-                    board.append(dict(role=role, text=reply["text"], to=reply["to"], turn=len(events)))
+                    board.append(dict(role=role, text=reply["text"], to=reply["to"], turn=len(events) - work_start))
                     if reply["source"] is not None:
                         files[agent["file"]] = reply["source"]
         if phase != "prepare":

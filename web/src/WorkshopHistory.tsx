@@ -11,7 +11,7 @@ const roleName = (id: string) => roles.find(r => r.id === id)?.name;
 const checks = [
   ["First build", "3 / 3", "Reservation, cancellation and seat limits."],
   ["After the change", "8 / 8", "The original three, plus queuing, promotion, refresh, duplicate names and empty input."],
-  ["Planted defects", "4 / 4", "Wrong promotion order, lost queue, duplicate names and lost booking."],
+  ["Planted defects", "5 / 5", "Wrong promotion order, lost queue, duplicate names, lost booking and a missing empty state."],
 ];
 
 export default function WorkshopHistory({ onBack }: { onBack: () => void }) {
@@ -72,15 +72,15 @@ export default function WorkshopHistory({ onBack }: { onBack: () => void }) {
         </ol>
       </section>
       <aside className="ws-panel ws-board">
-        <div className="ws-tag">Reference app only · 15 Dec 2026</div>
+        <div className="ws-tag">Reference app only · 21 Dec 2026</div>
         <h2>Browser checks</h2>
         <p>These results belong to the authored reference app. Team performance remains unmeasured.</p>
         <ol>{checks.map(([name, count, detail]) => <li key={name}>
           <div className="ws-row"><strong>{name}</strong><b>{count}</b></div>
           <p>{detail}</p>
         </li>)}</ol>
-        <a href="https://github.com/UnknownGod2011/agent-social-lab/actions/runs/49584308360/job/152683942038"
-          target="_blank" rel="noreferrer">Inspect the original test log ↗</a>
+        <a href="https://github.com/UnknownGod2011/agent-social-lab/actions/runs/50722849184/job/156518952036"
+          target="_blank" rel="noreferrer">Inspect the test log ↗</a>
         <details>
           <summary>Build history · {slot.id}</summary>
           <p>{record.protocol} · Seed {record.seed}</p>
