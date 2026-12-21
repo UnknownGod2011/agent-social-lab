@@ -34,19 +34,24 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 7,
+  "active_pr": null,
   "tracking_issue": 1,
-  "lease": null,
+  "lease": {
+    "run_id": "webhistory-20261221-033544",
+    "acquired_at": "2026-12-21T03:35:44+00:00",
+    "expires_at": "2026-12-21T04:34:44+00:00"
+  },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
-  "next_task": "BTT-019",
-  "next_action": "Reconcile PR #7 and CI on its exact tip, preserving the new web-team protocol. For BTT-019, start with the reservation transfer draft. Define selectors and observable behaviors, create clean and faulty reference versions, verify shared/split equivalence, and build a blinded, isolated grader before running any generated code. Never run an untrusted app in the same-origin fixture checker. No automated model calls.",
+  "next_task": "BTT-020",
+  "next_action": "Complete the user-requested website project history and open small talk amendment. Preserve the booking task and legacy evidence. Resume the BTT-019 transfer grader next.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
     "BTT-003",
     "BTT-018",
+    "BTT-020",
     "BTT-019",
     "BTT-002",
     "BTT-015",
@@ -265,7 +270,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "evidence": []
     },
     "BTT-018": {
-      "status": "review",
+      "status": "done",
       "depends_on": [
         "BTT-001"
       ],
@@ -289,6 +294,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ],
       "acceptance": "For the six draft briefs, build role-neutral interface contracts, independent graders and fault controls, safe disposable execution and isolation tests. Separate all unpublished material from the controller view. No model calls.",
       "evidence": []
+    },
+    "BTT-020": {
+      "status": "in_progress",
+      "depends_on": [
+        "BTT-018"
+      ],
+      "acceptance": "Version the four-team preparation study with optional open small talk. Add a website project history, replayable public messages and separate verified software checks from AI outcomes. Maintain the methods manuscript and worker guidance. No live calls.",
+      "evidence": []
     }
   },
   "automation_status": {
@@ -297,7 +310,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
     "enabled_confirmed": false,
     "first_scheduled_run_verified": true,
     "environment": "inherited; runtime details were not returned at creation",
-    "last_check": "2026-12-15",
+    "last_check": "2026-12-21",
     "observed_status": "paused",
     "detail": "One recorded hourly run completed on 8 December. The repository permission flag and the actual hosted schedule are separate. No future run is assumed."
   },
