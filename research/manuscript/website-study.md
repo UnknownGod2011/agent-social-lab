@@ -324,14 +324,13 @@ means in percentage points. The numbers below are assumptions for planning.
 | 20 | 32 | 1,024 |
 | 30 | 71 | 2,272 |
 
-Before registration, justify the target difference in terms of user-visible
-failures. Follow [Morris, White and Crowther](https://arxiv.org/abs/1712.03198)
-to simulate 10,000 datasets per candidate design at zero and both signs of
-the target. Generate bounded workflow outcomes with correlated difficulty,
-family-specific style interactions, shared prerequisites, variation between
-model draws and both balanced and arm-specific outages. Calibrate to the
-marginal interaction. Report false-positive rates, coverage, power and Monte
-Carlo uncertainty. Choose a fixed affordable design with adequate error
+Our [offline sensitivity study](power.md) uses 10,000 simulated datasets
+per configuration at zero and both signs of the target. It models correlated
+workflow failures, family-specific interactions and measurement outages.
+With complete data at 71 families, hypothetical power ranges from about
+54% to 87% across the two variability assumptions. These planning calculations
+use no agent results. Before registration, justify the target difference in
+terms of user-visible failures. Choose a fixed affordable design with adequate error
 control and at least 80% power across defensible scenarios or retain a
 feasibility claim. Hold the primary comparison fixed and apply Holm correction
 to the two secondary policy tests. No follow-up calls are approved here.
