@@ -32,6 +32,28 @@ A positive effect is unnecessary for the study to be informative. Concretely
 compare which details appeared in messages versus in code alone. Test outcomes
 can contradict board impressions in either direction.
 
+### Late changes and distributed work · checked 21 December 2026
+
+These preprints narrow the contribution. No datasets, code or scores were imported.
+
+| Primary method | Overlap and implication for the transfer task |
+| --- | --- |
+| [Nukrai et al., EvoWeb, Oct 2026, §§3.1–3.3 and App. D.1, Table 9](https://arxiv.org/pdf/2610.16402v1) | Evolving sites already have functional, integration and backward tests. An old feature may never have worked. Reuse identical original tests at both snapshots and distinguish a loss from a persistent failure. |
+| [Meng et al., WebRISE, June 2026, §§3.2 and 4.3](https://arxiv.org/html/2606.03220v1) | Requirements can be evaluated through observable state transitions. Test both rosters and capacities, including after reload. Log failed setup separately from a failed move. |
+| [Wang et al., SWE-Team-Bench, Nov 2026, §§4.1 and 5](https://arxiv.org/html/2611.38759v1) | Coding teams with private evidence and scoped authority already exist. Preserve independent product checks even when the board appears to show a complete handoff. |
+| [Chen et al., Dec 2026, §§1 and 10–13](https://arxiv.org/html/2612.04274v1) | Handoff experiments vary information and prompt format. Output truncation can differ across arms even with a common cap. Log finish reasons and visible token counts by cell. Keep truncated attempts in the assigned slots. |
+
+The [earlier review](https://github.com/UnknownGod2011/agent-social-lab/pull/8)
+also flags social priming in [Buyl et al., §3.1 and Appendix C](https://arxiv.org/html/2508.15858v1)
+and the limits of inferring content from timing in
+[Destefanis and Aste, §4](https://arxiv.org/html/2608.16801v1).
+The open question is whether *pre-brief style* changes the gap between shared
+and distributed late instructions. Identical requirements across the block
+do not guarantee equivalent input lengths or equal salience. In an unseen
+block, pair an ordinary default with a different plausible client policy across
+briefs to estimate how often the implementation could be guessed. Review
+adjacent studies and licenses again before claiming novelty or reusing material.
+
 ## Earlier evidence and decision tasks
 
 **Verified:** 2026-12-08. **Task:** BTT-002, partial. **Research base:**

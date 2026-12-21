@@ -40,7 +40,11 @@ shows that distributed evidence can go unused in a group's decisions.
 evaluates functional websites through interactions. Our proposed contribution is
 a comparison of conversational style under two information distributions with
 an observed path from a private fact to an executable user outcome. Establishing
-priority requires a wider review.
+priority requires a wider review. In particular, [EvoWeb](https://arxiv.org/pdf/2610.16402v1)
+evaluates evolving requests and [SWE-Team-Bench](https://arxiv.org/html/2611.38759v1)
+already splits evidence and authority among coding agents. Our narrower question
+is whether the effect of a pre-brief style instruction depends on who can see
+each part of a later change.
 
 ## 2. Method
 
@@ -135,6 +139,24 @@ has access to authored solutions. It provides no comparison of agent performance
 to a run manifest, frozen grader, analysis revision and reproduction command.
 Report failed or unscored attempts alongside successes.
 
+### Interpreting a failed handoff
+
+Consider a transfer between two classes. QA alone receives a rule protecting
+two reservations under the same name. Suppose the final app fails the
+duplicate-destination workflow. The first possibility is that the attempted
+move deleted the original booking. A second possibility is that the scheduler
+prevented the customer from booking both sessions in the first place. Both
+fail the user journey. Only the first gives evidence about what the move did.
+We therefore record the failed step alongside the binary verdict. A researcher
+must trace the requirement through the board and code before interpreting a
+failure as a missed handoff. Even a passing app could have guessed the rule.
+
+The [transfer controls](../validation/transfer-2026-12-21.md) also include an
+app that satisfies all four new workflows but breaks cancellation after a
+move. We report seat reuse as a separate integration check. A regression
+requires a previously passing original workflow to fail when repeated.
+This distinction follows [EvoWeb, Appendix D.1](https://arxiv.org/pdf/2610.16402v1).
+
 ## 5. Limitations and review
 
 This is a short, scheduled exchange among prompted agents. Topic freedom does
@@ -150,3 +172,16 @@ AI assistance with literature synthesis, protocol design, code and writing.
 Authors must verify the sources, analysis and venue disclosure requirements
 before submission. The [versioned protocol](../protocol/website-v1.md) records the
 amendment to B. The earlier supplier manuscript is a separate investigation.
+
+### Claim and assistance record
+
+| Claim | Evidence and scope |
+| --- | --- |
+| The scripted workshop replays reproducibly | [Seed 1512 archive and audit](../validation/website-2026-12-21.md). The archive contains no provider responses. |
+| Specific implementation mistakes are observable | [Paired browser controls and commands](../validation/transfer-2026-12-21.md). The examples are public development fixtures. |
+| A style effect, an office-chat benefit or improved human supervision | Open questions. None has a measured estimate here. |
+
+On 21 December, Codex helped author the transfer fixtures, evaluator, adversarial
+test cases, literature comparison and this methods text. An additional coding
+agent checked the implementation. The authors still need to review the claims,
+disclosures, proposed scoring boundaries and study design.

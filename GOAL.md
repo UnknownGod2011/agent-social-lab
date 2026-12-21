@@ -34,18 +34,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": null,
+  "active_pr": 10,
   "tracking_issue": 1,
-  "lease": {
-    "run_id": "transfer-b46fa3d676bb",
-    "acquired_at": "2026-12-21T05:21:58+00:00",
-    "expires_at": "2026-12-21T06:21:58+00:00"
-  },
+  "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-019",
-  "next_action": "BTT-019: test the delayed transfer interface, sealed authored fixtures and independent browser workflows. Verify isolation before any untrusted execution. No live calls.",
+  "next_action": "Reconcile PR #10 and its deployment receipt. BTT-019 next: red tests for timed seat holds in all eight role-view cells, then authored controls for expiry at exactly three simulated minutes, refused late confirmation and survival of a confirmed booking. Keep generated apps and live calls disabled.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -82,16 +78,22 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "scope": "confirmatory-data-collection",
       "owner": "researchers",
       "detail": "Pilot, power, construct/ethics review and preregistration are still pending. The proposal is not a registered study."
+    },
+    {
+      "id": "generated-site-isolation",
+      "scope": "executing-untrusted-websites",
+      "owner": "grader maintainers",
+      "detail": "Disposable authored Chrome controls passed. Inner sandbox unavailable in the tested Docker configuration. Review a pinned containment boundary, provenance and adversarial checks before executing any generated app. Offline authored briefs can proceed."
     }
   ],
   "last_checkpoint": {
     "date": "2026-12-21",
-    "summary": "PR #9 merged at 942482c. Main CI 50727165349 passed 311 tests, five browser routes and 522 static files. PR #9 records zero functions and working History on production 4xmKY5egb4N4xJzdWFRtq1jqq9Ro. Shared alias still points there. Reproduced 48 focused tests and seed 1512 history bytes. No website model calls.",
+    "summary": "PR #10, transfer slice of BTT-019. Independent review and Linux CI 50737108297 on 4fe9903 passed for authored controls. 316 Python tests, five browser routes and 522 static files. External grader caught 11 transfer defects and five workshop defects, including a 4/4 transfer app with broken cancellation. Seed 1512 archive verified. Zero live calls, USD 0. Five briefs and containment review remain. PR #9 closed BTT-021 on 942482c.",
     "evidence": [
-      "docs/RELEASE_OPERATIONS.md",
-      "tests/test_public_release.py",
-      "research/validation/website-2026-12-21.md",
-      "research/manuscript/website-study.md"
+      "research/validation/transfer-2026-12-21.md",
+      "research/manuscript/website-study.md",
+      "research/literature/closest-work.md",
+      "docs/RELEASE_OPERATIONS.md"
     ]
   },
   "tasks": {
@@ -289,7 +291,13 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
         "BTT-018"
       ],
       "acceptance": "For the six draft briefs, build role-neutral interface contracts, independent graders and fault controls, safe disposable execution and isolation tests. Separate all unpublished material from the controller view. No model calls.",
-      "evidence": []
+      "evidence": [
+        "research/validation/transfer-2026-12-21.md",
+        "research/protocol/transfer-v1.json",
+        "tests/test_transfer.py",
+        "web/scripts/check-sites.mjs",
+        "web/scripts/grader/disposable.mjs"
+      ]
     },
     "BTT-020": {
       "status": "done",

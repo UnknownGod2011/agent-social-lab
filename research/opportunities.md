@@ -1,6 +1,6 @@
 # Publication opportunities: Beyond Task Talk
 
-## Website study • current priorities • checked 15 December 2026
+## Website study • CHI and ICSE rechecked 21 December 2026
 
 [Study and internal timeline](protocol/website-v1.md). The dated items below the
 new table are historical context. The poster is the first target. Later full-paper
@@ -19,6 +19,15 @@ the question for discussion is which unshared or untested requirement a person
 supervising a team would need to see. A manual walkthrough establishes no benefit
 to human users. Use the [review guidance](https://chi2027.acm.org/authors/posters/guide-to-reviewing-posters/)
 for novelty, correctness, visual clarity and discussion value.
+
+For the [CHI poster](https://chi2027.acm.org/authors/posters/), show a supervisor
+two failures with different causes. A move can lose a guest, or a booking rule
+can prevent the test from reaching the move. Ask which evidence the supervisor
+needs before assigning responsibility. Label the examples as authored controls.
+The [ICSE submission rules](https://conf.researchr.org/track/icse-2028/icse-2028-papers)
+require double-anonymous review, a qualified reviewer nomination and disclosure
+of generated text. Recheck the prior-publication and AI attribution rules with
+the authors before either submission. No submission decision has been made.
 
 ## Earlier routes and dates for the supplier work
 
