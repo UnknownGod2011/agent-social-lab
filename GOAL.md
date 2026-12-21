@@ -36,16 +36,12 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "active_branch": "research/btt-work",
   "active_pr": 12,
   "tracking_issue": 1,
-  "lease": {
-    "run_id": "meeting-55f81702d9",
-    "acquired_at": "2026-12-21T09:33:35+00:00",
-    "expires_at": "2026-12-21T10:33:35+00:00"
-  },
+  "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-022",
-  "next_action": "BTT-022: no further inference. Keep all original records local. Finish masked review, reconcile the offline evidence package and validate private playback. Retain failures and keep benchmark extensions paused.",
+  "next_action": "BTT-022 is in review under PR #12. After green CI, review and merge, reconcile the persistent branch and mark the completed workshop done. Keep the evidence and manuscript local. No additional inference or benchmark expansion. Next review measurement validity and the proposed replication with the researchers.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -337,7 +333,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-022": {
-      "status": "in_progress",
+      "status": "review",
       "depends_on": [
         "BTT-020"
       ],
