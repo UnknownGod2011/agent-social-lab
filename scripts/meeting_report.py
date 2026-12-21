@@ -48,6 +48,11 @@ def h(value):
     return escape(str(value if value is not None else "—")).replace("\r", "&#13;")
 
 
+def guard(data):
+    if re.search(r"\b(?:sk-[A-Za-z0-9_-]{28,}|AQ\.[\w-]{40,}|AIza[\w-]{32,})", data):
+        raise ValueError("Potential credential detected. Withholding export.")
+
+
 def artifact(folder, name):
     path = folder / name
     if path.resolve() != path:
@@ -206,7 +211,7 @@ def review(folder, phase, grade):
     row = grade.get(phase) or {}
     body = f'<div><h3>{phase.title()} checks</h3>'
     if row.get("outage"):
-        body += f'<p class="warn">Evaluation interrupted · {h(row["outage"])}</p>'
+        return body + '<p class="warn">Evaluation interrupted · checks unavailable</p></div>'
     if not row.get("results"):
         body += "<p>Checks unavailable</p>"
     for group, results in (row.get("results") or {}).items():
@@ -304,6 +309,7 @@ Actual billing may differ. A dash means unavailable.</p>
 Retested covers the original features after the waitlist request.
 Edits count accepted file submissions. This single workshop cannot establish a treatment effect.</p>
 {"".join(details)}</body></html>"""
+    guard(html)
     target = artifact(root, "report.html")
     with NamedTemporaryFile(dir=root, delete=False) as tmp:
         tmp.write(html.encode("utf-8", "backslashreplace"))

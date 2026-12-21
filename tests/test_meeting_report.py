@@ -104,6 +104,17 @@ def test_grades_embedded_png_and_partial_journal(tmp_path):
     (team / "grade.json").write_text(json.dumps(grades))
     report = generate(tmp_path).read_text(encoding="utf-8")
     assert "Evaluation interrupted" in report and "Waitlist · 1/2" not in report
+    assert "browser unavailable" not in report and "&lt;failed&gt;" not in report
+
+
+def test_withhold_sensitive_export_without_changing_journal(tmp_path):
+    team = session(tmp_path)
+    record(team, turn({"text": "sk-" + "x" * 40}))
+    original = (team / "events.jsonl").read_bytes()
+    with pytest.raises(ValueError, match="credential"):
+        generate(tmp_path)
+    assert not (tmp_path / "report.html").exists()
+    assert (team / "events.jsonl").read_bytes() == original
 
 
 def test_no_paths_from_plan(tmp_path):

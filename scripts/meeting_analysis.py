@@ -9,7 +9,7 @@ from statistics import median
 from engine.webstudy import ROLES
 from scripts.meeting_audit import audit
 from scripts.meeting_blind import assignments
-from scripts.meeting_report import stats
+from scripts.meeting_report import guard, stats
 
 
 def seconds(end, start):
@@ -92,7 +92,9 @@ def analyze(root):
 
 
 def export(root, result):
-    (root / "observations.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf8")
+    data = json.dumps(result, indent=2, ensure_ascii=False)
+    guard(data)
+    (root / "observations.json").write_text(data, encoding="utf8")
     with (root / "measures.csv").open("w", encoding="utf8", newline="") as stream:
         fields = ["team","stage","role","opportunities","accepted_messages","directed",
                   "source_submissions","changed_source","questions","suggestion_flags","exact_repeats","near_repeats"]

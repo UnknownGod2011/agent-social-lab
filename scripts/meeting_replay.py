@@ -6,7 +6,6 @@ import hashlib
 from html import escape
 import json
 from pathlib import Path
-import re
 import sys
 from tempfile import NamedTemporaryFile
 
@@ -14,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from engine.meeting import TEAM, SEPARATOR
 from engine.webstudy import BRIEFS, DEPARTMENTS, STARTER, digest, parse
-from scripts.meeting_report import artifact, read_team, stats
+from scripts.meeting_report import artifact, guard, read_team, stats
 
 ASSETS = ROOT / "scripts/replay"
 FONTS = ROOT / "web/public/assets/fonts"
@@ -165,8 +164,7 @@ def _hash(text):
 def generate(root: Path) -> Path:
     root = root.resolve(strict=True)
     data = json.dumps(project(root), ensure_ascii=True, allow_nan=False, separators=(",", ":"))
-    if re.search(r"\b(?:sk-[A-Za-z0-9_-]{28,}|AQ\.[\w-]{40,}|AIza[\w-]{32,})", data):
-        raise ValueError("Potential credential detected. Withholding replay.")
+    guard(data)
     script = (ASSETS / "player.js").read_text(encoding="utf8")
     style = (ASSETS / "player.css").read_text(encoding="utf8")
     licenses = []
