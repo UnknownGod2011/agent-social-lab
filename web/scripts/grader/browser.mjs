@@ -1,4 +1,4 @@
-// Only the repository's authored controls are eligible for this local driver.
+// Callers must isolate the browser. Local execution is for authored controls only.
 import { createHash } from "node:crypto";
 import { errors } from "playwright-core";
 
@@ -56,15 +56,22 @@ export async function fill(locator, name) {
   await interact(locator, () => locator.fill(name));
 }
 
-async function run(browser, build, workflow) {
+function assetsFor(build) {
+  if (fingerprint(build.files) !== build.digest) throw new Error("Build digest mismatch");
+  return new Map(Object.entries(mime).map(([name, type]) => [
+    origin + "/" + name, { body: build.files[name], contentType: type + "; charset=utf-8", headers },
+  ]));
+}
+
+// An upgrade is the sole observation that needs two sealed revisions in one fresh context.
+export async function run(browser, build, workflow, { desktop = false, screenshot = false } = {}) {
+  let assets = assetsFor(build);
   const context = await browser.newContext({
     serviceWorkers: "block", acceptDownloads: false, offline: true,
-    viewport: { width: 390, height: 844 }, reducedMotion: "reduce",
+    viewport: desktop ? { width: 1200, height: 800 } : { width: 390, height: 844 },
+    reducedMotion: "reduce",
   });
   try {
-    const assets = new Map(Object.entries(mime).map(([name, type]) => [
-      origin + "/" + name, { body: build.files[name], contentType: type + "; charset=utf-8", headers },
-    ]));
     await context.route("**/*", route => {
       const request = route.request();
       const asset = assets.get(request.url());
@@ -77,8 +84,16 @@ async function run(browser, build, workflow) {
     page.on("pageerror", () => { scriptError = true; });
     const response = await page.goto(origin + "/index.html");
     if (!response?.ok()) throw new Error("Could not serve sealed entry point");
+    if (screenshot) return await page.screenshot({ type: "png", timeout: 5000 });
     check(!scriptError, "app launch error");
-    await workflow(page);
+    await workflow(page, async next => {
+      check(!scriptError, "app error before upgrade");
+      assets = assetsFor(next);
+      const response = await page.reload();
+      if (!response?.ok() || response.url() !== origin + "/index.html")
+        throw Error("Could not serve sealed upgrade");
+      check(!scriptError, "app launch error after upgrade");
+    });
     check(!scriptError, "app runtime error");
     return { passed: true };
   } catch (error) {
@@ -87,6 +102,11 @@ async function run(browser, build, workflow) {
   } finally {
     await context.close();
   }
+}
+
+// Evidence of the untouched page, including the screen seen on a failed launch.
+export async function capture(browser, build, desktop = true) {
+  return run(browser, build, null, { screenshot: true, desktop });
 }
 
 export async function grade(browser, build, suite) {

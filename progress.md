@@ -1,5 +1,12 @@
 # Beyond Task Talk Lab progress
 
+## Private workshop path · 21 December 2026
+
+- [PR #11](https://github.com/UnknownGod2011/agent-social-lab/pull/11) landed the authored timed-hold controls. Further benchmark tasks are paused.
+- [PR #12](https://github.com/UnknownGod2011/agent-social-lab/pull/12) adds a separate four-team controller, private replay and blinded assessment. See the [engineering record](research/validation/meeting-path.md) and [current manuscript](research/manuscript/website-study.md).
+- The offline export review covered the sealed evidence, public-message order, mobile and desktop playback, code changes, and separate supplementary checks. No further inference is authorized. The private research package is outside this checkout.
+- Keep exploratory outcomes local. Website-v1, earlier supplier results and the hypothetical [power scenarios](research/manuscript/power.md) answer different questions. There is no automatic inference authorization.
+
 ## Research release · 24 November 2026
 
 - Completed the scored procurement work sample, prospective A/B/C registry, corpus-informed dialogue, break-memory ablations, DeepSeek integration and the revised experiment workbench.

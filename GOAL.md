@@ -34,14 +34,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 11,
+  "active_pr": 12,
   "tracking_issue": 1,
   "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-022",
-  "next_action": "BTT-022: prioritize the four-team workshop meeting demo. Check the latest owner brief. Verify fail-closed execution, metering and replay with no paid calls. Present the maximum charge and wait for explicit approval before generation. Keep the six-brief benchmark paused and automated inference disabled.",
+  "next_action": "BTT-022 is in review under PR #12. After green CI, review and merge, reconcile the persistent branch and mark the completed workshop done. Keep the evidence and manuscript local. No additional inference or benchmark expansion. Next review measurement validity and the proposed replication with the researchers.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -333,13 +333,26 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-022": {
-      "status": "in_progress",
+      "status": "review",
       "depends_on": [
         "BTT-020"
       ],
       "acceptance": "Separate exploratory workshop demonstration per the meeting brief. Four fresh independent teams A-D, same starter, equal coding budgets, two-hour window, halfway waitlist. Verify isolated execution, private provider access, cost ceiling, saving and replay before any approved inference. Retain timestamped visible exchanges, snapshots, checks, failures, screenshots and descriptive charts privately. Exclude from pilot and confirmatory evidence.",
       "evidence": [
-        "research/protocol/website-v1.md"
+        "research/protocol/website-v1.md",
+        "research/validation/meeting-path.md",
+        "research/manuscript/website-study.md",
+        "research/manuscript/power.md",
+        "research/opportunities.md",
+        "engine/meeting.py",
+        "providers/workshop.py",
+        "scripts/meeting_run.py",
+        "scripts/meeting_blind.py",
+        "web/scripts/meeting-grade.mjs",
+        "scripts/meeting_audit.py",
+        "scripts/meeting_analysis.py",
+        "scripts/meeting_replay.py",
+        "tests/test_meeting_run.py"
       ]
     }
   },

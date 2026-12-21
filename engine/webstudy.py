@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -33,6 +34,13 @@ STARTER = {
 CAPS = {"prepare": 120, "build": 2500, "change": 2500}
 Responder = Callable[[str, int], str]
 Save = Callable[[str, dict[str, str]], None]
+
+
+@dataclass(frozen=True)
+class WorkFormat:
+    """Optional work-only source layout. Preparation and turn limits stay fixed."""
+    present: Callable[[dict], None]
+    accepts: Callable[[dict[str, str], str, str], bool]
 
 
 def encode(data: Any) -> str:
@@ -75,9 +83,13 @@ def _no_duplicates(pairs):
     return dict(pairs)
 
 
+class Incomplete(str):
+    """Visible content from a non-stop finish. Preserve the text but never apply it."""
+
+
 def parse(raw: str, phase: str, *, allow_pass: bool = False) -> dict | None:
     """Each invalid turn consumes its slot. No fallback, fabricated edit or follow-up."""
-    if not isinstance(raw, str) or len(raw) > 64000:
+    if not isinstance(raw, str) or isinstance(raw, Incomplete) or len(raw) > 64000:
         return None
     try:
         raw.encode("utf-8")
@@ -105,7 +117,7 @@ def parse(raw: str, phase: str, *, allow_pass: bool = False) -> dict | None:
 
 
 def run_team(cell: dict, respond: Responder, save: Save, *,
-             journal: Callable[[str], None] | None = None) -> dict:
+             journal: Callable[[str], None] | None = None, work_format: WorkFormat | None = None) -> dict:
     """Run fresh state, never execute submitted source or send scores back to the team."""
     dep = DEPARTMENTS[cell["department"]]
     brief = BRIEFS[cell["brief"]]
@@ -153,6 +165,8 @@ def run_team(cell: dict, respond: Responder, save: Save, *,
                     )
                     if phase == "change":
                         request["change"] = instructions(brief["id"], cell["mode"], role)
+                    if work_format:
+                        work_format.present(request)
                 payload = encode(request)
                 event = dict(phase=phase, role=role, round=round_id, prompt_sha256=digest(request),
                              cap=CAPS[phase])
@@ -165,6 +179,9 @@ def run_team(cell: dict, respond: Responder, save: Save, *,
                         journal(encode({**event, "interruption": type(exc).__name__}))
                     raise
                 reply = parse(raw, phase, allow_pass=optional)
+                if (work_format and reply and reply.get("source") is not None
+                        and not work_format.accepts(files, role, reply["source"])):
+                    reply = None
                 event.update(raw=raw, valid=reply is not None)
                 if journal:
                     journal(encode(event))
