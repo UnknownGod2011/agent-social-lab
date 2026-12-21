@@ -1,0 +1,104 @@
+"""No network, secrets or application code. Exercise controller bookkeeping only."""
+import json
+from threading import Event
+
+import pytest
+
+from engine.meeting import cells
+from engine.webstudy import encode
+from providers.workshop import WorkshopError
+from scripts.meeting_run import Budget, Window, execute, replay, slots
+from scripts.meeting_report import generate
+
+
+class Clock:
+    def now(self):
+        return 0
+
+    def open(self, phase, stop):
+        return 1
+
+    def check(self, hi, stop):
+        pass
+
+
+def marker(body):
+    req = json.loads(body["messages"][1]["content"])
+    prep = req["phase"] == "prepare"
+    finish = "stop"
+    if prep:
+        reply = {"pass": True} if req["topic"] is None else {"text": "x"*480}
+    else:
+        assert len(req.get("change", [])) == int(req["phase"] == "change")
+        if req["phase"] == "change" and req["role"] == "frontend":
+            finish = "length"
+        reply = {"text": "test marker", "to": None, "source": None if req["role"] == "design" else "/* marker */"}
+    counts = dict(prompt_tokens=10, completion_tokens=5, total_tokens=15,
+                  prompt_cache_miss_tokens=10, prompt_cache_hit_tokens=0)
+    return dict(model=body["model"], finish_reason=finish, raw=encode(reply), usage=counts)
+
+
+def test_reservation():
+    plan = cells(1512)
+    assert len(slots(plan)) == 88
+    assert sum(slots(plan).values()) == 9_888_256
+    for bad in (9_888_255, 10_000_001, float("nan")):
+        with pytest.raises(ValueError):
+            Budget(plan, bad)
+    meter = Budget(plan, 10_000_000)
+    view = dict(phase="build", role="design", round=1)
+    def send(cap=2500, **extra):
+        meter.reserve(plan[0]["slot"], encode({**view, **extra}), cap, lambda *a, **kw: None)
+    with pytest.raises(WorkshopError, match="input_limit"):
+        send(source="a"*64000)
+    with pytest.raises(WorkshopError, match="settings_changed"):
+        send(2499)
+    send()
+    with pytest.raises(WorkshopError, match="dispatch_blocked"):
+        send()
+    assert meter.left == 10_000_000 - 146464
+
+
+def test_deadline():
+    clock, stop = Window(0), Event()
+    for second, phase, hi in [(-1, "prepare", 0), (0, "build", 3600), (3600, "change", 7200)]:
+        clock.now = lambda: second
+        assert clock.open(phase, stop) == hi
+        clock.now = lambda: hi
+        with pytest.raises(WorkshopError, match="phase_expired"):
+            clock.check(hi, stop)
+    stop.set()
+    with pytest.raises(WorkshopError, match="batch_halted"):
+        clock.open("change", stop)
+
+
+def test_replay(tmp_path):
+    out = tmp_path / "checks"
+    args = dict(seed=1512, start=1, limit=10_000_000, send=marker, clock=Clock())
+    assert execute(out, **args) == [True] * 4
+    assert len(replay(out)) == 4
+    generate(out)
+    with pytest.raises(FileExistsError):
+        execute(out, **args)
+    journal = out / "w01-05" / "events.jsonl"
+    rows = [json.loads(row) for row in journal.read_text().splitlines()]
+    assert sum(row["kind"] == "turn" and not row["valid"] for row in rows) == 2
+    assert all("utc" in row for row in rows)
+    assert json.loads((journal.parent / "trace.json").read_bytes())["conversation"] == []
+    rows[0]["reserved_micro_cny"] -= 1
+    journal.write_text("\n".join(map(encode, rows)), encoding="utf8")
+    with pytest.raises(ValueError, match="reservation"):
+        replay(out)
+
+
+def test_uncertain_charge(tmp_path):
+    out = tmp_path / "interrupted"
+    def interrupt(_):
+        raise WorkshopError("timeout")
+    assert not any(execute(out, seed=1512, limit=10_000_000, start=1, send=interrupt, clock=Clock()))
+    rows = [json.loads(row) for stream in out.glob("*/events.jsonl") for row in stream.read_text().splitlines()]
+    assert sum(row["kind"] == "failure" for row in rows) == 4
+    assert sum(row.get("reserved_micro_cny", 0) for row in rows) > 0
+    assert not any(row["kind"] == "response" for row in rows)
+    with pytest.raises(ValueError):
+        replay(out)

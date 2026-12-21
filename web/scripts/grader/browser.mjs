@@ -1,4 +1,4 @@
-// Only the repository's authored controls are eligible for this local driver.
+// Callers must isolate the browser. Local execution is for authored controls only.
 import { createHash } from "node:crypto";
 import { errors } from "playwright-core";
 
@@ -56,10 +56,13 @@ export async function fill(locator, name) {
   await interact(locator, () => locator.fill(name));
 }
 
+const screenshot = Symbol("untouched page");
+
 async function run(browser, build, workflow) {
   const context = await browser.newContext({
     serviceWorkers: "block", acceptDownloads: false, offline: true,
-    viewport: { width: 390, height: 844 }, reducedMotion: "reduce",
+    viewport: workflow === screenshot ? { width: 1200, height: 800 } : { width: 390, height: 844 },
+    reducedMotion: "reduce",
   });
   try {
     const assets = new Map(Object.entries(mime).map(([name, type]) => [
@@ -77,6 +80,7 @@ async function run(browser, build, workflow) {
     page.on("pageerror", () => { scriptError = true; });
     const response = await page.goto(origin + "/index.html");
     if (!response?.ok()) throw new Error("Could not serve sealed entry point");
+    if (workflow === screenshot) return await page.screenshot({ type: "png", timeout: 5000 });
     check(!scriptError, "app launch error");
     await workflow(page);
     check(!scriptError, "app runtime error");
@@ -87,6 +91,12 @@ async function run(browser, build, workflow) {
   } finally {
     await context.close();
   }
+}
+
+// Evidence of the untouched page, including the screen seen on a failed launch.
+export async function capture(browser, build) {
+  if (fingerprint(build.files) !== build.digest) throw new Error("Build digest mismatch");
+  return run(browser, build, screenshot);
 }
 
 export async function grade(browser, build, suite) {

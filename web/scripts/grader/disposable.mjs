@@ -38,27 +38,45 @@ export function verifyImage() {
 }
 
 // Chrome's debugging pipe is a stream of NUL-terminated UTF-8 JSON records.
-function transport(child) {
-  let pending = "";
+export function transport(child) {
+  const limit = 8_000_000;
+  const buffer = Buffer.alloc(limit);
+  let bytes = 0, closed = false;
+  function end(reason) {
+    if (closed) return;
+    closed = true;
+    pipe.onclose?.(reason);
+  }
   const pipe = {
-    send(message) { child.stdin.write(JSON.stringify(message) + "\0"); },
+    send(message) {
+      const record = JSON.stringify(message);
+      if (Buffer.byteLength(record) > limit) throw Error("Oversize driver record");
+      if (!closed) child.stdin.write(record + "\0");
+    },
     close() { child.stdin.end(); },
   };
-  child.stdout.setEncoding("utf8");
   child.stdout.on("data", chunk => {
-    const records = (pending + chunk).split("\0");
-    pending = records.pop();
+    if (closed) return;
     try {
-      if (pending.length > 8_000_000) throw Error("Oversize browser record");
-      for (const record of records) pipe.onmessage(JSON.parse(record));
+      for (let start = 0; start < chunk.length;) {
+        const nul = chunk.indexOf(0, start);
+        const part = chunk.subarray(start, nul < 0 ? chunk.length : nul);
+        if (bytes + part.length > limit) throw Error("Oversize browser record");
+        bytes += part.copy(buffer, bytes);
+        if (nul < 0) break;
+        pipe.onmessage(JSON.parse(buffer.toString("utf8", 0, bytes)));
+        bytes = 0;
+        start = nul + 1;
+      }
     } catch {
+      end("Invalid browser transport");
       pipe.close();
-      pipe.onclose?.("Invalid browser transport");
     }
   });
-  child.stdin.on("error", () => pipe.onclose?.("Browser pipe closed"));
-  child.on("error", () => pipe.onclose?.("Browser unavailable"));
-  child.on("close", code => pipe.onclose?.("Browser process exited " + code));
+  child.stdin.on("error", () => end("Browser pipe closed"));
+  child.stdout.on("error", () => end("Browser output closed"));
+  child.on("error", () => end("Browser unavailable"));
+  child.on("close", code => end("Browser process exited " + code));
   return pipe;
 }
 
