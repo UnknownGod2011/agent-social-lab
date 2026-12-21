@@ -34,14 +34,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 10,
+  "active_pr": 11,
   "tracking_issue": 1,
   "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
-  "next_task": "BTT-019",
-  "next_action": "Reconcile PR #10 and its deployment receipt. BTT-019 next: red tests for timed seat holds in all eight role-view cells, then authored controls for expiry at exactly three simulated minutes, refused late confirmation and survival of a confirmed booking. Keep generated apps and live calls disabled.",
+  "next_task": "BTT-022",
+  "next_action": "BTT-022: prioritize the four-team workshop meeting demo. Check the latest owner brief. Verify fail-closed execution, metering and replay with no paid calls. Present the maximum charge and wait for explicit approval before generation. Keep the six-brief benchmark paused and automated inference disabled.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -49,6 +49,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
     "BTT-018",
     "BTT-020",
     "BTT-021",
+    "BTT-022",
     "BTT-019",
     "BTT-002",
     "BTT-015",
@@ -88,12 +89,11 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   ],
   "last_checkpoint": {
     "date": "2026-12-21",
-    "summary": "PR #10, transfer slice of BTT-019. Independent review and Linux CI 50737108297 on 4fe9903 passed for authored controls. 316 Python tests, five browser routes and 522 static files. External grader caught 11 transfer defects and five workshop defects, including a 4/4 transfer app with broken cancellation. Seed 1512 archive verified. Zero live calls, USD 0. Five briefs and containment review remain. PR #9 closed BTT-021 on 942482c.",
+    "summary": "Checkpoint PR #11 at owner request. Code 7f7098f. Timed holds 3/3 original, 4/4 new, 1/1 reuse, 12 faulty controls caught. Independent authored review passed. No model generation or charges. Check PR #11 for final CI and deployment. PR #10 verified on 34036ba.",
     "evidence": [
-      "research/validation/transfer-2026-12-21.md",
+      "research/validation/holds-2026-12-21.md",
       "research/manuscript/website-study.md",
-      "research/literature/closest-work.md",
-      "docs/RELEASE_OPERATIONS.md"
+      "research/literature/closest-work.md"
     ]
   },
   "tasks": {
@@ -286,7 +286,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-019": {
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "BTT-018"
       ],
@@ -296,8 +296,12 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
         "research/protocol/transfer-v1.json",
         "tests/test_transfer.py",
         "web/scripts/check-sites.mjs",
-        "web/scripts/grader/disposable.mjs"
-      ]
+        "web/scripts/grader/disposable.mjs",
+        "research/protocol/holds-v1.json",
+        "web/scripts/grader/holds.mjs",
+        "research/validation/holds-2026-12-21.md"
+      ],
+      "blocker": "Owner paused remaining benchmarks for the meeting demo. On resumption start discount thresholds, then refunds, dependencies and archive recovery. Untrusted app isolation remains gated."
     },
     "BTT-020": {
       "status": "done",
@@ -326,6 +330,16 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
         "scripts/build_public_demo.py",
         "tests/test_public_release.py",
         "docs/RELEASE_OPERATIONS.md"
+      ]
+    },
+    "BTT-022": {
+      "status": "in_progress",
+      "depends_on": [
+        "BTT-020"
+      ],
+      "acceptance": "Separate exploratory workshop demonstration per the meeting brief. Four fresh independent teams A-D, same starter, equal coding budgets, two-hour window, halfway waitlist. Verify isolated execution, private provider access, cost ceiling, saving and replay before any approved inference. Retain timestamped visible exchanges, snapshots, checks, failures, screenshots and descriptive charts privately. Exclude from pilot and confirmatory evidence.",
+      "evidence": [
+        "research/protocol/website-v1.md"
       ]
     }
   },

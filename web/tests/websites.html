@@ -68,7 +68,23 @@ frame.onload = async () => {
       await click(".ws-roles button:nth-child(2)");
       check(one(".ws-card").innerText.includes("button.move") && !one(".ws").innerText.includes("#status"),
             "Transfer frontend card leaked status instructions");
+      select.value = "2";
+      select.dispatchEvent(new Event("change", {bubbles:true}));
+      await tick();
+      await click('[aria-label="Stage"] button:nth-child(2)');
+      check(one(".ws-card").innerText.includes("#bookings") && !/hold|#minute|#pending/i.test(one(".ws").innerText),
+            "Timing requirements visible during initial booking");
+      await click(".ws-post");
+      const requirements = ["#pending", "#advance", "exactly three simulated minutes", "expired holds cannot"];
+      for (const [index, detail] of requirements.entries()) {
+        await click(".ws-roles button:nth-child(" + (index+1) + ")");
+        const text = one(".ws").innerText;
+        check(text.includes(detail) && requirements.filter(item => text.includes(item)).length === 1,
+              "Wrong split timing card " + index);
+      }
       await click('[aria-label="Information access"] button:last-child');
+      check(requirements.every(item => one(".ws-board").innerText.includes(item)), "Incomplete shared timing cards");
+      check(doc.documentElement.scrollWidth <= frame.contentWindow.innerWidth, name + " holds overflow");
       select.value = "3";
       select.dispatchEvent(new Event("change", {bubbles:true}));
       await tick();

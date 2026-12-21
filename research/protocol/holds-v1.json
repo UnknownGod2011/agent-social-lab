@@ -1,0 +1,10 @@
+{
+  "version": "holds.1-dev",
+  "initial": "Use a visible input#name and buttons #reserve and #cancel that act on the entered name. Show free seats as a decimal integer in #seats. Use ul#bookings with one direct li per reservation containing only the guest's name. Start empty. Update immediately. Keep controls visible and disable or ignore unavailable actions.",
+  "change": {
+    "design": "Use ul#pending with one direct li per pending guest containing only the guest's name.",
+    "frontend": "Buttons #hold and #confirm act on the same name input. Use button#advance for one tick and show elapsed minutes as an integer in #minute starting at 0.",
+    "backend": "",
+    "qa": ""
+  }
+}

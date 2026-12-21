@@ -1,12 +1,14 @@
 import { useState } from "react";
 import spec from "../../research/protocol/website-v1.json";
 import transfer from "../../research/protocol/transfer-v1.json";
+import holds from "../../research/protocol/holds-v1.json";
 import Creature from "./Creature";
 import Icon from "./Icon";
 import WorkshopHistory from "./WorkshopHistory";
 import "./website-study.css";
 
 const { departments, roles, briefs } = spec;
+const contracts: Partial<Record<string, typeof transfer>> = { transfer, holds };
 const phases = ["Before work", "First build", "Change request"];
 
 export default function WebsiteStudy() {
@@ -20,7 +22,7 @@ export default function WebsiteStudy() {
   const selected = departments[department];
   const person = roles[role];
   const task = briefs[project];
-  const contract = task.id === "transfer" ? transfer : undefined;
+  const contract = contracts[task.id];
   const cards = roles.map(r => {
     const who = r.id as keyof typeof task.change;
     return [task.change[who], contract?.change[who]].filter(Boolean).join(" ");

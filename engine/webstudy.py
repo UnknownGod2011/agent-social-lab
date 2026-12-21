@@ -14,7 +14,10 @@ DEPARTMENTS = {row["id"]: row for row in SPEC["departments"]}
 ROLES = {row["id"]: row for row in SPEC["roles"]}
 BRIEFS = {row["id"]: row for row in SPEC["briefs"]}
 # Pilot extensions have their own identity. Keep the archived workshop spec intact.
-CONTRACTS = {"transfer": json.loads(SPEC_PATH.with_name("transfer-v1.json").read_text(encoding="utf-8"))}
+CONTRACTS = {
+    key: json.loads(SPEC_PATH.with_name(f"{key}-v1.json").read_text(encoding="utf-8"))
+    for key in ("transfer", "holds")
+}
 DEVELOPMENT = "waitlist"
 PILOT = tuple(key for key in BRIEFS if key != DEVELOPMENT)
 MODES = ("shared", "split")

@@ -4,9 +4,10 @@ import { randomBytes } from "node:crypto";
 import { chromium } from "playwright-core";
 import { disposableGrade, verifyImage } from "./grader/disposable.mjs";
 import { grade, regressions, seal } from "./grader/browser.mjs";
-import { starter, transferFiles, workshopFiles } from "./grader/controls.mjs";
+import { starter, transferFiles, workshopFiles, holdFiles } from "./grader/controls.mjs";
 import { transfer } from "./grader/transfer.mjs";
 import { workshop } from "./grader/workshop.mjs";
+import { holds } from "./grader/holds.mjs";
 
 const transferFailures = {
   copy: ["move", "move: roster am"],
@@ -27,6 +28,20 @@ const workshopFailures = {
   case: ["duplicates", "duplicate accepted"],
   reset: ["reservation", "booking lost on reload"],
   empty: ["promotion", "missing empty message"],
+};
+const holdFailures = {
+  early: ["staggered", "minute 2: pending", 25],
+  lateExpiry: ["staggered", "minute 3: pending", 25],
+  globalTimer: ["staggered", "minute 3: pending", 50],
+  freeHold: ["occupancy", "first hold: seats", 0],
+  overflow: ["occupancy", "full hold: pending", 75],
+  staleConfirm: ["late", "late confirmation: bookings", 75],
+  staleAlone: ["late", "expired alone: bookings", 75],
+  forcedWait: ["confirmation", "immediate confirmation: bookings", 75],
+  denyConversion: ["confirmation", "confirm at capacity: bookings", 75],
+  lostConfirmation: ["confirmation", "minute 3: bookings", 75],
+  doubleTick: ["staggered", "minute 1: clock", 25],
+  lockedSeat: ["reuse", "disabled reserve", 100],
 };
 
 const pack = files => seal(randomBytes(8).toString("hex"), files, starter);
@@ -52,12 +67,13 @@ async function verify(evaluate, title, suite, controls, faults) {
       results.integration ? tally(results.integration) : "—", score, witness, cause].join(" | ") + " |");
   }
   row("reference", clean);
-  for (const [label, [witness, cause]] of Object.entries(faults)) {
+  for (const [label, [witness, cause, expectedScore]] of Object.entries(faults)) {
     const report = await evaluate(pack(controls[label]), suite);
     assert.ifError(report.outage);
     const { original, added, integration } = report.results;
     const finding = { ...original, ...added, ...integration }[witness];
     assert.deepEqual(finding, { passed: false, cause }, label + ": " + JSON.stringify(report));
+    if (expectedScore !== undefined) assert.equal(report.score, expectedScore, label);
     row(label, report, witness, finding.cause);
     if (label === "reset") assert.deepEqual(regressions(first, report).lost, ["reservation"]);
     if (label === "failedLaunch") {
@@ -96,6 +112,12 @@ async function safeguards(evaluate) {
   assert.equal(broken.score, null);
   const punctuated = await evaluate(pack(transferFiles.punctuated), { added: { move: transfer.added.move } });
   assert.equal(punctuated.score, 100, JSON.stringify(punctuated));
+  const clock = { added: { staggered: holds.added.staggered } };
+  const padded = await evaluate(pack(holdFiles.padded), clock);
+  assert.equal(padded.score, 100, JSON.stringify(padded));
+  const invalid = await evaluate(pack(holdFiles.badClock), clock);
+  assert.equal(invalid.score, 0);
+  assert.equal(invalid.results.added.staggered.cause, "first hold: clock");
 
   // Harmless canaries: only four assets, no app access to QA, private data or another workflow.
   async function probe(page) {
@@ -119,6 +141,7 @@ async function safeguards(evaluate) {
 
 async function main(evaluate) {
   await safeguards(evaluate);
+  await verify(evaluate, "Timed holds", holds, holdFiles, holdFailures);
   await verify(evaluate, "Transfer", transfer, transferFiles, transferFailures);
   await verify(evaluate, "Workshop", workshop, workshopFiles, workshopFailures);
 }

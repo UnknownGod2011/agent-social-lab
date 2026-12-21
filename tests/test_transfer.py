@@ -7,12 +7,21 @@ from engine.webstudy import BRIEFS, CONTRACTS, ROLES, STARTER, digest, run_team,
 from scripts import audit_webstudy, website_lab
 
 
+@pytest.mark.parametrize("brief, initial, hidden, selectors", [
+    ("transfer", ("#am", "#pm"),
+     ("transfer", "move", "destination", "duplicate", "rejected", "#status", ".seats"),
+     {"frontend": ("button.move",), "design": ("#status",)}),
+    ("holds", ("#name", "#reserve", "#cancel", "#bookings", "#seats"),
+     ("hold", "confirm", "pending", "minute", "clock", "expir", "#advance"),
+     {"frontend": ("#advance", "#minute", "#hold", "#confirm"), "design": ("#pending",),
+      "backend": ("exactly three simulated minutes",), "qa": ("expired holds cannot",)}),
+])
 @pytest.mark.parametrize("department", list("ABCD"))
-def test_transfer_boundary_and_ownership(department):
-    cards = BRIEFS["transfer"]["change"]
+def test_pilot_boundary_and_ownership(department, brief, initial, hidden, selectors):
+    cards = BRIEFS[brief]["change"]
     seen = {}
     for cell in schedule(1512, development=False):
-        if cell["brief"] != "transfer" or cell["department"] != department:
+        if cell["brief"] != brief or cell["department"] != department:
             continue
         snapshots = {}
         requests = []
@@ -22,14 +31,15 @@ def test_transfer_boundary_and_ownership(department):
             phase, role = request["phase"], request["role"]
             assert not {"slot", "mode", "department", "score", "seed"} & request.keys()
             if phase == "prepare":
-                assert "contract" not in request and "session" not in payload
+                assert not {"contract", "brief", "change", "files"} & request.keys()
+                assert "session" not in payload and "booking" not in payload
                 return '{"text":"Ready"}'
             assert cap == 2500
-            assert "#am" in request["contract"] and "#pm" in request["contract"]
+            assert all(name in request["contract"] for name in initial), request["contract"]
             requests.append(request)
             if phase == "build":
                 assert "change" not in request and not snapshots
-                for clue in ("transfer", "move", "destination", "duplicate", "rejected", "#status", ".seats"):
+                for clue in hidden:
                     assert clue not in payload.lower()
             else:
                 assert list(snapshots) == ["build"]
@@ -37,8 +47,9 @@ def test_transfer_boundary_and_ownership(department):
                 assert len(request["change"]) == len(owners)
                 for who, card in cards.items():
                     assert (card in payload) == (who in owners)
-                assert ("button.move" in payload) == ("frontend" in owners)
-                assert ("#status" in payload) == ("design" in owners)
+                for owner, clues in selectors.items():
+                    for clue in clues:
+                        assert (clue in payload) == (owner in owners), (role, clue)
             return json.dumps(dict(text="OK", to=None, source=role + phase))
 
         run_team(cell, answer, snapshots.__setitem__)
@@ -46,6 +57,7 @@ def test_transfer_boundary_and_ownership(department):
             assert files == {**STARTER, **{r["file"]: owner + phase for owner, r in ROLES.items()}}
         seen[cell["mode"]] = requests
 
+    assert len(seen["shared"]) == len(seen["split"]) == 16
     assert seen["shared"][:8] == seen["split"][:8]
     for index in (8, 12):
         union = {r["change"][0] for r in seen["split"][index:index + 4]}
