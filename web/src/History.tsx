@@ -2,6 +2,7 @@ import { useState } from "react";
 import { api, downloadPath, hostedDemo } from "./api";
 import { nice, type Run } from "./types";
 import Icon from "./Icon";
+import WorkshopHistory from "./WorkshopHistory";
 
 const scope = hostedDemo ? "btt-review-hidden" : "btt-local-hidden";
 function saved(): string[] {
@@ -22,6 +23,7 @@ export default function History({
   onRestart: (run: Run) => Promise<void>;
 }) {
   const [hidden, setHidden] = useState(saved),
+    [workshop, setWorkshop] = useState(false),
     [archive, setArchive] = useState(false),
     [query, setQuery] = useState(""),
     [filter, setFilter] = useState("all"),
@@ -56,6 +58,7 @@ export default function History({
       setBusy("");
     }
   }
+  if (workshop) return <WorkshopHistory onBack={() => setWorkshop(false)} />;
   return (
     <section className="history-page">
       <div className="section-head">
@@ -70,6 +73,16 @@ export default function History({
           </p>
         </div>
       </div>
+      <article className="record-card">
+        <div className="record-info">
+          <span className="overline">Website project · 21 Dec 2026</span>
+          <h3>Workshop waitlist</h3>
+          <p>Four departments · Split and shared requests · Scripted rehearsal</p>
+        </div>
+        <div className="record-actions">
+          <button onClick={() => setWorkshop(true)}>Project history</button>
+        </div>
+      </article>
       <div className="history-toolbar">
         <div className="segment">
           <button

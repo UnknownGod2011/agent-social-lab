@@ -10,8 +10,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from engine.webstudy import CAPS, SPEC, STARTER, digest, run_team, schedule
-from scripts.website_lab import git
+from engine.webstudy import CAPS, ROLES, SPEC, STARTER, digest, run_team, schedule
+from scripts.website_lab import fixture, git
 
 
 def require(ok, message):
@@ -82,7 +82,48 @@ def audit(folder: Path) -> dict:
                 manifest_sha256=digest(manifest), scripted_turns=counts, model_calls=0)
 
 
+def public_turns(events):
+    """Project only public speech and edit metadata. Never copy raw bodies or source."""
+    files = STARTER.copy()
+    for event in events:
+        phase, role = event["phase"], event["role"]
+        reply = json.loads(event["raw"]) if event["valid"] else {}
+        edited = None
+        if reply.get("source") is not None:
+            name = ROLES[role]["file"]
+            if files[name] != reply["source"]:
+                files[name] = reply["source"]
+                edited = name
+        yield dict(phase=phase, role=role, text=reply.get("text"), to=reply.get("to"),
+                   status="pass" if reply.get("pass") else "posted" if reply else "invalid",
+                   edited=edited)
+
+
+def workshop_history(folder: Path) -> dict:
+    """Only the known, reproducible rehearsal can enter the public lab."""
+    report = audit(folder)
+    require(report["kind"] == "scripted-development", "No rehearsal to display")
+    store = folder / "controller"
+    manifest = json.loads((store / "manifest.json").read_text(encoding="utf-8"))
+    require(digest(manifest) == report["manifest_sha256"], "Changed manifest")
+    slots, conversations = [], []
+    for cell in manifest["cells"]:
+        # Derive the public projection from trusted fixtures and check the saved run.
+        trace = run_team(cell, fixture, lambda *_: None)
+        require(digest(trace) == cell["trace_sha256"], "Not the authored fixture")
+        turns = list(public_turns(trace["events"]))
+        if turns not in conversations:
+            conversations.append(turns)
+        slots.append(dict(id=cell["slot"], team=cell["department"], mode=cell["mode"],
+                          commits=cell["commits"], conversation=conversations.index(turns)))
+    return dict(protocol=SPEC["version"], seed=report["seed"], digest=report["manifest_sha256"],
+                slots=slots, conversations=conversations)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    print(json.dumps(audit(parser.parse_args().folder), indent=2))
+    parser.add_argument("--history", action="store_true", help="Print the public rehearsal record")
+    args = parser.parse_args()
+    print(json.dumps(workshop_history(args.folder) if args.history else audit(args.folder),
+                     indent=None if args.history else 2))

@@ -22,6 +22,12 @@ def browser_fixtures():
         if final["rules.js"].count(old) != 1:
             raise ValueError(f"Stale mutation: {label}")
         snapshots[label] = {**final, "rules.js": final["rules.js"].replace(old, new)}
+    # Once the queue drains, a stale interface may keep hiding the empty state.
+    original = "state.waiting.length > 0"
+    if final["app.js"].count(original) != 1:
+        raise ValueError("Stale mutation: empty")
+    snapshots["empty"] = {**final, "app.js": final["app.js"].replace(
+        original, original + " || Boolean(state.confirmed)")}
     mime = {"index.html": "text/html", "app.js": "text/javascript",
             "style.css": "text/css", "rules.js": "text/javascript"}
     return {

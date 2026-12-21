@@ -68,7 +68,7 @@ def _no_duplicates(pairs):
     return dict(pairs)
 
 
-def parse(raw: str, phase: str) -> dict | None:
+def parse(raw: str, phase: str, *, allow_pass: bool = False) -> dict | None:
     """Each invalid turn consumes its slot. No fallback, fabricated edit or follow-up."""
     if not isinstance(raw, str) or len(raw) > 64000:
         return None
@@ -80,6 +80,8 @@ def parse(raw: str, phase: str) -> dict | None:
         return None
     if not isinstance(value, dict):
         return None
+    if allow_pass and phase == "prepare" and set(value) == {"pass"} and value["pass"] is True:
+        return value
     text = value.get("text")
     if not isinstance(text, str) or not text.strip() or len(text) > 480:
         return None
@@ -108,11 +110,23 @@ def run_team(cell: dict, respond: Responder, save: Save, *,
     for phase in ("prepare", "build", "change"):
         if phase == "prepare" and not dep["style"]:
             continue
+        if phase == "build":
+            # Hidden passes cannot reveal the break through public board numbering.
+            work_start = len(events)
         for round_id in (1, 2):
             for role in order:
                 agent = ROLES[role]
                 request = dict(role=role, phase=phase, round=round_id, conversation=prep)
-                if phase == "prepare":
+                optional = phase == "prepare" and dep["topic"] is None
+                if optional:
+                    request.update(
+                        topic=None,
+                        instruction="You are on a break with coworkers. If you feel like chatting, "
+                                    "start or follow a casual conversation about anything outside work. "
+                                    'Return only JSON, either {"text":"your message"} (1 to 480 characters) '
+                                    'or {"pass":true} to stay quiet.',
+                    )
+                elif phase == "prepare":
                     request.update(
                         topic=dep["topic"],
                         instruction=f"Use a {dep['style']} tone. Give your perspective and respond to a "
@@ -142,17 +156,17 @@ def run_team(cell: dict, respond: Responder, save: Save, *,
                     if journal:
                         journal(encode({**event, "interruption": type(exc).__name__}))
                     raise
-                reply = parse(raw, phase)
+                reply = parse(raw, phase, allow_pass=optional)
                 event.update(raw=raw, valid=reply is not None)
                 if journal:
                     journal(encode(event))
                 events.append(event)
-                if reply is None:
+                if reply is None or reply.get("pass"):
                     continue
                 if phase == "prepare":
                     prep.append(dict(role=role, text=reply["text"]))
                 else:
-                    board.append(dict(role=role, text=reply["text"], to=reply["to"], turn=len(events)))
+                    board.append(dict(role=role, text=reply["text"], to=reply["to"], turn=len(events) - work_start))
                     if reply["source"] is not None:
                         files[agent["file"]] = reply["source"]
         if phase != "prepare":

@@ -1,7 +1,8 @@
 # Beyond Task Talk · working manuscript
 
-**15 December 2026 update.** The website project now has a separate
-[protocol](../protocol/website-v1.md) and [verification record](../validation/website-2026-12-15.md).
+**21 December 2026.** Read the [website manuscript](website-study.md) for the current
+research question, methods, analysis and evidence boundaries. Follow its
+[protocol](../protocol/website-v1.md) and [verification record](../validation/website-2026-12-21.md).
 The manuscript below belongs to the earlier supplier diagnostic. Preserve its
 claims and counts separately. No website-team model data have been collected.
 Codex assisted with the website protocol, code, automated verification, related

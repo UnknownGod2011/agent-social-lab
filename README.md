@@ -3,7 +3,7 @@
 **Current project — [the four-department website study](research/protocol/website-v1.md).**
 Does small talk before coding change how well teams handle a new feature when
 each developer gets only part of the requirements? The new protocol compares
-work only, hobby chat, informal feedback chat and formal feedback discussion.
+work only, optional office chat with no prescribed topic, informal feedback chat and formal feedback discussion.
 Private reflection is absent from this version. The older supplier studies,
 message histories and arm labels remain available for reproducibility.
 
@@ -19,6 +19,12 @@ and switch teams to see the separate boards. This manual exercise uses public
 example cards and never runs a model. The legacy controls still run the
 [older protocol](docs/RESEARCH_PROTOCOL.md).
 
+Open **History → Workshop waitlist → Project history** or **Websites → Project history**.
+Choose a department, information setting and stage. The 21 December rehearsal
+shows the public script markers and edited files, with a downloadable record.
+The reference browser checks are separate from agent scores. See the [current
+paper draft](research/manuscript/website-study.md) for the analysis plan.
+
 From the repo root with Git, Node and the locked dependencies installed, use
 fresh output paths. The portable walkthrough also works as a local HTML file.
 
@@ -29,6 +35,7 @@ python scripts/website_lab.py init --pilot --out data/pilot-draft
 python scripts/audit_webstudy.py data/pilot-draft
 python scripts/website_lab.py rehearse --out data/workshop
 python scripts/audit_webstudy.py data/workshop
+python scripts/audit_webstudy.py data/workshop --history
 ```
 
 The pilot command prepares 48 **empty** same-commit repositories. The separate

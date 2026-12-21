@@ -19,6 +19,26 @@ change budgets or rewrite a frozen protocol.
   scientific protocol, submit a paper, change repository access or spend beyond a
   recorded cap without the relevant explicit authorization.
 
+## Website experiments and reports
+
+- Check the versioned method and run evidence before changing the UI. The
+  current deployment may still display older supplier settings. Keep the
+  historical protocols replayable. Add only controls this experiment uses.
+- Keep A as immediate work and B as optional everyday conversation without a
+  supplied topic. A valid pass stays out of the shared messages. C and D
+  receive the same feedback question with different style instructions.
+- Before a new scientific decision, inspect primary methods, document plausible
+  alternatives and update the active website manuscript with evidence and limits.
+  Keep public messages exact, including order, speaker and addressee. Never ask
+  for hidden reasoning. Publish only reviewed, authorized records.
+- Keep changes small. Reproduce failures on the revision under test. Diagnose
+  inconsistent results before proceeding. Never rerun selectively for a pass
+  or discard a poor agent result. Protect fixes with regression tests.
+- At each milestone explain in plain language what changed, why, how to inspect
+  it, what was tested, findings, what they support and what remains unknown.
+  Give commands, evidence links, scripted and live counts, actual spend, paper
+  changes and the next action. Distinguish local, GitHub and deployed status.
+
 ## Verification
 
 Use the locked dependencies in a local virtual environment, then run:

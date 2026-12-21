@@ -1,9 +1,9 @@
 {
-  "version": "web-team.1-dev",
+  "version": "web-team.1.1-dev",
   "departments": [
     {"id": "A", "name": "Work only", "style": "", "topic": "", "question": "How do teams perform without a warm-up?"},
-    {"id": "B", "name": "Hobby chat", "style": "casual", "topic": "What do you enjoy about trying a new hobby?", "question": "Does casual conversation on an unrelated topic help?"},
-    {"id": "C", "name": "Casual feedback", "style": "casual", "topic": "What is it like to receive feedback on something you have made?", "question": "Does a work-related topic change what the team shares?"},
+    {"id": "B", "name": "Office chat", "style": "casual", "topic": null, "question": "What changes when coworkers can choose whether and what to chat about?"},
+    {"id": "C", "name": "Casual feedback", "style": "casual", "topic": "What is it like to receive feedback on something you have made?", "question": "How does informal feedback talk compare with the same question asked formally?"},
     {"id": "D", "name": "Formal feedback", "style": "formal", "topic": "What is it like to receive feedback on something you have made?", "question": "Does the conversational style matter on the same topic?"}
   ],
   "roles": [

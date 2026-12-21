@@ -1,6 +1,6 @@
 # Beyond Task Talk • Four teams building the same website
 
-**Study plan • 15 December 2026 • web-team.1-dev • Proposed, no model data**
+**Study plan • 21 December 2026 • web-team.1.1-dev • Proposed, no model data**
 
 ## Decision
 
@@ -34,9 +34,19 @@ examining handoffs. None of these patterns alone demonstrates trust, empathy or 
 | ID | Before the task | What this comparison can tell us |
 | --- | --- | --- |
 | A · Work only | Start immediately. No warm-up and no private writing. | Practical baseline including the cost of adding conversation. |
-| B · Hobby chat | Two casual rounds on trying a hobby. | C versus B varies topic while holding the casual instruction constant. |
+| B · Office chat | Two chances each to initiate, reply, switch subjects or pass. No assigned subject. | B versus A estimates the value and cost of offering unstructured social time. |
 | C · Casual feedback | Two casual rounds on receiving feedback on something you made. | Focal condition. |
 | D · Formal feedback | Two formal rounds on the exact question used by C. | C versus D varies the instructed style at a fixed topic, speaker order and turn cap. |
+
+**21 December amendment.** The [previous development revision](https://github.com/UnknownGod2011/agent-social-lab/tree/e38d2f2a7539095942c036267abeb8c0bb042eb0)
+used a fixed hobby question. Use its code for earlier audits. Never pool its B with the new B.
+The new version gives B no icebreaker or topic list. Each agent chooses what to say.
+A valid `{"pass":true}` consumes one opportunity and enters only the run log.
+Nobody has to fill the silence. Public workboard turns start at one in every
+department, independent of the number of preparation opportunities. The audit
+log retains the chronological sequence, including passes and invalid replies. Blank, malformed or failed responses remain distinct.
+Keep all-pass teams. The conversation is self-selected within a scheduled break.
+There is no claim of uniform random topics or spontaneous initiation of the break.
 
 B, C and D have four speakers × two turns, capped at 120 output tokens per turn.
 Only the style word changes between C and D in the initial instruction. The resulting
@@ -125,15 +135,19 @@ measured preflight. No spending is authorized by this estimate.
 - **Secondary outcomes** are baseline pass rate, existing workflows passing at first
   build then failing at the end, final legacy pass rate, accessibility and mobile
   checks, invalid outputs, elapsed time, tokens and cost. Show regressions as counts
-  over previously passing tests. Report an empty denominator as unavailable. Keep
-  C–B (topic) and C–A (practical value) secondary. Do not condition the primary analysis
+  over previously passing tests. Report an empty denominator as unavailable. Report B–A and C–A as
+  secondary policy comparisons, including the extra calls. C–B is exploratory
+  because both choice and topic differ. Do not call it a pure topic effect. Do not condition the primary analysis
   on initial success, conversation quality or token consumption.
 - **Process audit** for each of four assigned facts records the first accurate public
   mention, first acknowledgement by another role, relevant edit and linked test
   outcome. Track whether an issue is fixed after a suggestion. An edit after a message
   is temporal evidence only. Independently code a masked sample against a fixed rubric
   for topic, tone, contradictions and correct transmission. Report agreement, missing
-  labels and deviations. Actual counts need a validated coding scheme.
+  labels and deviations. For B record passes, valid utterances, unsolicited work discussion,
+  topic changes and responses to another speaker. Audit differences in C and D
+  with masked coders. Keep assignment fixed even when tone instructions fail.
+  Actual counts need a validated coding scheme.
 - **Feasibility, then confirmation.** Look for ambiguity, ceiling/floor effects,
   invalid responses, tone separation and run costs. Six blocks cannot settle the effect.
   Estimate dispersion without selecting the most favorable contrast. Elicit a minimum

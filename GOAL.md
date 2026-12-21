@@ -34,19 +34,20 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 7,
+  "active_pr": 8,
   "tracking_issue": 1,
   "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-019",
-  "next_action": "Reconcile PR #7 and CI on its exact tip, preserving the new web-team protocol. For BTT-019, start with the reservation transfer draft. Define selectors and observable behaviors, create clean and faulty reference versions, verify shared/split equivalence, and build a blinded, isolated grader before running any generated code. Never run an untrusted app in the same-origin fixture checker. No automated model calls.",
+  "next_action": "Verify PR #8 plus CI at its current head and reconcile after merge. For BTT-019, start offline with the transfer contract, working reference and faults for valid moves, duplicate names and a full destination. Verify shared/split equivalence, build the separate isolated grader and reuse it for the workshop first. Keep the workshop as the first live calibration. Never execute generated code in the same-origin reference harness or request live inference without authorization.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
     "BTT-003",
     "BTT-018",
+    "BTT-020",
     "BTT-019",
     "BTT-002",
     "BTT-015",
@@ -85,13 +86,13 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
     }
   ],
   "last_checkpoint": {
-    "date": "2026-12-15",
-    "summary": "PR #6 merged at 38c0fe0. PR #7 advances the four-department website study. Independent local Git repositories, fresh per-role views, workboard, replay checks, reference workshop and walkthrough. Pilot draft contains 48 empty workspaces, development rehearsal uses eight scripted builds. No website model results, cloud team repositories or verified deployment. See the validation record for CI and limitations.",
+    "date": "2026-12-21",
+    "summary": "Reconciled PR #7 at e38d2f2. PR #8 implements optional office conversation in B, work-only board numbering, exact public turn projection, scripted workshop history, an additional empty-state fault control and the website paper draft. No live website runs or confirmed Vercel deployment. See the validation record and PR checks.",
     "evidence": [
-      "research/validation/website-2026-12-15.md",
-      "research/protocol/website-v1.md",
-      "research/opportunities.md",
-      "research/literature/closest-work.md"
+      "research/validation/website-2026-12-21.md",
+      "research/validation/workshop-history.json",
+      "research/manuscript/website-study.md",
+      "research/protocol/website-v1.md"
     ]
   },
   "tasks": {
@@ -244,7 +245,8 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "evidence": [
         "research/manuscript/README.md",
         "research/manuscript/paper.tex",
-        "tests/test_board_artifacts.py"
+        "tests/test_board_artifacts.py",
+        "research/manuscript/website-study.md"
       ]
     },
     "BTT-016": {
@@ -265,7 +267,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "evidence": []
     },
     "BTT-018": {
-      "status": "review",
+      "status": "done",
       "depends_on": [
         "BTT-001"
       ],
@@ -289,6 +291,22 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ],
       "acceptance": "For the six draft briefs, build role-neutral interface contracts, independent graders and fault controls, safe disposable execution and isolation tests. Separate all unpublished material from the controller view. No model calls.",
       "evidence": []
+    },
+    "BTT-020": {
+      "status": "review",
+      "depends_on": [
+        "BTT-018"
+      ],
+      "acceptance": "Version the four-team preparation study with optional open small talk. Add a website project history, replayable public messages and separate verified software checks from AI outcomes. Maintain the methods manuscript and worker guidance. No live calls.",
+      "evidence": [
+        "research/protocol/website-v1.md",
+        "engine/webstudy.py",
+        "tests/test_webstudy.py",
+        "web/src/WorkshopHistory.tsx",
+        "research/validation/workshop-history.json",
+        "research/manuscript/website-study.md",
+        "research/validation/website-2026-12-21.md"
+      ]
     }
   },
   "automation_status": {
@@ -297,9 +315,9 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
     "enabled_confirmed": false,
     "first_scheduled_run_verified": true,
     "environment": "inherited; runtime details were not returned at creation",
-    "last_check": "2026-12-15",
+    "last_check": "2026-12-21",
     "observed_status": "paused",
-    "detail": "One recorded hourly run completed on 8 December. The repository permission flag and the actual hosted schedule are separate. No future run is assumed."
+    "detail": "Prompt updated and read back on 21 December for the four-team website study. The hosted task remains paused. No scheduled activity is assumed."
   },
   "notifications": [
     {
@@ -317,15 +335,16 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "summary": "Reported PR #4 merge, independent 1000-fixture audit and passing local/remote release gates in active chat. Do not send a duplicate email for this milestone."
     }
   ],
-  "active_protocol": "web-team.1-dev"
+  "active_protocol": "web-team.1.1-dev"
 }
 ```
 <!-- btt-state:end -->
 
-## Current experiment • web-team.1-dev • 15 December 2026
+## Current experiment • web-team.1.1-dev • 21 December 2026
 
 Each matched brief has four departments in two settings. **A** starts work
-immediately, **B** chats casually about a hobby, **C** chats casually about
+immediately, **B** can chat about a subject of its choosing outside work or
+pass without posting, **C** chats casually about
 receiving feedback and **D** discusses the same feedback question formally.
 After eight coding turns the team saves its first build. Every agent now gets
 all four new requirements, or each receives a different one. They have eight
@@ -337,9 +356,9 @@ sample, limits, access boundaries and schedule. The primary paired comparison is
 the C minus D gap on new workflow pass rates under split instructions minus
 the same gap under shared instructions. Six proposed briefs give **48 builds**
 in the feasibility pilot. Only the separate development fixture has been
-rehearsed using scripted responses. The [validation record](research/validation/website-2026-12-15.md)
-covers repository checks, browser tests and what remains. Use **Websites**
-in the lab or the offline walkthrough for a manual exercise.
+rehearsed using scripted responses. The [validation record](research/validation/website-2026-12-21.md)
+covers replay and verification. Open **History → Workshop waitlist → Project history**
+or **Websites → Project history**. See the [working manuscript](research/manuscript/website-study.md).
 
 ## Earlier development diagnostic • evidence board
 
@@ -459,7 +478,7 @@ follows from these software checks.
 
 ## Development sequence and acceptance
 
-The roadmap now includes BTT-018 and BTT-019. Start with the concrete next
+The website roadmap covers BTT-018 through BTT-020. Start with the concrete next
 action in the state block. Prioritize the six website contracts and evaluator,
 safe execution, validated tracing, cost controls and replay. Check closest
 methods and licenses before piloting. Keep the interactive exercise separate

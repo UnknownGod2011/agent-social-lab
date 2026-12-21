@@ -576,7 +576,7 @@ export default function App() {
           <div className="brand-wordmark">
             beyond task talk<span>RESEARCH LAB</span>
           </div>
-          {run && view !== "websites" && view !== "evidence" && (
+          {run && view !== "websites" && view !== "evidence" && view !== "history" && (
             <div className="run-locator">
               {" "}
               <div className="breadcrumb">
@@ -621,6 +621,11 @@ export default function App() {
             <WebsiteStudy />
           ) : view === "evidence" ? (
             <EvidenceBoard />
+          ) : view === "history" ? (
+            <>
+              {error && <p className="error-box">Other run records unavailable. {error}</p>}
+              {historyPage}
+            </>
           ) : loading ? (
             <div className="loading-screen">
               <div className="loading-creatures">
@@ -631,8 +636,6 @@ export default function App() {
               <span className="eyebrow">GETTING THE LAB READY</span>
               <p>Loading recorded experiment state…</p>
             </div>
-          ) : view === "history" && !error ? (
-            historyPage
           ) : !run ? (
             view === "experiment" && !hostedDemo ? (
               <Experiment

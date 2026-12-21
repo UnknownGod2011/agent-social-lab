@@ -165,3 +165,96 @@ def test_audit_rejects_shared_git_database(tmp_path, redirect):
         (first / "commondir").write_text(f"{second}\n")
     with pytest.raises(ValueError, match="Linked repository"):
         audit(target)
+
+
+def test_office_chat_can_be_silent_and_keeps_only_spoken_words():
+    cell = next(c for c in schedule(0, development=True) if c["department"] == "B")
+    spoken = "  Tea?\n☕  "
+    prompts = []
+
+    def respond(payload, cap):
+        view = json.loads(payload)
+        if view["phase"] == "prepare":
+            prompts.append(view)
+            assert view["topic"] is None and "hobby" not in payload
+            assert cap == 120
+            if len(prompts) == 2:
+                return json.dumps({"text": spoken})
+            return '{"pass":true}'
+        assert view["conversation"] == [{"role": cell["order"][1], "text": spoken}]
+        return '{"text":"Read","to":null,"source":null}'
+
+    trace = run_team(cell, respond, lambda *_: None)
+    assert len(prompts) == 8 and prompts[1]["conversation"] == []
+    assert all(e["valid"] for e in trace["events"])
+    assert len(trace["board"]) == 16
+    silent = run_team(cell, lambda *_: '{"pass":true}', lambda *_: None)
+    assert silent["conversation"] == [] and len(silent["events"]) == 24
+    assert [event["valid"] for event in silent["events"]] == [True] * 8 + [False] * 16
+    for raw in ('{"pass":1}', '{"pass":false}', '{"pass":true,"text":"hidden"}'):
+        assert parse(raw, "prepare", allow_pass=True) is None
+
+
+def test_feedback_instructions_only_change_style_and_do_not_allow_a_pass():
+    views = {}
+    for team in ("C", "D"):
+        cell = next(c for c in schedule(0, development=True) if c["department"] == team)
+        seen = []
+        def respond(payload, cap):
+            seen.append(payload)
+            return '{"pass":true}'
+        trace = run_team(cell, respond, lambda *_: None)
+        assert not any(e["valid"] for e in trace["events"])
+        views[team] = seen
+    assert "casual" in views["C"][0] and "formal" in views["D"][0]
+    assert [v.replace("casual", "formal") for v in views["C"]] == views["D"]
+
+
+def test_history_is_reproducible_from_the_authored_rehearsal(tmp_path):
+    from pathlib import Path
+    from scripts.audit_webstudy import workshop_history
+    saved = Path(__file__).resolve().parents[1] / "research/validation/workshop-history.json"
+    archive = json.loads(saved.read_text(encoding="utf-8"))
+    prepare(tmp_path / "fresh", archive["seed"], rehearse=True)
+    assert workshop_history(tmp_path / "fresh") == archive
+    assert {(row["team"], row["mode"]) for row in archive["slots"]} == set(product("ABCD", MODES))
+    for row in archive["slots"]:
+        turns = archive["conversations"][row["conversation"]]
+        assert len(turns) == (16 if row["team"] == "A" else 24)
+        assert sum(bool(turn["edited"]) for turn in turns) > 0
+
+
+def test_history_preserves_spoken_text_without_publishing_raw_replies():
+    from scripts.audit_webstudy import public_turns
+    words = "  First\n <b>reply</b> → 我  "
+    cell = next(c for c in schedule(0, development=True) if c["department"] == "B")
+    replies = iter(['{"pass":true}', 'broken secret', json.dumps({"text": words})] + ['{"pass":true}'] * 5)
+    work = json.dumps({"text": words, "to": "qa", "source": "private content"})
+    trace = run_team(cell, lambda *_: next(replies, work), lambda *_: None)
+    shown = list(public_turns(trace["events"]))
+    assert [row["status"] for row in shown[:3]] == ["pass", "invalid", "posted"]
+    assert shown[0]["text"] is None and shown[1]["text"] is None
+    assert shown[2]["text"] == shown[8]["text"] == words
+    assert shown[8]["to"] == "qa"
+    assert shown[8]["edited"] == "style.css" and shown[12]["edited"] is None
+    assert all(x not in json.dumps(shown) for x in ("private content", "secret", "raw", "source"))
+
+
+def test_silent_break_and_immediate_start_send_identical_coding_prompts():
+    def collect(team):
+        cell = next(c for c in schedule(1, development=True)
+                    if c["department"] == team and c["mode"] == "split")
+        prompts = []
+
+        def respond(payload, cap):
+            if json.loads(payload)["phase"] == "prepare":
+                return '{"pass":true}'
+            prompts.append(payload)
+            return "invalid" if len(prompts) == 3 else '{"text":"OK","to":null,"source":null}'
+
+        run_team(cell, respond, lambda *_: None)
+        return prompts
+    work, quiet = collect("A"), collect("B")
+    assert len(work) == len(quiet) == 16
+    assert json.loads(work[4])["board"][-1]["turn"] == 4
+    assert work == quiet

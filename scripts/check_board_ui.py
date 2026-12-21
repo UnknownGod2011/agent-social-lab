@@ -63,7 +63,7 @@ def main():
                 ], capture_output=True, text=True, timeout=75, check=True)
                 status = result.stdout.split("<output>")[-1].split("</output>")[0][:400]
                 print("Browser check:", route, status, flush=True)
-                expected = ("PASS 3 initial, 8 final, 4 defects caught" if route == "workshop"
+                expected = ("PASS 3 initial, 8 final, 5 defects caught" if route == "workshop"
                             else "PASS desktop tablet mobile narrow")
                 if status != expected:
                     raise RuntimeError(f"{route} browser check failed")

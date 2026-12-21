@@ -1,17 +1,30 @@
 # Closest work and controls: bounded first pass
 
-## Website task • 15 December 2026
+## Website task • 21 December 2026
 
 The new [study plan](../protocol/website-v1.md) asks about an interaction between
 pre-task conversational style and access to a later change request. This is a
 candidate contribution. The following primary records and abstracts were checked
-on 15 December. No benchmark assets were copied or adapted.
+on 15 December and revisited on 21 December. No benchmark assets were copied or adapted.
 
 | Related work | Prior contribution | Boundary for this project |
 | --- | --- | --- |
 | [ChatDev, ACL 2024](https://aclanthology.org/2024.acl-long.810/) | Agents with specialized design, coding and testing roles communicate during development. | Assigning four roles and building software together cannot carry the novelty claim. |
 | [CooperBench, arXiv:2601.13295](https://arxiv.org/abs/2601.13295) | Studies coordination failures on collaborative coding tasks, including inaccurate communication and unmet commitments. | Measure both disclosure of a constraint and the subsequent behavior of the running software. |
 | [WebGen-Bench, NeurIPS 2025](https://proceedings.nips.cc/paper_files/paper/2025/hash/6841eed8bb6a2ec49e49235c8115efee-Abstract-Datasets_and_Benchmarks_Track.html) | Evaluates functional website generation with curated feature tests. | The website itself and functional grading are existing ideas. Vary information distribution and pre-task exchange while holding functionality fixed. |
+| [HiddenBench, Li et al.](https://arxiv.org/html/2505.11556) | Table 3 compares prompting strategies for a distributed evidence task. Asking agents to disclose information improves accuracy while leaving failures. | Code messages, acknowledgement and implementation separately. A detail can also travel through code. |
+| [Methot et al., AMJ 2021](https://doi.org/10.5465/amj.2018.1474) | The abstract reports positive social and distracting effects of workplace small talk in people. | Treat both directions as plausible. Do not infer agent emotions from message frequency. |
+
+**Methods check, 21 December.** [ChatDev §3.1](https://aclanthology.org/2024.acl-long.810.pdf)
+organizes development as sequential conversations. We give every team the same
+work phases. [CooperBench Fig. 4](https://arxiv.org/html/2601.13295v2) distinguishes
+the effect of communication on merge conflicts from its effect on task success.
+We hold file ownership fixed and score the resulting behavior. A reduction in
+confusion or a longer conversation cannot substitute for passing workflows.
+WebGen-Bench was checked at the abstract level. These sources do not establish
+that optional office conversation will transfer to development. That is an
+empirical question. The B change means C versus B now varies participation
+rules as well as topic. Restrict the primary style test to C versus D.
 
 Before an originality claim, inspect full protocols and recent related work,
 including informal LLM conversation, social priming and distributed requirements.
