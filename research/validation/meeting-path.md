@@ -129,3 +129,25 @@ Once the review is locked, generate the two local pages with
 `python scripts/meeting_report.py ROOT` and `python scripts/meeting_replay.py ROOT`.
 Keep the reports private. They contain literal messages and source displayed as
 inert text. Never open an untrusted website directly from its source folder.
+
+## Verification on Windows
+
+At the 21 December checkpoint, the working tree passed 373 Python tests
+with the existing Starlette test-client deprecation warning. The framing
+test, TypeScript and production Vite build passed with the chunk-size
+advisory. The dedicated WSL check passed eight authored cases. These included
+clean initial and updated sites, an accessibility fault and five faulty
+workshop variants. The assessment supplements the original score with a
+same-storage update, rebooking, cancellation after promotion, keyboard and
+desktop/mobile observations. A passing markup check cannot establish
+accessibility conformance.
+
+Fixture checks deliberately broke a reservation, an assessment, the
+controller mapping and a score to confirm rejection. The offline replay was
+exercised on authored records for transport, filtering, code diffs, theme,
+resizing, and selecting a saved checkpoint. Run
+`python -m scripts.meeting_analysis ROOT` after assessment lock and reveal
+to export descriptive measurements from the verified session. The CSV uses
+fixed categories and counts. The JSON includes exact public text. Keep both
+local. The GitHub verification workflow covers the ordinary development
+tests and static build. The separate guest test requires the qualified host.

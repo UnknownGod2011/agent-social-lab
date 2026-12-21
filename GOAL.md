@@ -38,14 +38,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "tracking_issue": 1,
   "lease": {
     "run_id": "meeting-55f81702d9",
-    "acquired_at": "2026-12-21T08:40:14+00:00",
-    "expires_at": "2026-12-21T09:40:14+00:00"
+    "acquired_at": "2026-12-21T08:57:22+00:00",
+    "expires_at": "2026-12-21T09:57:22+00:00"
   },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-022",
-  "next_action": "BTT-022: keep the single authorized workshop private. Never dispatch a new run. Verify the recorded teams, blind website assessments, lock grades before joint analysis, and deliver a local replay with no public records. Automated calls remain disabled.",
+  "next_action": "BTT-022: preserve the one existing workshop and all rejected submissions. Complete the one-use assessment and local meeting materials under PR #12. Do not start another experiment. Keep all results local and other benchmarks paused.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -343,7 +343,20 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ],
       "acceptance": "Separate exploratory workshop demonstration per the meeting brief. Four fresh independent teams A-D, same starter, equal coding budgets, two-hour window, halfway waitlist. Verify isolated execution, private provider access, cost ceiling, saving and replay before any approved inference. Retain timestamped visible exchanges, snapshots, checks, failures, screenshots and descriptive charts privately. Exclude from pilot and confirmatory evidence.",
       "evidence": [
-        "research/protocol/website-v1.md"
+        "research/protocol/website-v1.md",
+        "research/validation/meeting-path.md",
+        "research/manuscript/website-study.md",
+        "research/manuscript/power.md",
+        "research/opportunities.md",
+        "engine/meeting.py",
+        "providers/workshop.py",
+        "scripts/meeting_run.py",
+        "scripts/meeting_blind.py",
+        "web/scripts/meeting-grade.mjs",
+        "scripts/meeting_audit.py",
+        "scripts/meeting_analysis.py",
+        "scripts/meeting_replay.py",
+        "tests/test_meeting_run.py"
       ]
     }
   },
