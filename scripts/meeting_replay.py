@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from engine.meeting import TEAM, SEPARATOR
 from engine.webstudy import BRIEFS, DEPARTMENTS, STARTER, digest, parse
+from scripts.meeting_blind import check_export
 from scripts.meeting_report import artifact, guard, read_team, stats
 
 ASSETS = ROOT / "scripts/replay"
@@ -134,6 +135,7 @@ def _review(folder, stage, result):
 
 def project(root):
     plan = json.loads(artifact(root, "plan.json").read_bytes())
+    check_export(root, plan)
     teams = {}
     live = plan.get("kind") == "exploratory-live"
     all_rows = []
@@ -142,6 +144,8 @@ def project(root):
         if dept not in DEPARTMENTS or dept in teams:
             raise ValueError("Invalid or repeated department")
         folder, rows, warnings, grade = read_team(root, cell)
+        if live and not (root / "outcome.json").exists():
+            warnings.append("Incomplete history. The final records have not been verified.")
         all_rows.extend(rows)
         teams[dept] = dict(
             name=DEPARTMENTS[dept]["name"], events=transcript(rows, dept, live),

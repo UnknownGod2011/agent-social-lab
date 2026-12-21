@@ -161,7 +161,7 @@ def test_verify_independent_grade():
 
 
 def test_blinding_and_lock(tmp_path):
-    from scripts.meeting_blind import prepare, lock, reveal
+    from scripts.meeting_blind import prepare, lock, reveal, verify_copies
     from scripts.meeting_analysis import measure, analyze
     root = tmp_path / "private"
     execute(root, seed=1512, start=1, limit=10_000_000, send=marker, clock=Clock())
@@ -191,6 +191,18 @@ def test_blinding_and_lock(tmp_path):
     keymap.write_bytes(before)
     reveal(root)
     assert len(list(root.glob("*/grade.json"))) == 4
+    verify_copies(root)
+    stale = root / cells(1512)[0]["slot"] / "change-mobile.png"
+    stale.write_bytes(b"unexpected image")
+    with pytest.raises(ValueError, match="copy mismatch"):
+        verify_copies(root)
+    stale.unlink()
+    grade = stale.with_name("grade.json")
+    recorded = grade.read_bytes()
+    grade.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="copy mismatch"):
+        verify_copies(root)
+    grade.write_bytes(recorded)
     with pytest.raises(ValueError, match="Live plans"):
         analyze(root)
     for cell in cells(1512):

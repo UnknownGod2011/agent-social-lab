@@ -8,7 +8,7 @@ from statistics import median
 
 from engine.webstudy import ROLES
 from scripts.meeting_audit import audit
-from scripts.meeting_blind import assignments
+from scripts.meeting_blind import verify_copies
 from scripts.meeting_report import guard, stats
 
 
@@ -74,19 +74,15 @@ def measure(rows, department, grade):
 
 
 def analyze(root):
-    base = root.parent
-    packets = {slot: base / "assessment" / code for code, slot in assignments(root).items()}
     plan = json.loads((root / "plan.json").read_bytes())
     if plan["kind"] != "exploratory-live":
         raise ValueError("Live plans only")
+    verify_copies(root)
     result = {}
     for cell in sorted(plan["cells"], key=lambda c: c["department"]):
         folder = root / cell["slot"]
         rows = [json.loads(x) for x in (folder / "events.jsonl").read_bytes().splitlines()]
-        original = packets[cell["slot"]] / "grade.json"
-        if original.read_bytes() != (folder / "grade.json").read_bytes():
-            raise ValueError("Assessment copy mismatch")
-        grade = json.loads(original.read_bytes())
+        grade = json.loads((folder / "grade.json").read_bytes())
         result[cell["department"]] = measure(rows, cell["department"], grade)
     return result
 

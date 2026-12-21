@@ -8,6 +8,8 @@ import shutil
 from scripts.meeting_run import replay, write
 from engine.webstudy import encode
 
+ARTIFACTS = ("grade.json", "build.png", "change.png", "build-mobile.png", "change-mobile.png")
+
 
 def fingerprint(folder):
     return {p.relative_to(folder).as_posix(): sha256(p.read_bytes()).hexdigest()
@@ -111,8 +113,29 @@ def reveal(root: Path):
     target = root.parent / "assessment"
     mapping = assignments(root)
     for code, slot in mapping.items():
-        for name in ("grade.json", "build.png", "change.png", "build-mobile.png", "change-mobile.png"):
+        for name in ARTIFACTS:
             src = target / code / name
             if src.is_file():
                 with src.open("rb") as before, (root / slot / name).open("xb") as after:
                     shutil.copyfileobj(before, after)
+
+
+def verify_copies(root: Path):
+    """A copy in a team directory is never independent evidence on its own."""
+    for code, slot in assignments(root).items():
+        for name in ARTIFACTS:
+            sealed = root.parent / "assessment" / code / name
+            local = root / slot / name
+            if (local.resolve() != local or sealed.is_file() != local.is_file()
+                    or (sealed.is_file() and sealed.read_bytes() != local.read_bytes())):
+                raise ValueError(f"Assessment copy mismatch for {slot}/{name}")
+
+
+def check_export(root: Path, plan: dict):
+    if plan["kind"] != "exploratory-live":
+        return
+    if (root / "outcome.json").exists() or any(
+            p.name in ARTIFACTS for p in root.glob("w??-??/*")):
+        if not (root.parent / "assessment-lock.json").is_file():
+            raise ValueError("Live assessment must be locked before export")
+        verify_copies(root)

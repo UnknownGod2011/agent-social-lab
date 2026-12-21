@@ -151,3 +151,9 @@ to export descriptive measurements from the verified session. The CSV uses
 fixed categories and counts. The JSON includes exact public text. Keep both
 local. The GitHub verification workflow covers the ordinary development
 tests and static build. The separate guest test requires the qualified host.
+
+Final live reports, replay and descriptive analysis all verify the controller
+and assessment seals. Each revealed grade and capture must match the assigned
+sealed packet byte for byte, including missing files. A substituted copy blocks
+export. An unfinished live history without assessments is labeled unverified.
+Offline fixtures cannot certify a live assessment.

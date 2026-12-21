@@ -13,6 +13,7 @@ from tempfile import NamedTemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine.webstudy import DEPARTMENTS, ROLES, parse
+from scripts.meeting_blind import check_export
 
 
 CSS = """
@@ -275,8 +276,11 @@ def timeline(events, dept):
 def generate(root: Path) -> Path:
     root = Path(root).resolve(strict=True)
     plan = json.loads(artifact(root, "plan.json").read_bytes())
+    check_export(root, plan)
     live = plan["kind"] == "exploratory-live"
     label = "Exploratory live session" if live else "Offline preflight · no research results"
+    if live and not (root / "outcome.json").exists():
+        label += " · Incomplete history · unverified"
     cards, details, combined = [], [], []
     for cell in sorted(plan["cells"], key=lambda c: c["department"]):
         dept = cell["department"]

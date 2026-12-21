@@ -86,7 +86,7 @@ def test_metering_and_partial_failures(tmp_path):
 
 
 def test_grades_embedded_png_and_partial_journal(tmp_path):
-    team = session(tmp_path)
+    team = session(tmp_path, "offline-preflight")
     original = {"booking": {"passed": True}}
     changed = {"booking": {"passed": False, "cause": "<failed>"}}
     grades = {"build": {"results": {"original": original}},
@@ -105,6 +105,16 @@ def test_grades_embedded_png_and_partial_journal(tmp_path):
     report = generate(tmp_path).read_text(encoding="utf-8")
     assert "Evaluation interrupted" in report and "Waitlist · 1/2" not in report
     assert "browser unavailable" not in report and "&lt;failed&gt;" not in report
+
+
+@pytest.mark.parametrize("name", ["grade.json", "build-mobile.png", "change.png"])
+def test_reject_unsealed_live_evaluation(tmp_path, name):
+    from scripts.meeting_replay import project
+    team = session(tmp_path)
+    (team / name).write_bytes(b"{}")
+    for render in (generate, project):
+        with pytest.raises(ValueError, match="must be locked"):
+            render(tmp_path)
 
 
 def test_withhold_sensitive_export_without_changing_journal(tmp_path):
