@@ -126,7 +126,7 @@ def test_retry_limit_preserves_failed_attempt_usage_without_advancing_turn(tmp_p
 
 
 def test_sse_last_event_id_reconnect_emits_only_new_records(tmp_path, monkeypatch):
-    from api.main import app, stream
+    from lab_api.main import app, stream
 
     class Request:
         def __init__(self, last_event_id):

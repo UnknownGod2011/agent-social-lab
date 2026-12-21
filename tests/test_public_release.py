@@ -71,3 +71,12 @@ def test_private_artifacts_never_pass_release_gate(tmp_path, name, content):
     (root / name).write_text(content)
     with pytest.raises(ValueError):
         verify_static(root)
+
+
+def test_vercel_cannot_discover_local_research_controls():
+    from engine.study import implementation
+    from scripts.build_public_release import ROOT
+
+    # Vercel scans the source checkout after the static output check.
+    assert not any(p.is_file() and "__pycache__" not in p.parts for p in (ROOT / "api").rglob("*"))
+    assert {"lab_api/main.py", "lab_api/studies.py"} <= implementation()["files"].keys()

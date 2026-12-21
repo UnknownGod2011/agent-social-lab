@@ -98,7 +98,7 @@ def export_demo(client, api, study_id, run):
 
 
 def build(output):
-    # Set before importing api.main, which normally reads the local researcher's .env.
+    # Set before importing lab_api.main, which normally reads the local researcher's .env.
     # Blank explicit overrides also isolate hosts that inject keys directly.
     with tempfile.TemporaryDirectory(prefix="agent-lab-public-") as tmp, patch.dict(os.environ, {
         "LAB_DB": str(Path(tmp) / "fixture.sqlite3"), "PYTHON_DOTENV_DISABLED": "1",
@@ -106,7 +106,7 @@ def build(output):
         "GEMINI_CREDENTIALS_JSON": "", "GEMINI_HEALTH_EPOCH": "1",
         "GEMINI_MODEL": "gemini-3.5-flash-lite",
     }):
-        from api.main import app
+        from lab_api.main import app
         with TestClient(app) as client:
             study_id, run = record(client)
             output.mkdir(parents=True, exist_ok=True)

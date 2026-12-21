@@ -1,6 +1,6 @@
 import json
 from fastapi.testclient import TestClient
-from api.main import app
+from lab_api.main import app
 
 
 def test_api_controls_config_exports_and_comparison(tmp_path, monkeypatch):

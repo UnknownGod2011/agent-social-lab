@@ -23,7 +23,7 @@ from engine.world import digest
 from providers.gemini import GeminiPool
 from providers.deepseek import DeepSeekProvider, DEFAULT_MODEL, MODEL_PRICES
 from storage.store import Store
-from api.studies import router as study_router
+from lab_api.studies import router as study_router
 from engine.study import implementation
 
 

@@ -2,7 +2,7 @@
 
 ## What this build publishes
 
-The Vercel build emits only `.vercel/output/config.json` and static assets under
+The release script emits only `.vercel/output/config.json` and static assets under
 `.vercel/output/static/`. The public React app reads generated mock replay JSON.
 The private FastAPI app, SQLite database, provider operations and live controls
 are not deployed by this build. The public site is a research demonstration, not
@@ -30,13 +30,23 @@ The install and build commands are in `vercel.json`; they install the locked
 Python dependencies and `web/package-lock.json`. Do not override those commands
 with an unverified older dashboard setting.
 
-The previous repository documented manual PowerShell deployment. This session
-cannot verify or change the existing project's Git connection because access to
-the user's signed-in browser is deferred. Therefore **automatic deployment and
-production promotion remain unverified**, even when GitHub CI succeeds.
+The existing project was connected to `UnknownGod2011/agent-social-lab` on
+21 December 2026. The root directory was empty, the framework was Other and
+the build and output overrides were off. The first Git-based preview at
+`8b03d85` included 522 static files **and** an unwanted Python function.
+[Vercel discovers functions in the root api directory](https://vercel.com/docs/functions/configuring-functions/advanced-configuration)
+even when the release script verifies the static folder. The FastAPI package
+now lives in `lab_api/`. The private local command is `uvicorn lab_api.main:app`.
+HTTP paths remain unchanged. Code identity includes the renamed files. Retain
+the original checkout to reproduce earlier implementation hashes.
 
-When that access is available, verify the connected repository, root directory,
-production branch, build commands and preview configuration. Configure deployment
+Check the Vercel deployment summary for the exact commit. Require static assets
+and zero functions before assigning the preview URL. Test History, Websites and
+the archived replay on the deployed candidate. Branch previews and the shared
+alias may refer to different deployments. Record the final URL and commit in
+the relevant PR after verification.
+
+Configure deployment
 checks to require Research CI before production promotion where the account
 supports them. Build-time tests still enforce the release gate independently.
 Verify a preview's source SHA, successful build, HTTP response, static asset

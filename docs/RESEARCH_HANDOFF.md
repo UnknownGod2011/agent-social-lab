@@ -5,7 +5,7 @@ Open the [local study registry](http://127.0.0.1:8000/#studies). Register an off
 ## Implementation map
 
 ```text
-api/          Run controls, study registry, replay, export and integrity checks
+lab_api/      Run controls, study registry, replay, export and integrity checks
 engine/       Scheduling, private supplier work sample, dialogue and paired analysis
 providers/    Gemini pool, OpenAI-compatible transport, DeepSeek and offline reference policy
 storage/      SQLite allocations, event ledger and snapshots

@@ -6,7 +6,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from api.main import app
+from lab_api.main import app
 from engine.domain import ROLES, RunConfig
 from engine.procurement import SUPPLIERS, _scorecards, case_baselines
 from engine.reducer import reduce_event

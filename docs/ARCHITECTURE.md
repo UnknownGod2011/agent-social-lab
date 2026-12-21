@@ -17,7 +17,7 @@ flowchart LR
 
 | Module | Responsibility |
 |---|---|
-| `engine/study.py`, `api/studies.py` | Validate prospective registrations, freeze content hashes, model rates, runtime versions, corpus and analysis plan. Allocate matched runs atomically. Report contrasts, missing blocks and interval conditions. |
+| `engine/study.py`, `lab_api/studies.py` | Validate prospective registrations, freeze content hashes, model rates, runtime versions, corpus and analysis plan. Allocate matched runs atomically. Report contrasts, missing blocks and interval conditions. |
 | `engine/procurement.py` | Generate matched private supplier scorecards, project each role's observations, enforce disclosure/request/award permissions, grade irreversible decisions and supply a deterministic reference policy. Practice closes at the first break. |
 | `engine/dialogue.py`, `engine/topical_chat_v1.json` | Human-derived transition counts drive the same surface-move schedule in B and C. The controlled rendering takes the actual preceding choice into account. A work projection can include named, anonymized or withheld break memories. |
 | `providers/deepseek.py`, `providers/openai.py` | DeepSeek uses native JSON mode on its compatible endpoint. The shared transport isolates credentials and retains usage, request digests, model version/fingerprint and uncertainty. |
@@ -73,7 +73,7 @@ flowchart TD
 | `providers/gemini.py` | Server-side credential pool, sanitized health, model preflight, quota-aware key selection, error classification, and one Gemini HTTP generation attempt. |
 | `providers/openai.py` | Optional stateless OpenAI-compatible chat adapter with explicit paid-run confirmation and usage accounting. |
 | `storage/store.py` | SQLite schema, transactional append, immutable events/messages, current-state cache, snapshots, filtered reads, replay, day claims, and scheduler leases. |
-| `api/main.py` | Application lifespan, local-origin checks, REST controls/queries, reconnectable SSE, real-data exports, run comparisons, and frontend static serving. |
+| `lab_api/main.py` | Application lifespan, local-origin checks, REST controls/queries, reconnectable SSE, real-data exports, run comparisons, and frontend static serving. |
 | `web/src/api.ts`, `types.ts` | Typed browser HTTP helpers and presentation types. They do not implement task-world acceptance rules. |
 | `web/src/App.tsx` | Selected-run lifecycle, SSE subscription, controls, navigation, replay requests, and export navigation. |
 | `web/src/world/Deck.tsx`, `Icon.tsx` | Shared 2D and 3D observation deck. See [Observation deck](OBSERVATION_DECK.md) for the geometry, interaction, history and analytics modules. |
