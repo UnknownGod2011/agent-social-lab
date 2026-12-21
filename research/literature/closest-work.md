@@ -9,10 +9,11 @@ on 15 December and revisited on 21 December. No benchmark assets were copied or 
 
 | Related work | Prior contribution | Boundary for this project |
 | --- | --- | --- |
-| [ChatDev, ACL 2024](https://aclanthology.org/2024.acl-long.810/) | Agents with specialized design, coding and testing roles communicate during development. | Assigning four roles and building software together cannot carry the novelty claim. |
+| [ChatDev, ACL 2024, §4.2, Table 4](https://aclanthology.org/2024.acl-long.810.pdf#page=7) | The reported executability score fell from 0.88 to 0.58 when role instructions were removed. Those instructions included specific design and review priorities. | Keep duties explicit and matched across teams. The ablation cannot isolate the value of a job title or identify the best division of work. |
+| [TeamBench, preprint v1, §§2.1, 3.3 and 3.7](https://arxiv.org/html/2605.07073v1) | Separate containers restrict access to requirements, editing and certification. Verifiers sometimes approve work rejected by the deterministic grader. The estimated error rate depends on how missing verdicts are counted. | Our controller limits file replacement while all teammates can read the shared source. Distinguish QA advice from an independent browser verdict. Report missing checks separately. |
 | [CooperBench, arXiv:2601.13295](https://arxiv.org/abs/2601.13295) | Studies coordination failures on collaborative coding tasks, including inaccurate communication and unmet commitments. | Measure both disclosure of a constraint and the subsequent behavior of the running software. |
 | [WebGen-Bench, NeurIPS 2025](https://proceedings.nips.cc/paper_files/paper/2025/hash/6841eed8bb6a2ec49e49235c8115efee-Abstract-Datasets_and_Benchmarks_Track.html) | Evaluates functional website generation with curated feature tests. | The website itself and functional grading are existing ideas. Vary information distribution and pre-task exchange while holding functionality fixed. |
-| [HiddenBench, Li et al.](https://arxiv.org/html/2505.11556) | Table 3 compares prompting strategies for a distributed evidence task. Asking agents to disclose information improves accuracy while leaving failures. | Code messages, acknowledgement and implementation separately. A detail can also travel through code. |
+| [HiddenBench, Li et al., §3 and Table 3](https://arxiv.org/html/2505.11556) | The task requires pooling information to identify the best option. Prompting agents to disclose their information improves accuracy while leaving failures. | A familiar waitlist policy may be guessed or supplied directly to its implementer. Mark those possibilities before interpreting a correct workflow as a handoff. |
 | [Methot et al., AMJ 2021](https://doi.org/10.5465/amj.2018.1474) | The abstract reports positive social and distracting effects of workplace small talk in people. | Treat both directions as plausible. Do not infer agent emotions from message frequency. |
 
 **Methods check, 21 December.** [ChatDev §3.1](https://aclanthology.org/2024.acl-long.810.pdf)
@@ -26,11 +27,51 @@ that optional office conversation will transfer to development. That is an
 empirical question. The B change means C versus B now varies participation
 rules as well as topic. Restrict the primary style test to C versus D.
 
-Before an originality claim, inspect full protocols and recent related work,
-including informal LLM conversation, social priming and distributed requirements.
+**Workshop design decision.** In the [exploratory meeting plan](../manuscript/website-study.md#separate-exploratory-workshop-for-the-research-meeting),
+the UI engineer controls both markup and styling. This removes the need to ask
+another role to create the ordered list. Splitting storage into a dedicated role
+instead would leave most interface work with one developer. A server would
+change both the task and the grader. Equal turns do not equalize role difficulty.
+Keep ownership constant across the four teams and exclude these examples from
+the pilot. As the DynaRev timing comparison below suggests, report readiness
+at the fixed release time even if an initial build is incomplete.
+
 A positive effect is unnecessary for the study to be informative. Concretely
 compare which details appeared in messages versus in code alone. Test outcomes
 can contradict board impressions in either direction.
+
+### Conversation before coding · checked 21 December 2026
+
+This targeted search covered small talk before task revelation, pre-play
+communication, conversational style, personality, hidden information and
+collaborative programming. We inspected primary texts on author sites, arXiv
+and ACL Anthology. The search is selective. The arXiv links below identify
+preprint versions. Repeat the search and check publication status before
+submission. We have no basis for a priority claim.
+
+| Closest design or measurement | What it rules out or suggests |
+| --- | --- |
+| [Bose and Sgroi, pp. 1–3](https://warwick.ac.uk/fac/soc/economics/staff/dsgroi/draft_new_v5.pdf) and [Cashman, Maciejovsky and Wernerfelt, pp. 1–4](https://web.mit.edu/bwerner/www/papers/smalltalk.pdf) | Human experiments already place conversation before participants know their subsequent decision problem. Keep the coding brief hidden during preparation. Human beliefs and cooperation rates cannot calibrate an agent effect. |
+| [Stasser and Titus, JPSP 1985, p. 1467](https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/vorlesungkommunikation/stasser_titus_unsharedinfogroupdisc_jpsp1985.pdf) | Human decision groups can favor initially shared information when individual profiles point toward a misleading choice. Splitting software requirements creates partial knowledge, but a role may implement its card without another member's help. Record which facts actually require another owner. |
+| [Clark and Brennan, Grounding in Communication, pp. 2–4 of PDF](https://web.stanford.edu/~clark/1990s/Clark%2C%20H.H.%20_%20Brennan%2C%20S.E.%20_Grounding%20in%20communication_%201991.pdf) | Acknowledging and taking a relevant next turn give different evidence of understanding. Code visible responses and later implementation separately. An edit may also come from reading code. |
+| [Buyl et al., §§3.1–4](https://arxiv.org/html/2508.15858v1) | A direct precedent for informal LLM exchanges before measurement. The authors compare generated rapport, scripted histories and system framing using questionnaire, investment and persuasion outcomes. Their initiator receives a seed instruction. Our B allows everyone to pass and the final outcome is independently executed software. |
+| [Lorè, Zhu and Heydari, §3](https://arxiv.org/html/2609.16270v1) | LLM dyads exchange nonbinding messages before choosing actions in known payoff games. Our proposed intervention ends before the participants see the task. Retaining earlier messages makes ordinary context carryover a viable explanation. |
+| [Keluskar, Bhattacharjee and Liu, §§3–4](https://arxiv.org/html/2606.27443v2) | This close competitor assigns personality profiles to agents including three-person coding teams. They examine suggestions, disagreement and acknowledgement, and report changes in interaction with little change in milestone completion. Conversational differences on their own would add little here. |
+| [Ding, Zimmermann and Ahmed, §III](https://arxiv.org/html/2607.05659v1) | Personas including communication style already feature in planning, implementation and code review. Isolate a finite pre-brief instruction, use identical work prompts afterward and test a surprise change. |
+| [Mediratta et al., ParallACT, §2](https://arxiv.org/html/2611.00314v1) and [Zhang et al., AsynCodeBench, §§3.2–3.3](https://arxiv.org/html/2609.32662v1) | Private coding requests in a common repository and dependency checks during integration both have precedents. Two snapshots only locate a fix within a broad interval. Keep the time of a proposed edit distinct from verified resolution. |
+| [Ren et al., MSEval, abstract](https://arxiv.org/abs/2607.27877) | Teams already build applications from scratch under different coordination structures, with quality, latency and cost outcomes. A four-way website showcase would replicate only part of that question. |
+| [Kumar et al., AACL-IJCNLP 2026, abstract](https://aclanthology.org/2026.aacl-long.209/) and [Verma, §§3.1 and 4.4](https://arxiv.org/html/2610.33949v1) | Output format and schema violations merit separate measurement. Count rejected actions by reason and role. A validator can block an otherwise useful contribution. Effects from other tasks cannot be transferred quantitatively. |
+
+**Narrow contribution to test.** Does the contrast between two pre-brief styles
+on the same question change when the same late requirements must cross role
+boundaries? Compare shared with split delivery and measure unambiguous user
+outcomes. Pair each fact with the receiving role, observable paths through text
+and code, and an independently graded behavior. A split-only demonstration
+cannot identify this interaction. The controller resends visible conversation
+as context. Exact transcript replay would simply supply the same input.
+A future control could randomize equally long histories with matched content
+and different register, testing wording apart from changes in subject matter.
+Keep it separate from the current protocol.
 
 ### Late changes and distributed work · checked 21 December 2026
 

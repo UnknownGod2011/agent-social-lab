@@ -1,33 +1,109 @@
 # Publication opportunities: Beyond Task Talk
 
-## Website study • CHI and ICSE rechecked 21 December 2026
+## Website study • publication roadmap checked 21 December 2026
 
-[Study and internal timeline](protocol/website-v1.md). The dated items below the
-new table are historical context. The poster is the first target. Later full-paper
-venues are alternatives, with ICSE first choice for a technical contribution.
+**Recommendation.** Discuss the supervision problem at CHI. Reserve the controlled
+software-engineering study for ICSE if the measurement and replication work
+is ready. These are proposed routes for the [website manuscript](manuscript/website-study.md).
+The original [study calendar](protocol/website-v1.md) is provisional. The supplier
+work below has separate goals. No submission, publication or spending is authorized
+by these dates.
 
-| Track | Abstract / submission in 2027 | Purpose |
+| Official call | Published deadline in 2027 | Indian Standard Time, UTC+05:30 |
 | --- | --- | --- |
-| [CHI 2027 Posters](https://chi2027.acm.org/authors/posters/) | Submit 21 Jan AoE. Notification 18 Feb. | An anonymous single-column extended abstract up to four pages excluding references, A0 poster and key discussion points. Finalize authors and affiliations and assign the four review slots at submission. A prototype can be submitted without a complete evaluation. A registered presenter is required if accepted. |
-| [ICSE 2028 research](https://conf.researchr.org/track/icse-2028/icse-2028-papers) | Mandatory abstract 23 Jun, paper 30 Jun | Explicitly covers collaboration between AI agents in software engineering. Reserve the full controlled multi-task study and replication for this route. |
-| [ECAI 2027 main track](https://ecai2027.org/calls/main-track.html) | Abstract 26 Apr, paper 30 Apr | Earlier alternative if the general AI contribution is ready. Final decision 16 Jul. Do not submit the same manuscript to ICSE while ECAI review is active. |
+| [CHI 2027 Posters](https://chi2027.acm.org/authors/posters/) | Submission by the end of 21 Jan AoE | 22 Jan by 17:29 |
+| [ICSE 2028 research](https://conf.researchr.org/track/icse-2028/icse-2028-papers) | Mandatory abstract 23 Jun, paper 30 Jun, both 23:59:59 AoE | 24 Jun and 1 Jul at 17:29:59 |
+| [ECAI 2027 main track](https://ecai2027.org/calls/main-track.html) | Mandatory abstract 26 Apr, paper 30 Apr, both 23:59 AoE | 27 Apr and 1 May at 17:29 |
+| [PACM HCI/CSCW](https://cscw.acm.org/2027/submit/) | Rolling journal route | No fixed cutoff for a CSCW 2027 talk |
 
-CHI Posters are non-archival under the CHI call and appear as extended abstracts
-in the ACM Digital Library. Plan a distinct later contribution, cite relevant
-prior work and confirm the receiving venue's policy before submission. For CHI
-the question for discussion is which unshared or untested requirement a person
-supervising a team would need to see. A manual walkthrough establishes no benefit
-to human users. Use the [review guidance](https://chi2027.acm.org/authors/posters/guide-to-reviewing-posters/)
-for novelty, correctness, visual clarity and discussion value.
+AoE is UTC−12. The IST conversions add 17 hours 30 minutes. Work to an earlier
+internal deadline and recheck the live call and submission form before submitting.
 
-For the [CHI poster](https://chi2027.acm.org/authors/posters/), show a supervisor
-two failures with different causes. A move can lose a guest, or a booking rule
-can prevent the test from reaching the move. Ask which evidence the supervisor
-needs before assigning responsibility. Label the examples as authored controls.
-The [ICSE submission rules](https://conf.researchr.org/track/icse-2028/icse-2028-papers)
-require double-anonymous review, a qualified reviewer nomination and disclosure
-of generated text. Recheck the prior-publication and AI attribution rules with
-the authors before either submission. No submission decision has been made.
+### First decision · CHI Posters
+
+By 7 January, decide whether the prototype makes a specific HCI contribution.
+One possible question is **what should a supervisor inspect when a team says a
+change is complete?** Show an authored control in which moving a reservation
+loses the original and another in which the setup fails before anyone can try
+the move. Pair the board, change and failing browser step. Ask which evidence
+would change the supervisor's next action. A polished demonstration alone
+cannot establish a human benefit. The [review guidance](https://chi2027.acm.org/authors/posters/guide-to-reviewing-posters/)
+and [track call](https://chi2027.acm.org/authors/posters/) allow early work and
+emphasize originality, significance, rigor, visual clarity and discussion.
+
+By 14 January, prepare an anonymous ACM single-column extended abstract of up
+to four pages excluding references, an A0 poster, and key discussion points
+for PCS. Include essential methods in the abstract. Check accessibility,
+ORCIDs, metadata, final authors and affiliations, and four author review slots.
+Named reviewers must update profiles, bid and complete assignments. Missing
+reviews can cause desk rejection. With fewer than four authors, confirm
+allocation with the poster chairs before relying on any
+[full-paper exemptions](https://chi2027.acm.org/2026/08/24/submitting-a-chi-2027-paper-means-sharing-responsibility-for-peer-review/).
+Finish a mock submission review by 19 January.
+
+The [official schedule](https://chi2027.acm.org/authors/posters/) gives 18 Feb
+notification, 25 Feb e-rights, 4 Mar TAPS sources and 18 Mar publication-ready
+materials and video. If accepted, budget for registration and presentation by
+at least one author. Choose the presentation mode in PCS by 18 Mar.
+Remote presentation requires video. For on-site presentation, print ahead
+and design the poster to work without power or audiovisual equipment.
+Final publication uses up to four double-column pages excluding references,
+no appendix, and a poster PDF. Extended abstracts appear in the ACM Digital
+Library. The call treats them as non-archival and states no open-access APC.
+
+### Archival decision · choose one path
+
+- **[ICSE 2028](https://conf.researchr.org/track/icse-2028/icse-2028-papers).**
+  Software Engineering Process explicitly includes collaborative AI. By February,
+  establish reliable measurement, a funded replication plan and an independent
+  set of tasks. By May, require a defensible estimate, uncertainty analysis,
+  verification package and evidence of software-engineering significance before
+  targeting June. An informative null can qualify. Use an anonymous ACM
+  `sigconf,review,anonymous` PDF with ten main pages including appendices plus
+  two reference-only pages. Nominate one qualified reviewer. Check eligibility
+  when detailed instructions appear. Provide anonymous artifacts and reproduction
+  steps or explain access and release constraints. ICSE prohibits previous
+  publication and concurrent review. Initial notification is
+  22 October, with revisions due 19 November if requested.
+- **[ECAI 2027](https://ecai2027.org/calls/main-track.html).** Only pursue
+  this earlier alternative if there is a broader agent coordination result by
+  April. Finalize authors by the meaningful abstract and keyword deadline.
+  Use the anonymous ECAI template, seven pages of text plus two for references
+  and an optional ethics statement. Nominate a qualified coauthor as reviewer
+  if available. The call requires relevant expertise and at least three papers
+  in leading AI venues for that role. Check the previous 12 months for covered
+  resubmissions and plan for in-person presentation.
+  Its 16 July final notification overlaps ICSE review. Do not submit the same
+  study to both.
+- **[CSCW](https://cscw.acm.org/rolling.html).** Choose this path if the work
+  explains human supervision or a substantial mechanism in collaborative systems.
+  The [track criteria](https://cscw.acm.org/2026/tracks.html) set a high bar
+  for a purely technical evaluation. A conference invitation depends on
+  acceptance before the program is fixed. No program-lock date was found.
+
+### Integrity checks before release
+
+1. A later paper should cite the poster, identify overlap and add a distinct
+   contribution with independent evidence. Check the receiving venue's rules
+   and ask its chairs about ambiguities before submission. CHI's reuse policy
+   alone cannot guarantee eligibility. Keep concurrent reviews separate.
+2. Remove identifying links, filenames, embedded metadata and deployment URLs
+   from blinded material. Never submit private conversations, unreviewed code
+   or screenshots without release authorization. Keep the mapping private.
+3. Obtain the institution's determination before studying supervisors or
+   collecting identifiable human data. Clarify the status of any recruited
+   annotators, consent, compensation, retention and withdrawal before recruitment.
+   The [CHI call](https://chi2027.acm.org/authors/posters/) requests a reviewer
+   note for human research. [ICSE](https://conf.researchr.org/track/icse-2028/icse-2028-papers)
+   requires declaring compliance with ACM human-research policy.
+4. Only human contributors qualify as authors. They must check every citation
+   and claim. Distinguish generated
+   research data from AI assistance in coding, analysis and writing. ICSE
+   explicitly requests acknowledgement of generated text and attribution in
+   affected sections. CHI points to [ACM publication policies](https://chi2027.acm.org/acm-publication-policies/).
+   The ACM central authorship and human-research pages could not be retrieved
+   directly in this check. Recheck the current policy texts with the authors
+   and institution before submitting.
 
 ## Earlier routes and dates for the supplier work
 
