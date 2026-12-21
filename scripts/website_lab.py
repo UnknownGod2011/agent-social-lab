@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from engine.webstudy import CAPS, SPEC, STARTER, digest, encode, run_team, schedule
+from engine.webstudy import CAPS, CONTRACTS, SPEC, STARTER, digest, encode, run_team, schedule
 
 FIXTURES = ROOT / "tests/website"
 STAMP = "2000-01-01T00:00:00+00:00"
@@ -61,6 +61,8 @@ def prepare(out: Path, seed: int, *, rehearse: bool = False, pilot: bool = False
                     kind="scripted-development" if rehearse else "empty-workspaces",
                     partition="pilot-draft" if pilot else "development", seed=seed, caps=CAPS,
                     model_calls=0, cells=cells)
+    if pilot:
+        manifest["contracts_sha256"] = digest(CONTRACTS)
     (records / "plan.json").write_text(encode(manifest) + "\n", encoding="utf-8")
     for cell in cells:
         folder = out / cell["slot"]

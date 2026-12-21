@@ -54,6 +54,21 @@ frame.onload = async () => {
       await click('[aria-label="Information access"] button:last-child');
       check(visible() === "4" && doc.querySelectorAll(".ws-card").length === 4, "Shared visibility");
       const select = one(".ws-brief select");
+      select.value = "1";
+      select.dispatchEvent(new Event("change", {bubbles:true}));
+      await tick();
+      await click('[aria-label="Stage"] button:nth-child(2)');
+      check(one(".ws-card").innerText.includes("#am") && !one(".ws").innerText.includes("button.move"),
+            "Transfer contract disclosed too early");
+      await click(".ws-post");
+      await click('[aria-label="Information access"] button:first-child');
+      await click(".ws-roles button:first-child");
+      check(one(".ws-card").innerText.includes("#status") && !one(".ws").innerText.includes("button.move"),
+            "Transfer design card leaked another role's selectors");
+      await click(".ws-roles button:nth-child(2)");
+      check(one(".ws-card").innerText.includes("button.move") && !one(".ws").innerText.includes("#status"),
+            "Transfer frontend card leaked status instructions");
+      await click('[aria-label="Information access"] button:last-child');
       select.value = "3";
       select.dispatchEvent(new Event("change", {bubbles:true}));
       await tick();

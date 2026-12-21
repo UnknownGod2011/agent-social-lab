@@ -1,5 +1,6 @@
 import { useState } from "react";
 import spec from "../../research/protocol/website-v1.json";
+import transfer from "../../research/protocol/transfer-v1.json";
 import Creature from "./Creature";
 import Icon from "./Icon";
 import WorkshopHistory from "./WorkshopHistory";
@@ -19,7 +20,11 @@ export default function WebsiteStudy() {
   const selected = departments[department];
   const person = roles[role];
   const task = briefs[project];
-  const cards = roles.map(r => task.change[r.id as keyof typeof task.change]);
+  const contract = task.id === "transfer" ? transfer : undefined;
+  const cards = roles.map(r => {
+    const who = r.id as keyof typeof task.change;
+    return [task.change[who], contract?.change[who]].filter(Boolean).join(" ");
+  });
   const key = [selected.id, task.id, split].join("/");
   const shared = boards[key] ?? [];
   const toggle = (i: number) => update(prev => ({
@@ -100,6 +105,7 @@ export default function WebsiteStudy() {
           {phase === 1 ? <div className="ws-card">
             <span className="ws-tag">Common brief · All four roles</span>
             <p>{task.brief}</p>
+            {contract && <p>{contract.initial}</p>}
             <small>Save the first build after eight work turns. The new request is still hidden.</small>
           </div> : <div className="ws-cards">
             {(split ? [role] : [0, 1, 2, 3]).map(i => <div className="ws-card" key={i}>

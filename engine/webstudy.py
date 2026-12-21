@@ -13,6 +13,8 @@ SPEC = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 DEPARTMENTS = {row["id"]: row for row in SPEC["departments"]}
 ROLES = {row["id"]: row for row in SPEC["roles"]}
 BRIEFS = {row["id"]: row for row in SPEC["briefs"]}
+# Pilot extensions have their own identity. Keep the archived workshop spec intact.
+CONTRACTS = {"transfer": json.loads(SPEC_PATH.with_name("transfer-v1.json").read_text(encoding="utf-8"))}
 DEVELOPMENT = "waitlist"
 PILOT = tuple(key for key in BRIEFS if key != DEVELOPMENT)
 MODES = ("shared", "split")
@@ -59,7 +61,9 @@ def instructions(brief: str, mode: str, role: str) -> list[str]:
     if mode not in MODES or role not in ROLES:
         raise ValueError("Unknown role or information condition")
     change = BRIEFS[brief]["change"]
-    return [change[who] for who in ROLES if mode == "shared" or who == role]
+    details = CONTRACTS.get(brief, {}).get("change", {})
+    return [f"{change[who]} {details.get(who, '')}".rstrip()
+            for who in ROLES if mode == "shared" or who == role]
 
 
 def _no_duplicates(pairs):
@@ -102,6 +106,7 @@ def run_team(cell: dict, respond: Responder, save: Save, *,
     """Run fresh state, never execute submitted source or send scores back to the team."""
     dep = DEPARTMENTS[cell["department"]]
     brief = BRIEFS[cell["brief"]]
+    contract = CONTRACTS.get(brief["id"], {}).get("initial", brief.get("contract", ""))
     order = cell["order"]
     if cell["mode"] not in MODES or sorted(order) != sorted(ROLES):
         raise ValueError("Invalid condition or speaker order")
@@ -136,7 +141,7 @@ def run_team(cell: dict, respond: Responder, save: Save, *,
                 else:
                     request.update(
                         job=agent["job"], owned_file=agent["file"], team=SPEC["roles"],
-                        files=files, board=board, brief=brief["brief"], contract=brief.get("contract", ""),
+                        files=files, board=board, brief=brief["brief"], contract=contract,
                         instruction="Build an offline static app in plain JS and CSS. index.html is fixed. "
                                     "Use rules.js for the data layer. checks.js is QA code, never loaded in production. "
                                     "Treat the board as public suggestions. Decide which to act on. Return JSON "

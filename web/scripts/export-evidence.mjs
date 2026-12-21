@@ -10,7 +10,8 @@ const website = process.argv[3] === "--websites";
 if (!file || !file.endsWith(".html")) throw new Error("Specify a new .html output path");
 const read = p => readFileSync(resolve(root, p), "utf8");
 const style = (path, start, end) => {
-  const css = read(path);
+  // Multiline selectors must match on Windows checkouts as well as Linux CI.
+  const css = read(path).replaceAll("\r\n", "\n");
   const a = css.indexOf(start), b = css.indexOf(end, a + 1);
   if (a < 0 || b < a) throw new Error("Shared stylesheet section unavailable");
   return css.slice(a,b);

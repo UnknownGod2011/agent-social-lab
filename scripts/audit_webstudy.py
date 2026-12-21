@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from engine.webstudy import CAPS, ROLES, SPEC, STARTER, digest, run_team, schedule
+from engine.webstudy import CAPS, CONTRACTS, ROLES, SPEC, STARTER, digest, run_team, schedule
 from scripts.website_lab import fixture, git
 
 
@@ -25,6 +25,8 @@ def audit(folder: Path) -> dict:
     plan = json.loads((store / "plan.json").read_text(encoding="utf-8"))
     require(manifest["partition"] in {"development", "pilot-draft"}, "Unknown partition")
     development = manifest["partition"] == "development"
+    if not development:
+        require(manifest.get("contracts_sha256") == digest(CONTRACTS), "Pilot contract drift")
     rehearsal = manifest["kind"] == "scripted-development"
     require(manifest["kind"] == "empty-workspaces" or (development and rehearsal),
             "Only empty or scripted development runs are supported")

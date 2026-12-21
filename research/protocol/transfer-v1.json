@@ -1,0 +1,10 @@
+{
+  "version": "transfer.1-dev",
+  "initial": "Use visible #am and #pm sections, each with input.name, button.book and ul.roster. Each direct li contains one span.guest with the exact name and button.cancel. Bookings are per session. Show updates immediately. Start empty in fresh browser storage.",
+  "change": {
+    "design": "In each session show the remaining count as a decimal integer in .seats. After an attempt show a visible explanation in #status starting with Moved or Rejected as appropriate.",
+    "frontend": "Use button.move in each roster item.",
+    "backend": "",
+    "qa": ""
+  }
+}
