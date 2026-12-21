@@ -34,7 +34,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": null,
+  "active_pr": 9,
   "tracking_issue": 1,
   "lease": null,
   "credentials_status": "session_only",
@@ -470,7 +470,7 @@ and records returned versions. Do not resume old registered blocks under new cod
 
 ## Historical supplier architecture and remaining limitations
 
-Baseline is a Python FastAPI API (`api/`), domain and scheduler (`engine/`), REST
+The project includes a FastAPI server (`lab_api/`), domain and scheduler (`engine/`), REST
 adapters (`providers/`), SQLite event ledger (`storage/`), React/TypeScript/Vite
 frontend (`web/`) and scripts/tests. It has **three arms** and
 `supplier_selection_v1`, not the proposed five-arm allocation study. A standalone

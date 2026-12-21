@@ -108,6 +108,8 @@ The creatures blink and breathe between actions. Location changes, work activity
 
 For manual setup on another platform, create a Python 3.11+ virtual environment, install `requirements.txt`, run `npm --prefix web install` and `npm --prefix web run build`, then start `python -m uvicorn lab_api.main:app --host 127.0.0.1 --port 8000` from the repository root. Python needs IANA timezone data, supplied by the `tzdata` dependency.
 
+For older registered studies, resume from the original checkout. Moving the private server changes the implementation hash. The local HTTP routes still start with `/api/`.
+
 ## Observation deck
 
 Use the sidebar to open Lab, Compare, History or Studies. Lab shares a replay cursor between the full-frame floor plan, orbitable 3D room, crew inspector, time series, transcripts and event notebook. Drag a character to give it a short walk. It returns to its recorded station. History can clear and restore the visible list per browser. Private researchers can create a fresh run from an earlier configuration. [Renderer architecture and verification](docs/OBSERVATION_DECK.md).
@@ -191,7 +193,7 @@ For frontend development, start the backend on port 8000, then run `npm --prefix
 | Types, rules, event reducer, scheduler, metrics, probe extension | `engine/` |
 | Offline policy and live HTTP adapters | `providers/` |
 | SQLite events, snapshots, messages, run settings | `storage/` |
-| FastAPI controls, SSE, queries, exports | `api/` |
+| FastAPI controls, SSE, queries, exports | `lab_api/` |
 | React console and original SVG office | `web/` |
 | Automated checks | `tests/` |
 | Authoritative task state and acceptance gates | [GOAL.md](GOAL.md) |
