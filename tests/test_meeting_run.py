@@ -145,8 +145,24 @@ def test_exact_common_checkpoint_only(tmp_path):
     assert len(bodies) == 32
 
 
+def test_verify_independent_grade():
+    import hashlib
+    from scripts.meeting_blind import verify_grade
+    files = {k: "☃" for k in ("index.html", "app.js", "rules.js", "style.css")}
+    raw = json.dumps(list(files.items()), separators=(",", ":"), ensure_ascii=False).encode()
+    original = {k: {"passed": True} for k in ("reservation", "cancellation", "capacity")}
+    added = {k: {"passed": k != "empty"} for k in ("queue", "promotion", "refresh", "duplicates", "empty")}
+    row = dict(digest=hashlib.sha256(raw).hexdigest(), results=dict(original=original, added=added), score=80)
+    verify_grade(row, "change", files)
+    with pytest.raises(ValueError, match="Wrong build"):
+        verify_grade(row, "change", {**files, "rules.js": ""})
+    with pytest.raises(ValueError, match="disagree"):
+        verify_grade({**row, "score": 100}, "change", files)
+
+
 def test_blinding_and_lock(tmp_path):
     from scripts.meeting_blind import prepare, lock, reveal
+    from scripts.meeting_analysis import measure, analyze
     root = tmp_path / "private"
     execute(root, seed=1512, start=1, limit=10_000_000, send=marker, clock=Clock())
     target = prepare(root)
@@ -167,5 +183,21 @@ def test_blinding_and_lock(tmp_path):
     with pytest.raises(ValueError, match="changed after lock"):
         reveal(root)
     report.write_text("fixture")
+    keymap = tmp_path / "private-keymap.json"
+    before = keymap.read_bytes()
+    keymap.write_bytes(before + b" ")
+    with pytest.raises(ValueError, match="mapping changed"):
+        reveal(root)
+    keymap.write_bytes(before)
     reveal(root)
     assert len(list(root.glob("*/grade.json"))) == 4
+    with pytest.raises(ValueError, match="Live plans"):
+        analyze(root)
+    for cell in cells(1512):
+        path = root / cell["slot"] / "events.jsonl"
+        rows = [json.loads(x) for x in path.read_bytes().splitlines()]
+        result = measure(rows, cell["department"], {})
+        assert not result["mismatches"]
+        assert result["phases"]["build"]["valid"] == 8
+        assert result["phases"]["change"]["validation"] == {"accepted": 6, "length": 2}
+        assert result["metering"]["tokens"] == (240 if cell["department"] == "A" else 360)

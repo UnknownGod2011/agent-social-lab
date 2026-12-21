@@ -5,9 +5,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { closeSync, existsSync, lstatSync, openSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
-import { capture, grade, seal } from "./grader/browser.mjs";
+import { capture, grade, regressions, seal } from "./grader/browser.mjs";
 import { starter, workshopFiles } from "./grader/controls.mjs";
 import { transport } from "./grader/disposable.mjs";
+import { explore } from "./grader/extra.mjs";
 import { workshop } from "./grader/workshop.mjs";
 
 const pack = files => seal(randomBytes(8).toString("hex"), files, starter);
@@ -111,36 +112,87 @@ async function verify() {
       } else {
         assert.ok(Object.values(original).every(row => row.passed));
         assert.equal(report.score, example === "change" ? 100 : null);
-        const png = await capture(browser, build);
-        assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+        for (const desktop of [true, false]) {
+          const png = await capture(browser, build, desktop);
+          assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+          assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], desktop ? [1200, 800] : [390, 844]);
+        }
+      }
+      if (["build", "change", "reset", "backward"].includes(example)) {
+        const extra = await explore(browser, build, example === "build" ? undefined : pack(workshopFiles.build));
+        assert.ok(Object.values(extra).every(row => !row.outage), JSON.stringify(extra));
+        assert.equal(extra.mobile.overflowPx, 0);
+        assert.equal(extra.desktop.labelMarkup, true);
+        assert.equal(extra.keyboard.passed, true);
+        assert.equal(extra.blankFeedback.alertOrStatus, "Unable to reserve this name.");
+        if (example === "change") {
+          assert.ok(extra.upgrade.passed && extra.cancelPromoted.passed && extra.rebook.passed);
+        } else if (example === "reset") {
+          assert.equal(extra.upgrade.passed, false);
+          assert.equal(extra.rebook.passed, false);
+        } else if (example === "backward") {
+          assert.equal(extra.cancelPromoted.passed, null);
+          assert.ok(extra.cancelPromoted.blocked && extra.rebook.blocked);
+        }
       }
       console.log(example, "PASS", build.digest);
     });
   }
+  const broken = pack({
+    ...workshopFiles.build,
+    "style.css": "body { min-width: 680px }",
+    "app.js": workshopFiles.build["app.js"].replace('for="name"', "").replace('id="name"', 'id="name" tabindex="-1"'),
+  });
+  const pictures = [];
+  const report = await evaluate(broken, undefined, (desktop, image) => {
+    pictures.push([desktop, image.readUInt32BE(16), image.readUInt32BE(20)]);
+  });
+  assert.ifError(report.outage || report.exploratory_outage || report.screenshot_error);
+  assert.deepEqual(pictures, [[true, 1200, 800], [false, 390, 844]]);
+  assert.ok(Object.values(report.results.original).every(row => row.passed));
+  const extra = report.exploratory;
+  assert.ok(extra.mobile.overflowPx > 0);
+  assert.equal(extra.desktop.overflowPx, 0);
+  assert.equal(extra.mobile.labelMarkup, false);
+  assert.equal(extra.keyboard.passed, false);
+  assert.equal(extra.keyboard.cause, "#name unreachable in 20 Tabs");
+  console.log("Mobile overflow, missing label and keyboard access defects detected");
 }
 
-async function evaluate(rows, phase, path) {
-  let build;
+function snapshot(rows, phase) {
+  const matches = rows.filter(row => row.kind === "snapshot" && row.phase === phase);
+  if (matches.length !== 1) throw Error("Absent or ambiguous snapshot");
+  const { "checks.js": qa, ...files } = matches[0].files;
+  if (typeof qa !== "string") throw Error("Incomplete source set");
+  return pack(files);
+}
+
+async function evaluate(build, previous, save) {
+  let result;
   try {
-    const matches = rows.filter(row => row.kind === "snapshot" && row.phase === phase);
-    if (matches.length !== 1) throw Error("Absent or ambiguous snapshot");
-    const { "checks.js": qa, ...files } = matches[0].files;
-    if (typeof qa !== "string") throw Error("Incomplete source set");
-    build = pack(files);
-    return await inGuest(async browser => {
-      const suite = phase === "build" ? { original: workshop.original } : workshop;
-      const result = await grade(browser, build, suite);
-      if (!result.outage) try {
-        const image = await capture(browser, build);
-        writeFileSync(path, image, { flag: "wx", mode: 0o600 });
-      } catch {
-        result.screenshot_error = "Capture failed";
-      }
-      return result;
+    await inGuest(async browser => {
+      const suite = previous === undefined ? { original: workshop.original } : workshop;
+      result = await grade(browser, build, suite);
     });
   } catch (error) {
-    return { id: build?.id, digest: build?.digest, score: null, outage: String(error).slice(0, 300) };
+    return { id: build.id, digest: build.digest, ...result, score: null, outage: String(error).slice(0, 300) };
   }
+  // A failure during evidence capture or an extra probe cannot invalidate an independent score.
+  try {
+    result.exploratory = await inGuest(async browser => {
+      for (const desktop of [true, false]) {
+        try {
+          save(desktop, await capture(browser, build, desktop));
+        } catch {
+          (result.screenshot_error ??= []).push(desktop ? "desktop" : "mobile");
+        }
+      }
+      return explore(browser, build, previous);
+    });
+  } catch (error) {
+    result.exploratory_outage = String(error).slice(0, 300);
+  }
+  return result;
 }
 
 async function record(folder) {
@@ -148,7 +200,8 @@ async function record(folder) {
   if (!lstatSync(folder).isDirectory() || !lstatSync(input).isFile() || lstatSync(input).size > 64000000)
     throw Error("Expected a private slot and bounded regular event file");
   const phases = ["build", "change"];
-  if (phases.some(p => existsSync(join(folder, p + ".png")))) throw Error("Screenshots already exist");
+  if (phases.some(p => [".png", "-mobile.png"].some(s => existsSync(join(folder, p + s)))))
+    throw Error("Screenshots already exist");
   const fd = openSync(join(folder, "grade.json"), "wx", 0o600);
   try {
     let rows;
@@ -158,11 +211,27 @@ async function record(folder) {
       rows = null;
     }
     const result = {};
+    let initial = null;
     for (const phase of phases) {
-      result[phase] = rows ? await evaluate(rows, phase, join(folder, phase + ".png"))
-        : { score: null, outage: "Unreadable event log" };
-      if (result[phase].outage || result[phase].screenshot_error) process.exitCode = 1;
+      const started = new Date();
+      try {
+        if (!rows) throw Error("Unreadable event log");
+        const build = snapshot(rows, phase);
+        if (phase === "build") initial = build;
+        result[phase] = await evaluate(build, phase === "build" ? undefined : initial, (desktop, image) => {
+          const file = join(folder, phase + (desktop ? ".png" : "-mobile.png"));
+          writeFileSync(file, image, { flag: "wx", mode: 0o600 });
+        });
+      } catch (error) {
+        result[phase] = { score: null, outage: String(error).slice(0, 300) };
+      }
+      const row = result[phase];
+      row.started_utc = started.toISOString();
+      row.elapsed_ms = Date.now() - started;
+      if (row.outage || row.screenshot_error || row.exploratory_outage || Object.values(row.exploratory).some(e => e.outage))
+        process.exitCode = 1;
     }
+    result.change.regressions = regressions(result.build, result.change);
     writeFileSync(fd, JSON.stringify(result, null, 2) + "\n");
   } finally {
     closeSync(fd);
