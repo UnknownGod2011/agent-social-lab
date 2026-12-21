@@ -54,6 +54,20 @@ block, pair an ordinary default with a different plausible client policy across
 briefs to estimate how often the implementation could be guessed. Review
 adjacent studies and licenses again before claiming novelty or reusing material.
 
+### When a change arrives and when a hold expires · checked 21 December 2026
+
+| Primary method | Relevance and boundary |
+| --- | --- |
+| [Yikai Zhang et al., TimeArena, ACL 2024, §§3.2–3.3](https://aclanthology.org/2024.acl-long.215.pdf) | Actions occupy objects until their simulated duration elapses. This is a text-based multitasking environment. For booking software, track each guest and the available seats after each tick. Two holds with different start times can expire together incorrectly even when the final count is right. Our three-minute rule comes from our own brief. |
+| [Shiqi Zhang et al., DynaRev v1, 29 October 2026, §§3.2 and 7.3, Fig. 6](https://arxiv.org/html/2610.40133v1) | In web navigation a task milestone can occur at different fractions of the action sequence. A fixed turn count in our coding study equalizes the allocated work before the change while allowing different first-build readiness. Releasing the change only on a working build could select teams based on behavior already affected by preparation. |
+
+Prior work covers both temporal constraints and changing goals. The proposed
+contribution concerns conversational style and the distribution of late
+instructions across code owners. A timing rule given directly to its implementer
+provides little evidence about communication. Before using held-out tasks,
+record who knows each policy, who can implement it and what plausible default a
+solver could infer without an exchange. Neither paper establishes a style effect.
+
 ## Earlier evidence and decision tasks
 
 **Verified:** 2026-12-08. **Task:** BTT-002, partial. **Research base:**

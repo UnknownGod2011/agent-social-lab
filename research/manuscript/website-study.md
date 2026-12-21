@@ -73,6 +73,14 @@ independently initialized builds. We shuffle run positions within a brief, rotat
 the first speaker across briefs and record the order. Scheduling seeds do not
 guarantee deterministic model output.
 
+The change arrives halfway through the allocated turns. Teams can have different
+amounts of working software at that point. [DynaRev, §§3.2 and 7.3](https://arxiv.org/html/2610.40133v1)
+illustrates why action count and task progress can diverge in web navigation.
+Waiting for a working first build would give struggling teams additional turns
+or exclude them. Instead, report the initial workflow scores for every cell
+alongside final scores. Preparation precedes those scores, so conditioning the
+primary contrast on first-build success could distort it.
+
 The public development case is a one-seat workshop with a waitlist added at the
 midpoint. The pilot uses six separate briefs in booking, shopping and task management.
 The full study will require held-out tasks. In these, some client policies should
@@ -157,6 +165,23 @@ move. We report seat reuse as a separate integration check. A regression
 requires a previously passing original workflow to fail when repeated.
 This distinction follows [EvoWeb, Appendix D.1](https://arxiv.org/pdf/2610.16402v1).
 
+### What a correct deadline tells us
+
+Our [timed booking check](../validation/holds-2026-12-21.md) starts two holds
+one minute apart. At minute three, only the first should expire. By minute four
+both seats should be available. A shared timer can return the right final count
+while depriving the second guest of a minute. We inspect the named guests and
+the free-seat count at each step, counting the entire sequence as one workflow.
+Resource occupancy over simulated time also appears in
+[TimeArena, §3.2](https://aclanthology.org/2024.acl-long.215.pdf).
+
+In the split version, the data developer knows the duration directly. A correct
+deadline can therefore arise without a handoff. QA receives the requirement
+to reject late confirmation, but a developer might infer that rule from expiry.
+For each rule the proposed audit distinguishes direct access, observed transfer
+through messages or code, and success without a visible transfer. The last
+category leaves the mechanism unresolved.
+
 ## 5. Limitations and review
 
 This is a short, scheduled exchange among prompted agents. Topic freedom does
@@ -179,9 +204,13 @@ amendment to B. The earlier supplier manuscript is a separate investigation.
 | --- | --- |
 | The scripted workshop replays reproducibly | [Seed 1512 archive and audit](../validation/website-2026-12-21.md). The archive contains no provider responses. |
 | Specific implementation mistakes are observable | [Paired browser controls and commands](../validation/transfer-2026-12-21.md). The examples are public development fixtures. |
+| Matching the final seat count can hide premature release | [Staggered hold and single-timer control](../validation/holds-2026-12-21.md). This demonstrates a grading failure mode in authored software. |
 | A style effect, an office-chat benefit or improved human supervision | Open questions. None has a measured estimate here. |
 
 On 21 December, Codex helped author the transfer fixtures, evaluator, adversarial
 test cases, literature comparison and this methods text. An additional coding
 agent checked the implementation. The authors still need to review the claims,
 disclosures, proposed scoring boundaries and study design.
+
+On 21 December, Codex also helped build and review the timed-hold controls,
+check the temporal-task literature and draft the timing limitations above.
