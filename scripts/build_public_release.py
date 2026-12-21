@@ -77,7 +77,7 @@ def main():
         [sys.executable, "scripts/validate_goal.py"],
         [sys.executable, "-m", "pytest", "-q"],
         ["node", "--test", "web/tests/framing.test.mjs"],
-        ["npm", "--prefix", "web", "run", "build", "--", "--mode", "public"],
+        [shutil.which("npm") or "npm", "--prefix", "web", "run", "build", "--", "--mode", "public"],
     ]
     for command in commands:
         subprocess.run(command, cwd=ROOT, env=env, check=True)
@@ -91,6 +91,7 @@ def main():
     # Hosted Linux CI supplies Chrome. Local release builds need no browser.
     if env.get("GITHUB_ACTIONS") == "true" and env.get("RUNNER_OS") == "Linux":
         subprocess.run([sys.executable, "scripts/check_board_ui.py"], cwd=ROOT, env=env, check=True)
+        subprocess.run(["node", "web/scripts/check-sites.mjs"], cwd=ROOT, env=env, check=True, timeout=360)
     # The output directory is generated only; clean it so obsolete functions cannot survive.
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
