@@ -38,14 +38,14 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "tracking_issue": 1,
   "lease": {
     "run_id": "meeting-55f81702d9",
-    "acquired_at": "2026-12-21T08:57:22+00:00",
-    "expires_at": "2026-12-21T09:57:22+00:00"
+    "acquired_at": "2026-12-21T09:33:35+00:00",
+    "expires_at": "2026-12-21T10:33:35+00:00"
   },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-022",
-  "next_action": "BTT-022: preserve the one existing workshop and all rejected submissions. Complete the one-use assessment and local meeting materials under PR #12. Do not start another experiment. Keep all results local and other benchmarks paused.",
+  "next_action": "BTT-022: no further inference. Keep all original records local. Finish masked review, reconcile the offline evidence package and validate private playback. Retain failures and keep benchmark extensions paused.",
   "priority_order": [
     "BTT-001",
     "BTT-000",

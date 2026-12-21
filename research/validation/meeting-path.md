@@ -132,7 +132,7 @@ inert text. Never open an untrusted website directly from its source folder.
 
 ## Verification on Windows
 
-At the 21 December checkpoint, the working tree passed 373 Python tests
+At the 21 December checkpoint, revision 6f56491 passed 379 Python tests
 with the existing Starlette test-client deprecation warning. The framing
 test, TypeScript and production Vite build passed with the chunk-size
 advisory. The dedicated WSL check passed eight authored cases. These included
@@ -157,3 +157,10 @@ and assessment seals. Each revealed grade and capture must match the assigned
 sealed packet byte for byte, including missing files. A substituted copy blocks
 export. An unfinished live history without assessments is labeled unverified.
 Offline fixtures cannot certify a live assessment.
+
+An independent reviewer reproduced a stale-grade display using authored
+records. After the fix the reviewer checked an 88-opportunity authored
+fixture, including substitutions, missing images and altered messages.
+The focused new checks passed, as did the [full verification workflow](https://github.com/UnknownGod2011/agent-social-lab/actions/runs/50767402813).
+The matching static preview validated 522 files. These counts describe
+engineering checks only. Private participant outputs are excluded from Git.
