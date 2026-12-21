@@ -143,3 +143,29 @@ def test_exact_common_checkpoint_only(tmp_path):
     with pytest.raises(ValueError, match="completed"):
         continue_midpoint(root, send, expected_hashes=hashes, clock=Clock())
     assert len(bodies) == 32
+
+
+def test_blinding_and_lock(tmp_path):
+    from scripts.meeting_blind import prepare, lock, reveal
+    root = tmp_path / "private"
+    execute(root, seed=1512, start=1, limit=10_000_000, send=marker, clock=Clock())
+    target = prepare(root)
+    assert len(list(target.iterdir())) == 4
+    for packet in target.iterdir():
+        assert len(packet.name) == 16
+        lines = (packet / "events.jsonl").read_bytes().splitlines()
+        assert all(set(json.loads(line)) == {"phase", "kind", "files"} for line in lines)
+        assert len(lines) == 2
+        (packet / "grade.json").write_text(json.dumps({phase: {"outage": "fixture"}
+                                                       for phase in ("build", "change")}))
+    with pytest.raises(FileNotFoundError):
+        reveal(root)
+    report = target / "review.md"
+    report.write_text("fixture")
+    lock(root)
+    report.write_text("modified")
+    with pytest.raises(ValueError, match="changed after lock"):
+        reveal(root)
+    report.write_text("fixture")
+    reveal(root)
+    assert len(list(root.glob("*/grade.json"))) == 4
