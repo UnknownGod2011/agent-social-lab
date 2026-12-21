@@ -34,14 +34,18 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 9,
+  "active_pr": null,
   "tracking_issue": 1,
-  "lease": null,
+  "lease": {
+    "run_id": "transfer-b46fa3d676bb",
+    "acquired_at": "2026-12-21T05:21:58+00:00",
+    "expires_at": "2026-12-21T06:21:58+00:00"
+  },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-019",
-  "next_action": "Reconcile the static release PR, CI and deployment receipt. Verify zero functions before pointing the shared preview to a build. Continue BTT-019 with the offline reservation transfer contract, clean and broken apps, atomic move checks, split/shared equivalence and isolated browser grader. The workshop waitlist remains the first live calibration. No automated model calls.",
+  "next_action": "BTT-019: test the delayed transfer interface, sealed authored fixtures and independent browser workflows. Verify isolation before any untrusted execution. No live calls.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -78,17 +82,11 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "scope": "confirmatory-data-collection",
       "owner": "researchers",
       "detail": "Pilot, power, construct/ethics review and preregistration are still pending. The proposal is not a registered study."
-    },
-    {
-      "id": "vercel-connection",
-      "scope": "release-verification",
-      "owner": "release worker",
-      "detail": "Git connection verified on 21 December. Inspect the release PR for a matching deployment SHA, static assets, zero functions and a working public History link. Recheck on every release."
     }
   ],
   "last_checkpoint": {
     "date": "2026-12-21",
-    "summary": "PR #8 merged at 8b03d85. Main CI 50724597416 passed 310 tests plus browser checks. Vercel Git connection confirmed. Discovery of an extra Python function blocked promotion of the first build. BTT-021 moves the private package away from the reserved path, keeps local routes and adds a regression. Check PR receipts before assuming deployment. No live inference.",
+    "summary": "PR #9 merged at 942482c. Main CI 50727165349 passed 311 tests, five browser routes and 522 static files. PR #9 records zero functions and working History on production 4xmKY5egb4N4xJzdWFRtq1jqq9Ro. Shared alias still points there. Reproduced 48 focused tests and seed 1512 history bytes. No website model calls.",
     "evidence": [
       "docs/RELEASE_OPERATIONS.md",
       "tests/test_public_release.py",
@@ -286,7 +284,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-019": {
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [
         "BTT-018"
       ],
@@ -310,7 +308,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       ]
     },
     "BTT-021": {
-      "status": "review",
+      "status": "done",
       "depends_on": [
         "BTT-020"
       ],
