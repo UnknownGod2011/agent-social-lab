@@ -66,7 +66,7 @@ async function workflow(variant, test) {
     if (!state("Noor", ["Jules"])) return false;
   }
   find("#cancel").click();
-  return state("Jules", []);
+  return state("Jules", []) && visible(find("#empty")) && !!find("#empty").innerText.trim();
 }
 async function run() {
   const base = ["reservation", "cancellation", "capacity"];
@@ -77,10 +77,10 @@ async function run() {
     }
   }
   for (const [variant, test] of [["backward", "promotion"], ["forget", "refresh"],
-                                 ["case", "duplicates"], ["reset", "reservation"]]) {
+                                 ["case", "duplicates"], ["reset", "reservation"], ["empty", "promotion"]]) {
     if (await workflow(variant, test)) throw Error("Missed defect " + variant);
   }
-  report.textContent = "PASS 3 initial, 8 final, 4 defects caught";
+  report.textContent = "PASS 3 initial, 8 final, 5 defects caught";
 }
 run().catch(error => { report.textContent = "FAIL " + error.message; });
 </script>

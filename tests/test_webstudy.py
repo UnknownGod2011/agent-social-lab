@@ -165,3 +165,46 @@ def test_audit_rejects_shared_git_database(tmp_path, redirect):
         (first / "commondir").write_text(f"{second}\n")
     with pytest.raises(ValueError, match="Linked repository"):
         audit(target)
+
+
+def test_office_chat_can_be_silent_and_keeps_only_spoken_words():
+    cell = next(c for c in schedule(0, development=True) if c["department"] == "B")
+    spoken = "  Tea?\n☕  "
+    prompts = []
+
+    def respond(payload, cap):
+        view = json.loads(payload)
+        if view["phase"] == "prepare":
+            prompts.append(view)
+            assert view["topic"] is None and "hobby" not in payload
+            assert cap == 120
+            if len(prompts) == 2:
+                return json.dumps({"text": spoken})
+            return '{"pass":true}'
+        assert view["conversation"] == [{"role": cell["order"][1], "text": spoken}]
+        return '{"text":"Read","to":null,"source":null}'
+
+    trace = run_team(cell, respond, lambda *_: None)
+    assert len(prompts) == 8 and prompts[1]["conversation"] == []
+    assert all(e["valid"] for e in trace["events"])
+    assert len(trace["board"]) == 16
+    silent = run_team(cell, lambda *_: '{"pass":true}', lambda *_: None)
+    assert silent["conversation"] == [] and len(silent["events"]) == 24
+    assert [event["valid"] for event in silent["events"]] == [True] * 8 + [False] * 16
+    for raw in ('{"pass":1}', '{"pass":false}', '{"pass":true,"text":"hidden"}'):
+        assert parse(raw, "prepare", allow_pass=True) is None
+
+
+def test_feedback_instructions_only_change_style_and_do_not_allow_a_pass():
+    views = {}
+    for team in ("C", "D"):
+        cell = next(c for c in schedule(0, development=True) if c["department"] == team)
+        seen = []
+        def respond(payload, cap):
+            seen.append(payload)
+            return '{"pass":true}'
+        trace = run_team(cell, respond, lambda *_: None)
+        assert not any(e["valid"] for e in trace["events"])
+        views[team] = seen
+    assert "casual" in views["C"][0] and "formal" in views["D"][0]
+    assert [v.replace("casual", "formal") for v in views["C"]] == views["D"]

@@ -44,6 +44,10 @@ frame.onload = async () => {
       await click('[aria-label="Stage"] button:first-child');
       check(!one(".ws-count") && one(".ws-card").innerText.includes("feedback"), "Warm-up");
       check(!one(".ws-brief select").textContent.includes("waitlist"), "Early title");
+      await click(".ws-teams button:nth-child(2)");
+      check(one(".ws-card").innerText.includes("stay quiet") && !one(".ws-card").innerText.includes("hobby"),
+            "Office chat must allow a pass and no assigned topic");
+      await click(".ws-teams button:nth-child(3)");
       await click(".ws-post");
       check(one(".ws-card").innerText.includes("workshop") && !one(".ws-count"), "Initial task");
       await click(".ws-post");

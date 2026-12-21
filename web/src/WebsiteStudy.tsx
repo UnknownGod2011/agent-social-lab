@@ -46,7 +46,7 @@ export default function WebsiteStudy() {
       {departments.map((d, i) => <button key={d.id} aria-pressed={department === i}
         onClick={() => chooseDepartment(i)}>
         <span className="ws-letter">{d.id}</span>
-        <span><strong>{d.name}</strong><small>{d.style ? "8 warm-up turns" : "No warm-up"}</small></span>
+        <span><strong>{d.name}</strong><small>{!d.style ? "No warm-up" : d.topic ? "8 warm-up turns" : "8 optional turns"}</small></span>
       </button>)}
     </div>
     <div className="ws-intent">{selected.question}</div>
@@ -86,8 +86,9 @@ export default function WebsiteStudy() {
         </div>
         {phase === 0 ? <div className="ws-card">
           <span className="ws-tag">{selected.name}</span>
-          <p>{selected.topic || "Skip the warm-up and start with the same coding budget."}</p>
-          {selected.style && <small>Use a {selected.style} tone. Take two turns each before seeing the task.</small>}
+          <p>{!selected.style ? "Skip the warm-up and start with the same coding budget." :
+            selected.topic ?? "Choose a subject outside work, join the conversation or stay quiet."}</p>
+          {selected.style && <small>Use a {selected.style} tone. Each person gets two turns before seeing the brief.</small>}
         </div> : <>
           <div className="ws-duty"><code>{person.file}</code> {person.job}</div>
           {phase === 1 ? <div className="ws-card">
