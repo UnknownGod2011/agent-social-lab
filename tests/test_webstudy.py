@@ -208,3 +208,33 @@ def test_feedback_instructions_only_change_style_and_do_not_allow_a_pass():
         views[team] = seen
     assert "casual" in views["C"][0] and "formal" in views["D"][0]
     assert [v.replace("casual", "formal") for v in views["C"]] == views["D"]
+
+
+def test_history_is_reproducible_from_the_authored_rehearsal(tmp_path):
+    from pathlib import Path
+    from scripts.audit_webstudy import workshop_history
+    saved = Path(__file__).resolve().parents[1] / "research/validation/workshop-history.json"
+    archive = json.loads(saved.read_text(encoding="utf-8"))
+    prepare(tmp_path / "fresh", archive["seed"], rehearse=True)
+    assert workshop_history(tmp_path / "fresh") == archive
+    assert {(row["team"], row["mode"]) for row in archive["slots"]} == set(product("ABCD", MODES))
+    for row in archive["slots"]:
+        turns = archive["conversations"][row["conversation"]]
+        assert len(turns) == (16 if row["team"] == "A" else 24)
+        assert sum(bool(turn["edited"]) for turn in turns) > 0
+
+
+def test_history_preserves_spoken_text_without_publishing_raw_replies():
+    from scripts.audit_webstudy import public_turns
+    words = "  First\n <b>reply</b> → 我  "
+    cell = next(c for c in schedule(0, development=True) if c["department"] == "B")
+    replies = iter(['{"pass":true}', 'broken secret', json.dumps({"text": words})] + ['{"pass":true}'] * 5)
+    work = json.dumps({"text": words, "to": "qa", "source": "private content"})
+    trace = run_team(cell, lambda *_: next(replies, work), lambda *_: None)
+    shown = list(public_turns(trace["events"]))
+    assert [row["status"] for row in shown[:3]] == ["pass", "invalid", "posted"]
+    assert shown[0]["text"] is None and shown[1]["text"] is None
+    assert shown[2]["text"] == shown[8]["text"] == words
+    assert shown[8]["to"] == "qa"
+    assert shown[8]["edited"] == "style.css" and shown[12]["edited"] is None
+    assert all(x not in json.dumps(shown) for x in ("private content", "secret", "raw", "source"))

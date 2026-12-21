@@ -95,3 +95,18 @@
 @media (prefers-reduced-motion: reduce) {
   .ws * { animation: none !important; transition: none !important; }
 }
+
+.ws-actions, .ws-options { flex-wrap: wrap; }
+.ws-log .ws-card p { color: var(--muted-ink); font-size: 14px; }
+.ws-log .ws-switch { margin: 16px 0 0; }
+.ws-log .ws-options .ws-switch { width: min(100%, 175px); margin: 0; }
+.ws-log .ws-options { margin-bottom: 18px; }
+.ws-log aside h2 { margin-top: 9px; }
+.ws-log li p { white-space: pre-wrap; color: var(--ink); }
+.ws-log aside b, .ws-log a { color: var(--ws-tone); font-size: 13px; }
+.ws-log a { display: inline-flex; margin-top: 17px; text-underline-offset: 3px; }
+.ws-log .ws-reset { text-decoration: none; }
+.ws-log details { border-top: 1px solid var(--edge); margin-top: 19px; padding-top: 15px; }
+.ws-log summary { font-weight: 600; cursor: pointer; }
+.ws-log details p { margin-top: 8px; font-size: 13px; }
+.ws-log details code { display: block; font-size: 12px; }

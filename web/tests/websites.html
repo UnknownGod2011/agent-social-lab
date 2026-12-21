@@ -63,7 +63,28 @@ frame.onload = async () => {
         el.getBoundingClientRect().right > viewport + 0.5);
       check(doc.documentElement.scrollWidth <= viewport && !outside.length,
             name + " overflow " + doc.documentElement.scrollWidth + " " + outside.slice(0,3).map(n => n.getAttribute("class") || n.tagName));
+      await click(".ws-actions button:last-child");
+      const rows = () => doc.querySelectorAll('[aria-label="Public turns"] li');
+      check(one(".ws-log").innerText.includes("0 model calls") && rows().length === 8, "Missing project record");
+      check(rows()[0].innerText.includes("Scripted warm-up marker."), "Altered message");
+      const slot = () => one(".ws-log summary").textContent;
+      const first = slot();
+      await click('[aria-label="Recorded information access"] button:last-child');
+      check(first !== slot(), "Wrong history slot");
+      await click(".ws-teams button:first-child");
+      check(!rows().length && one(".ws-log").innerText.includes("immediately"), "Work-only team spoke");
+      await click('[aria-label="Recorded stage"] button:last-child');
+      check(rows().length === 8 && one(".ws-log").innerText.includes("8 / 8"), "Lost change or test log");
+      await click(".ws-log summary");
+      check(doc.documentElement.scrollWidth <= viewport, name + " project overflow");
+      await click(".ws-log header button");
+      check(visible() === "4" && one(".ws").innerText.includes("SAVE10"), "History changed the exercise");
       passed.push(name);
+    }
+    if (!portable) {
+      await click('.rail-nav button[title="Replay or manage saved runs"]');
+      await click(".history-page .record-card button");
+      check(one(".ws-log") && one(".ws-log").innerText.includes("Workshop waitlist"), "History link");
     }
     report.textContent = "PASS " + passed.join(" ");
   } catch (error) { report.textContent = "FAIL " + error.message; }
