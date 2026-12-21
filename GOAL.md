@@ -34,14 +34,18 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 10,
+  "active_pr": null,
   "tracking_issue": 1,
-  "lease": null,
+  "lease": {
+    "run_id": "holds-ed880c240847",
+    "acquired_at": "2026-12-21T07:46:36+00:00",
+    "expires_at": "2026-12-21T08:46:36+00:00"
+  },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-019",
-  "next_action": "Reconcile PR #10 and its deployment receipt. BTT-019 next: red tests for timed seat holds in all eight role-view cells, then authored controls for expiry at exactly three simulated minutes, refused late confirmation and survival of a confirmed booking. Keep generated apps and live calls disabled.",
+  "next_action": "BTT-019 timed seat holds. Test the delayed contract across all eight cells, independent expiry at three simulated minutes, refusal of late confirmation and retention of confirmed bookings. Authored software only. No live inference.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
@@ -88,7 +92,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   ],
   "last_checkpoint": {
     "date": "2026-12-21",
-    "summary": "PR #10, transfer slice of BTT-019. Independent review and Linux CI 50737108297 on 4fe9903 passed for authored controls. 316 Python tests, five browser routes and 522 static files. External grader caught 11 transfer defects and five workshop defects, including a 4/4 transfer app with broken cancellation. Seed 1512 archive verified. Zero live calls, USD 0. Five briefs and containment review remain. PR #9 closed BTT-021 on 942482c.",
+    "summary": "PR #10 merged at 34036ba. Main CI 50739349064 passed 316 tests and five browser routes. Production 6nHKNbQEzVdWetqn8qjP3hpCLdEg has 522 static files and no functions. Both branches and alias verified. Baseline 53 focused tests passed. Seed 1512 workshop history reproduced byte for byte. Five briefs and containment review remain. Zero website model calls.",
     "evidence": [
       "research/validation/transfer-2026-12-21.md",
       "research/manuscript/website-study.md",
