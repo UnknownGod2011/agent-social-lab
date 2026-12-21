@@ -14,4 +14,4 @@ if ($Install -or !(Test-Path 'web/dist/index.html')) {
     if ($LASTEXITCODE) { throw 'Frontend build failed' }
 }
 Write-Host "Beyond Task Talk Lab: http://127.0.0.1:$Port"
-& ./.venv/Scripts/python.exe -m uvicorn api.main:app --host 127.0.0.1 --port $Port
+& ./.venv/Scripts/python.exe -m uvicorn lab_api.main:app --host 127.0.0.1 --port $Port

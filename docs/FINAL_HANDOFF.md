@@ -100,7 +100,7 @@ The engine, not React, owns experimental truth. `RunConfig` validates configurat
 
 Providers only receive an authorized observation. They propose one JSON action; they cannot mark a milestone successful. Non-task prompts receive safe dialogue/history, without board state or work notes. Gemini credentials are read server-side. Every request failure has a sanitized classification, retry delay and usage certainty. Metrics use recorded evidence and consumed facts; prose sentiment has no authority.
 
-`api/main.py` exposes the controls and recorded data. React subscribes to SSE and refreshes state; the offices translate recorded locations and activity into animation. Compare uses backend-derived metrics and excludes incompatible configurations from a single aggregate. Never fix a UI discrepancy by fabricating a browser-only milestone or score.
+`lab_api/main.py` exposes the controls and recorded data. React subscribes to SSE and refreshes state; the offices translate recorded locations and activity into animation. Compare uses backend-derived metrics and excludes incompatible configurations from a single aggregate. Never fix a UI discrepancy by fabricating a browser-only milestone or score.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module inventory, API table, diagram, state/memory/data flow, scheduler semantics, extension recipes and test map. [EXPERIMENT_DESIGN.md](EXPERIMENT_DESIGN.md) defines controls, outcomes and replication limits. [RESEARCH_REFERENCES.md](RESEARCH_REFERENCES.md) links every inspected source and notes access limitations.
 

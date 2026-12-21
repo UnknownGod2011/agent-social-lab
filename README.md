@@ -76,7 +76,7 @@ python scripts/rehearse_board.py --index 3 --policy signed
 
 Open the [Vercel demo](https://beyond-task-talk-lab-preview.vercel.app) to watch a synthetic run, scrub the actual event ledger, inspect supplier scorecards, compare decisions, and download study data. Live runs and study registration use the private app described below. The [earlier study plan](docs/NEXT_STUDY.md) covers the historical transcript control.
 
-The new repository-root `vercel.json` prepares a tested, static-only GitHub build. It runs the backend tests, frontend test/build, generates explicitly mock replay data, checks for private material, and emits Vercel Build Output API assets. It publishes no research API or live database. See [release operations](docs/RELEASE_OPERATIONS.md) for setup, verification, and the connection status. The existing Vercel project integration has not yet been verified; committing this configuration alone does not prove deployment.
+The new repository-root `vercel.json` prepares a tested, static-only GitHub build. It runs the backend tests, frontend test/build, generates explicitly mock replay data, checks for private material, and emits Vercel Build Output API assets. It publishes no research API or live database. See [release operations](docs/RELEASE_OPERATIONS.md) for setup, verification, and the connection status. The lab is connected to GitHub. Verify the source revision, zero functions and the live preview after each release.
 
 With locked dependencies installed, build the candidate without deploying:
 
@@ -106,7 +106,7 @@ Mock mode works offline after dependency installation. SQLite stores the record 
 
 The creatures blink and breathe between actions. Location changes, work activity, speech, expressions and sleep follow recorded engine state. See the [desktop study registry](output/playwright/study-registry.png) and [mobile registry](output/playwright/study-mobile.png).
 
-For manual setup on another platform, create a Python 3.11+ virtual environment, install `requirements.txt`, run `npm --prefix web install` and `npm --prefix web run build`, then start `python -m uvicorn api.main:app --host 127.0.0.1 --port 8000` from the repository root. Python needs IANA timezone data, supplied by the `tzdata` dependency.
+For manual setup on another platform, create a Python 3.11+ virtual environment, install `requirements.txt`, run `npm --prefix web install` and `npm --prefix web run build`, then start `python -m uvicorn lab_api.main:app --host 127.0.0.1 --port 8000` from the repository root. Python needs IANA timezone data, supplied by the `tzdata` dependency.
 
 ## Observation deck
 

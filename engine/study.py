@@ -45,7 +45,7 @@ class Registration(BaseModel):
 def implementation():
     """Hash experiment code and inputs at server startup, independent of checkout location or CRLF."""
     root = Path(__file__).resolve().parents[1]
-    files = [p for folder in ("engine", "providers", "storage", "api") for p in (root / folder).iterdir()
+    files = [p for folder in ("engine", "providers", "storage", "lab_api") for p in (root / folder).iterdir()
              if p.suffix in {".py", ".json"}] + [root / "requirements.lock.txt"]
     hashes = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
               for p in sorted(files)}

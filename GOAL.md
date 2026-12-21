@@ -34,20 +34,21 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": 8,
+  "active_pr": null,
   "tracking_issue": 1,
   "lease": null,
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-019",
-  "next_action": "Verify PR #8 plus CI at its current head and reconcile after merge. For BTT-019, start offline with the transfer contract, working reference and faults for valid moves, duplicate names and a full destination. Verify shared/split equivalence, build the separate isolated grader and reuse it for the workshop first. Keep the workshop as the first live calibration. Never execute generated code in the same-origin reference harness or request live inference without authorization.",
+  "next_action": "Reconcile the static release PR, CI and deployment receipt. Verify zero functions before pointing the shared preview to a build. Continue BTT-019 with the offline reservation transfer contract, clean and broken apps, atomic move checks, split/shared equivalence and isolated browser grader. The workshop waitlist remains the first live calibration. No automated model calls.",
   "priority_order": [
     "BTT-001",
     "BTT-000",
     "BTT-003",
     "BTT-018",
     "BTT-020",
+    "BTT-021",
     "BTT-019",
     "BTT-002",
     "BTT-015",
@@ -80,19 +81,19 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
     },
     {
       "id": "vercel-connection",
-      "scope": "verified-automatic-public-deployment",
-      "owner": "repository owner",
-      "detail": "Repository root static build is prepared. Existing Vercel Git integration, project root/build overrides and promotion checks require signed-in project access, which the user deferred. Do not claim deployment without a matching receipt."
+      "scope": "release-verification",
+      "owner": "release worker",
+      "detail": "Git connection verified on 21 December. Inspect the release PR for a matching deployment SHA, static assets, zero functions and a working public History link. Recheck on every release."
     }
   ],
   "last_checkpoint": {
     "date": "2026-12-21",
-    "summary": "Reconciled PR #7 at e38d2f2. PR #8 implements optional office conversation in B, work-only board numbering, exact public turn projection, scripted workshop history, an additional empty-state fault control and the website paper draft. No live website runs or confirmed Vercel deployment. See the validation record and PR checks.",
+    "summary": "PR #8 merged at 8b03d85. Main CI 50724597416 passed 310 tests plus browser checks. Vercel Git connection confirmed. Discovery of an extra Python function blocked promotion of the first build. BTT-021 moves the private package away from the reserved path, keeps local routes and adds a regression. Check PR receipts before assuming deployment. No live inference.",
     "evidence": [
+      "docs/RELEASE_OPERATIONS.md",
+      "tests/test_public_release.py",
       "research/validation/website-2026-12-21.md",
-      "research/validation/workshop-history.json",
-      "research/manuscript/website-study.md",
-      "research/protocol/website-v1.md"
+      "research/manuscript/website-study.md"
     ]
   },
   "tasks": {
@@ -293,7 +294,7 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
       "evidence": []
     },
     "BTT-020": {
-      "status": "review",
+      "status": "done",
       "depends_on": [
         "BTT-018"
       ],
@@ -306,6 +307,19 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
         "research/validation/workshop-history.json",
         "research/manuscript/website-study.md",
         "research/validation/website-2026-12-21.md"
+      ]
+    },
+    "BTT-021": {
+      "status": "review",
+      "depends_on": [
+        "BTT-020"
+      ],
+      "acceptance": "Keep research controls outside Vercel function discovery. Verify local endpoints, the release gate, matching commit, static-only resources and live history before marking a deployment verified.",
+      "evidence": [
+        "lab_api/main.py",
+        "scripts/build_public_demo.py",
+        "tests/test_public_release.py",
+        "docs/RELEASE_OPERATIONS.md"
       ]
     }
   },
