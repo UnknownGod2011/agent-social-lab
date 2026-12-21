@@ -4,7 +4,7 @@
 research question, methods, analysis and evidence boundaries. Follow its
 [protocol](../protocol/website-v1.md) and [verification record](../validation/website-2026-12-21.md).
 The manuscript below belongs to the earlier supplier diagnostic. Preserve its
-claims and counts separately. No website-team model data have been collected.
+claims and counts separately. This public draft contains no website-team model observations.
 Codex assisted with the website protocol, code, automated verification, related
 work screening and plan text. Researchers retain responsibility for validation,
 authorship, disclosure and the decision to submit.

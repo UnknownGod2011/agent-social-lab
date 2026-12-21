@@ -115,3 +115,14 @@ def test_no_paths_from_plan(tmp_path):
     with pytest.raises(ValueError, match="Invalid slot"):
         generate(tmp_path)
     assert not (tmp_path / "report.html").exists()
+
+
+def test_invalid_source_is_visible_only_as_escaped_rejected_code(tmp_path):
+    team = session(tmp_path)
+    record(team, turn({"text": "not a public message", "to": None, "type": "edit",
+                       "source": "</code><script>unsafe()</script>"}, "build", valid=False))
+    report = generate(tmp_path).read_text(encoding="utf8")
+    assert "Extra type field" in report and "Rejected source · never applied" in report
+    assert "not a public message" not in report and "<script>" not in report
+    assert "0 valid · 1 invalid" in report and "Messages 1" not in report
+    assert 'class="cell invalid" title="QA · round 1 · invalid"' in report

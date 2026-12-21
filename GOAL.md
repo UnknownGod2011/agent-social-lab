@@ -34,18 +34,18 @@ and tested; `done` requires acceptance and landed code (or completed read-only a
   "automation_enabled": true,
   "automation_id": "Automation_d4d0b492bebc81918c7637152190a84e",
   "active_branch": "research/btt-work",
-  "active_pr": null,
+  "active_pr": 12,
   "tracking_issue": 1,
   "lease": {
     "run_id": "meeting-55f81702d9",
-    "acquired_at": "2026-12-21T08:14:21+00:00",
-    "expires_at": "2026-12-21T09:14:21+00:00"
+    "acquired_at": "2026-12-21T08:40:14+00:00",
+    "expires_at": "2026-12-21T09:40:14+00:00"
   },
   "credentials_status": "session_only",
   "automated_live_calls_enabled": false,
   "automated_live_budget_usd": 0,
   "next_task": "BTT-022",
-  "next_action": "BTT-022: PR #11 merged. Verify a separate workshop run path with an independent grader, no hidden retries, capped requests and private replay. Manual session approval is private and one-use only. Keep automated calls disabled and further benchmarks paused.",
+  "next_action": "BTT-022: keep the single authorized workshop private. Never dispatch a new run. Verify the recorded teams, blind website assessments, lock grades before joint analysis, and deliver a local replay with no public records. Automated calls remain disabled.",
   "priority_order": [
     "BTT-001",
     "BTT-000",

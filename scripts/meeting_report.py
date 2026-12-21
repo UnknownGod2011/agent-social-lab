@@ -32,6 +32,14 @@ code,.msg{display:block;white-space:pre-wrap;tab-size:2;unicode-bidi:plaintext}
 code{background:#142933;color:#edf6f2;padding:14px;border-radius:8px;font-size:13px;
 max-height:480px;overflow:auto}.msg{background:#e8f5f0;border-radius:2px 14px 14px;padding:12px;margin:8px 0}
 img{max-width:100%;max-height:550px;object-fit:contain}.warn{color:#98361c}
+.run{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.run h1{margin-right:auto}.grid article>strong{margin-top:10px}
+.track{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.track small{grid-column:span 4}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.cell{padding:6px 0;text-align:center;font-size:12px;border-radius:5px;background:#edf0f0;color:#627073}
+.edit{background:#11665b;color:white}.note{background:#c8e9e1;color:#10483e}
+.invalid{background:#ffe4d4;color:#923717}.key{display:flex;flex-wrap:wrap;gap:6px}
+.key span{padding:6px 10px}time{font-size:.85rem}progress{height:10px}
 .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 """
 
@@ -122,10 +130,53 @@ def checks(grade, phase, group):
     return (row.get("results") or {}).get(group) or {}
 
 
+def turn_chart(work):
+    """Two fixed rounds per phase. A rejected submission is distinct from no turn."""
+    body = '<div class="track">'
+    for phase, label in (("build", "Initial"), ("change", "Waitlist")):
+        body += f'<div class="slots"><small>{label}</small>'
+        rows = [row for row in work if row["phase"] == phase]
+        for index in range(8):
+            if index >= len(rows):
+                body += '<span class="cell" title="Unrecorded">·</span>'
+                continue
+            row = rows[index]
+            reply = parse(row.get("raw"), phase) if row.get("valid") else None
+            kind = "invalid" if not reply else "edit" if reply["source"] is not None else "note"
+            role = {"design": "UI", "frontend": "App", "backend": "Data", "qa": "QA"}.get(row.get("role"), "?")
+            body += f'<span class="cell {kind}" title="{role} · round {index//4 + 1} · {kind}">{role}</span>'
+        body += "</div>"
+    return body + "</div>"
+
+
+def rejection(row):
+    """Descriptive audit only, never feed the rejected submission back to the engine."""
+    try:
+        obj = json.loads(row.get("raw", ""))
+    except (ValueError, TypeError, RecursionError):
+        return "Incomplete or malformed JSON"
+    if not isinstance(obj, dict):
+        return "Expected an object"
+    reasons = []
+    if row.get("phase") != "prepare" and set(obj) != {"text", "source", "to"}:
+        reasons.append("Extra type field" if "type" in obj else "Unexpected or missing field")
+    if isinstance(obj.get("text"), str) and len(obj["text"]) > 480:
+        reasons.append("Note exceeds 480 characters")
+    reason = " · ".join(reasons) or "Schema, source or finish check failed"
+    source = obj.get("source")
+    if isinstance(source, str) and source and row.get("phase") != "prepare":
+        reason += f'<details><summary>Rejected source · never applied</summary><code>{h(source)}</code></details>'
+    return reason
+
+
 def card(dept, events, grade, live):
     content = f'<article><h2><a href="#{dept}">{dept} · {h(DEPARTMENTS[dept]["name"])}</a></h2>'
     work = [e for e in events if e["kind"] == "turn" and e.get("phase") in ("build", "change")]
     content += bar("Work turns", len(work), 16 if work else None)
+    content += turn_chart(work)
+    if work:
+        valid = sum(row.get("valid") is True for row in work)
+        content += f'<p>{valid} valid · {len(work)-valid} invalid or interrupted</p>'
     for label, phase, group in (("Initial", "build", "original"), ("Retested", "change", "original"),
                                 ("Waitlist", "change", "added")):
         rows = checks(grade, phase, group)
@@ -187,6 +238,7 @@ def timeline(events, dept):
                 item += " · Interrupted"
             elif not reply or role not in ROLES:
                 item += ' · <span class="warn">Invalid turn · unpublished</span>'
+                item += '<br>' + rejection(e)
             elif reply.get("pass"):
                 item += " · Private pass · unpublished"
             else:
@@ -236,12 +288,17 @@ def generate(root: Path) -> Path:
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-{style_hash}'; img-src data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Private workshop review</title><style>{CSS}</style></head><body id="top">
-<div class="label">Private · Beyond Task Talk · {label}</div><h1>Workshop booking</h1>
+<div class="label">Private · Beyond Task Talk · {label}</div>
+<div class="run"><h1>Workshop booking</h1><strong>Split requirements · A–D</strong></div>
+<p>One seat, four independent teams. Each developer receives one part of a waitlist request at minute 60.
+The second half closes at minute 120 or after the remaining eight opportunities are consumed.</p>
 <p>{h(plan.get("model"))} · Planned coding start {h(plan.get("start_utc"))} · CNY ceiling {money(plan.get("limit_micro_cny"))}</p>
 <strong>{summary(stats(combined, live))}</strong>
 <p>Only recorded replies contribute to estimated costs. Peak CNY per million tokens
 is 2 for new input, 0.04 for cached input and 8 for output. Reservations are separate.
 Actual billing may differ. A dash means unavailable.</p>
+<div class="key"><span class="cell edit">File submitted</span><span class="cell note">Note only</span>
+<span class="cell invalid">Rejected or interrupted</span><span class="cell">Unrecorded</span></div>
 <div class="grid">{"".join(cards)}</div>
 <p>Work turns include invalid submissions and exclude preparation. Check bars show passed checks among recorded checks.
 Retested covers the original features after the waitlist request.

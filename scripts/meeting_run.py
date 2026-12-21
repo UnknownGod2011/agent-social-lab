@@ -1,4 +1,4 @@
-"""Private, one-shot exploratory workshop. No API route, resume or automatic retries."""
+"""Private exploratory workshop. Only an exact, sealed common midpoint can be continued."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
@@ -93,15 +93,22 @@ def visible(response):
     return response["raw"] if response["finish_reason"] == "stop" else Incomplete(response["raw"])
 
 
-def run_lane(cell, folder, budget, clock, send):
+def run_lane(cell, folder, budget, clock, send, *, prefix=None):
     slot = cell["slot"]
     repo = folder / "source"
-    with (folder / "events.jsonl").open("x", encoding="utf8") as stream:
+    with (folder / "events.jsonl").open("a" if prefix else "x", encoding="utf8") as stream:
+        replayed = iter(prefix or ())
+
         def log(kind, **data):
             persist(stream, dict(kind=kind, utc=utc(), seconds=round(clock.now(), 3), **data))
 
         def respond(payload, cap):
             phase = json.loads(payload)["phase"]
+            if prefix and phase != "change":
+                body, response = next(replayed)
+                if build_request(payload, cap) != body:
+                    raise ValueError("Changed prefix")
+                return visible(response)
             hi = clock.open(phase, budget.stop)
             body = budget.reserve(slot, payload, cap, log)
             clock.check(hi, budget.stop)
@@ -116,11 +123,20 @@ def run_lane(cell, folder, budget, clock, send):
             return visible(response)
 
         def save(phase, files):
+            if prefix and phase == "build":
+                if next(replayed, None) is not None:
+                    raise ValueError("Unconsumed prefix")
+                return
             commit = snapshot(repo, phase, files)
             log("snapshot", phase=phase, commit=commit, files=files, sha256=digest(files))
 
+        def journal(row):
+            event = json.loads(row)
+            if not prefix or event["phase"] == "change":
+                log("turn", **event)
+
         try:
-            trace = meeting.run_team(cell, respond, save, journal=lambda row: log("turn", **json.loads(row)))
+            trace = meeting.run_team(cell, respond, save, journal=journal)
             write(folder / "trace.json", trace)
             log("complete", trace_sha256=digest(trace))
             return True
@@ -154,8 +170,13 @@ def execute(root: Path, *, seed, limit, start, send, live=False, clock=None):
         starters.add(snapshot(repo, "starter", STARTER))
     if len(starters) != 1:
         raise RuntimeError("Unmatched starter")
+    return _finish(root, cells, budget, clock or Window(start), send, limit)
+
+
+def _finish(root, cells, budget, clock, send, limit, prefixes=None):
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs = [pool.submit(run_lane, cell, root / cell["slot"], budget, clock or Window(start), send)
+        jobs = [pool.submit(run_lane, cell, root / cell["slot"], budget, clock, send,
+                            prefix=prefixes[cell["slot"]] if prefixes else None)
                 for cell in cells]
         completed = [job.result() for job in jobs]
     write(root / "outcome.json", dict(completed=completed, remaining_slots=len(budget.unused),
@@ -163,7 +184,11 @@ def execute(root: Path, *, seed, limit, start, send, live=False, clock=None):
     return completed
 
 
-def replay(root):
+class _Sealed(Exception):
+    """Stop dry replay at the initial snapshot without exposing the change."""
+
+
+def replay(root, *, midpoint=False):
     """Verify saved prompts, messages, editable sources and both Git trees without a provider."""
     plan = json.loads((root / "plan.json").read_text())
     if plan["cells"] != meeting.cells(plan["seed"]) or plan["starter_sha256"] != digest(STARTER):
@@ -172,9 +197,12 @@ def replay(root):
     if (plan["input_caps"] != INPUT or plan["output_caps"] != CAPS or plan["model"] != MODEL
             or plan["peak_reservation"] != sum(budget.unused.values()) or plan["protocol"] != meeting.VERSION):
         raise ValueError("Plan limits mismatch")
-    verified = []
+    verified, prefixes = [], {}
     for cell in plan["cells"]:
         folder = root / cell["slot"]
+        history = []
+        if midpoint and ((folder / "trace.json").exists() or (root / "outcome.json").exists()):
+            raise ValueError("Already completed")
         entries = iter(json.loads(row) for row in (folder / "events.jsonl").read_text().splitlines())
 
         def take(kind, **expected):
@@ -184,38 +212,74 @@ def replay(root):
             return row
 
         def respond(payload, cap):
-            budget.reserve(cell["slot"], payload, cap, take)
+            body = budget.reserve(cell["slot"], payload, cap, take)
             row = take("response", model=MODEL)
             usage = _counts(row.get("usage"))
             if (usage["completion_tokens"] > cap or not 0 < usage["prompt_tokens"] <= INPUT[json.loads(payload)["phase"]]
                     or row["finish_reason"] not in {"stop", "length", "content_filter"}):
                 raise ValueError("Invalid metering")
+            history.append((body, row))
             return visible(row)
 
         def save(phase, files):
             row = take("snapshot", phase=phase, files=files, sha256=digest(files))
-            revision = "HEAD~1" if phase == "build" else "HEAD"
+            revision = "HEAD~1" if phase == "build" and not midpoint else "HEAD"
             if row["commit"] != git(folder / "source", "rev-parse", revision):
                 raise ValueError("Git revision mismatch")
             for name, source in files.items():
                 if git(folder / "source", "rev-parse", revision + ":" + name) != git_blob(source):
                     raise ValueError("Source mismatch")
+            if midpoint:
+                if next(entries, None) or git(folder / "source", "status", "--porcelain"):
+                    raise ValueError("Unresolved attempt or changed files")
+                raise _Sealed
 
         def compare(row):
             event = json.loads(row)
             if "interruption" not in event:
                 take("turn", **event)
 
-        trace = meeting.run_team(cell, respond, save, journal=compare)
+        try:
+            trace = meeting.run_team(cell, respond, save, journal=compare)
+        except _Sealed:
+            prefixes[cell["slot"]] = history
+            continue
         take("complete", trace_sha256=digest(trace))
         if next(entries, None) or trace != json.loads((folder / "trace.json").read_text()):
             raise ValueError("Trace mismatch")
         verified.append(cell["slot"])
+    if midpoint:
+        if len(prefixes) != 4 or len(budget.unused) != 32 or any(key[1] != "change" for key in budget.unused):
+            raise ValueError("Expected exactly four sealed builds")
+        return plan, budget, prefixes
     end = json.loads((root / "outcome.json").read_bytes())
     if (budget.unused or end["completed"] != [True]*4 or end["remaining_slots"] != 0
             or end["reserved_micro_cny"] != plan["limit_micro_cny"]-budget.left):
         raise ValueError("Outcome mismatch")
     return verified
+
+
+def continue_midpoint(root, send, *, expected_hashes, clock=None):
+    """Restore the same run before the scheduled change. No retries, no new work slots."""
+    from hashlib import sha256
+    plan, budget, prefixes = replay(root, midpoint=True)
+    if plan["kind"] == "exploratory-live" and clock is not None:
+        raise ValueError("Real clock required")
+    clock = clock or Window(datetime.fromisoformat(plan["start_utc"]).timestamp())
+    paths = [root / "plan.json", *(root / slot / "events.jsonl" for slot in prefixes)]
+
+    def verify():
+        hashes = {p.relative_to(root).as_posix(): sha256(p.read_bytes()).hexdigest() for p in paths}
+        if hashes != expected_hashes:
+            raise ValueError("Checkpoint changed")
+
+    verify()
+    clock.open("change", budget.stop)
+    verify()
+    # Exclusive, fsynced claim. Even two identical waiting controllers cannot spend twice.
+    write(root / "midpoint.json", dict(utc=utc(), original_hashes=expected_hashes,
+          unused=len(budget.unused), already_reserved=plan["limit_micro_cny"] - budget.left))
+    return _finish(root, plan["cells"], budget, clock, send, plan["limit_micro_cny"], prefixes)
 
 
 def git_blob(source):

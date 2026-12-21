@@ -102,3 +102,44 @@ def test_uncertain_charge(tmp_path):
     assert not any(row["kind"] == "response" for row in rows)
     with pytest.raises(ValueError):
         replay(out)
+
+
+def test_exact_common_checkpoint_only(tmp_path):
+    import hashlib
+    from scripts.meeting_run import continue_midpoint
+    from scripts.website_lab import git
+
+    root = tmp_path / "checkpoint"
+    assert all(execute(root, seed=1512, start=1, limit=10_000_000, send=marker, clock=Clock()))
+    # Use only a new temp fixture. Rebuild its prefix from the pre-change boundary.
+    previous = {}
+    (root / "outcome.json").unlink()
+    for journal in root.glob("*/events.jsonl"):
+        folder = journal.parent
+        (folder / "trace.json").unlink()
+        lines = journal.read_bytes().splitlines(keepends=True)
+        end = next(i for i, line in enumerate(lines) if json.loads(line)["kind"] == "snapshot")
+        previous[journal] = b"".join(lines[:end+1])
+        journal.write_bytes(previous[journal])
+        git(folder / "source", "checkout", "-q", "--detach", "HEAD~1")
+    hashes = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in [root / "plan.json", *previous]}
+    bodies = []
+    def send(body):
+        bodies.append(body)
+        assert json.loads(body["messages"][1]["content"])["phase"] == "change"
+        return marker(body)
+    with pytest.raises(ValueError, match="Checkpoint"):
+        continue_midpoint(root, send, expected_hashes={}, clock=Clock())
+    first = next(iter(previous))
+    first.write_bytes(previous[first] + b'{"kind":"reservation"}\n')
+    with pytest.raises(ValueError, match="Unresolved"):
+        continue_midpoint(root, send, expected_hashes=hashes, clock=Clock())
+    first.write_bytes(previous[first])
+    assert not bodies
+    assert all(continue_midpoint(root, send, expected_hashes=hashes, clock=Clock()))
+    assert all(p.read_bytes().startswith(old) for p, old in previous.items())
+    assert len(replay(root)) == 4
+    with pytest.raises(ValueError, match="completed"):
+        continue_midpoint(root, send, expected_hashes=hashes, clock=Clock())
+    assert len(bodies) == 32
